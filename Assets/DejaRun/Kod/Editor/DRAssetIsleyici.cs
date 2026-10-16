@@ -341,6 +341,7 @@ public class DRAssetIsleyici : AssetPostprocessor
     {
         ("kosucu", new[] { "kosucu", "koşucu", "runner", "player", "oyuncu" }),
         ("diken", new[] { "diken", "spike" }),
+        ("mesale", new[] { "mesale", "meşale", "torch" }),
         ("duvar", new[] { "duvar", "wall" }),
         ("zemin", new[] { "zemin", "floor", "tile", "ground" }),
         ("kaya", new[] { "kaya", "rock", "boulder", "stone", "tas", "taş" }),
@@ -364,7 +365,21 @@ public class DRAssetIsleyici : AssetPostprocessor
         var so = new SerializedObject(a);
         var p = so.FindProperty(alan);
         var model = p.FindPropertyRelative("model");
-        if (model.objectReferenceValue != null) return; // dolu yuvayı ezme
+        if (model.objectReferenceValue != null)
+        {
+            // Koşucu yuvası doluysa yeni karakteri lobide seçilebilecekler listesine ekle
+            if (alan == "kosucu" && model.objectReferenceValue != go)
+            {
+                var liste = so.FindProperty("karakterler");
+                for (int i = 0; i < liste.arraySize; i++)
+                    if (liste.GetArrayElementAtIndex(i).objectReferenceValue == go) return;
+                liste.arraySize++;
+                liste.GetArrayElementAtIndex(liste.arraySize - 1).objectReferenceValue = go;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                Debug.Log($"[DÉJÀ RUN] {go.name} → lobide seçilebilir karakter olarak eklendi.");
+            }
+            return; // dolu yuvayı ezme
+        }
         model.objectReferenceValue = go;
         p.FindPropertyRelative("olcekModu").enumValueIndex = (int)DROlcekModu.Otomatik;
         if (alan == "duvar" || alan == "zemin")

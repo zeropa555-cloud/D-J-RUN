@@ -95,11 +95,44 @@ public class DRYerel : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ karakter
-    void AvatarOlustur()
+    // Karakter: 0 = Koşucu yuvasındaki model, 1.. = Ayarlar > Karakterler listesi
+    int kurulanKarakter = -1;
+    public static GameObject KarakterModeli(int i)
+    {
+        var a = DRAyarlar.Al();
+        if (i <= 0 || a.karakterler == null || i > a.karakterler.Length || a.karakterler[i - 1] == null) return a.kosucu.model;
+        return a.karakterler[i - 1];
+    }
+    public static int KarakterSayisi => 1 + (DRAyarlar.Al().karakterler?.Length ?? 0);
+    public static string KarakterAdi(int i)
+    {
+        var m = KarakterModeli(i);
+        return m != null ? m.name.ToUpperInvariant() : "KOŞUCU";
+    }
+
+    void KarakterAyarla(int i)
+    {
+        if (i == kurulanKarakter && avatar != null) return;
+        bool aktifti = avatar != null && avatar.gameObject.activeSelf;
+        var poz = avatar != null ? avatar.position : Vector3.zero;
+        var don = avatar != null ? avatar.rotation : Quaternion.identity;
+        AvatarOlustur(i);
+        avatar.gameObject.SetActive(aktifti);
+        Isinla(poz);
+        avatar.rotation = don;
+    }
+
+    void AvatarOlustur() => AvatarOlustur(0);
+
+    void AvatarOlustur(int karakter)
     {
         if (avatar != null) Destroy(avatar.gameObject);
+        kurulanKarakter = karakter;
         var y = A.kosucu;
+        var asil = y.model;
+        y.model = KarakterModeli(karakter); // aynı ölçek / yer ayarlarıyla başka model
         var go = y.Olustur("Kosucu", transform, Vector3.zero, false, DRDunya.YeniMalzeme(y.yedekRenk, y.yedekIsik));
+        y.model = asil;
         avatar = go.transform;
 
         cc = go.AddComponent<CharacterController>();
@@ -172,6 +205,8 @@ public class DRYerel : MonoBehaviour
             TekrarKapat(dunya);
             kayit.Clear();
             if (golge != null) golge.gameObject.SetActive(false);
+            if (kurulanKarakter != 0 && !avatar.gameObject.activeSelf) AvatarOlustur(0);
+            Sinema(null, true);
             DRMuzik.Cal(DRParca.Menu);
             MenuGorunumu(dunya);
             return;
@@ -187,6 +222,7 @@ public class DRYerel : MonoBehaviour
         }
 
         bool gorucu = !oyun.BenKosucuyum;
+        KarakterAyarla(oyun.KosucuKarakteri);
         DRMuzik.Cal(gorucu ? DRParca.Rehber : DRParca.Kosucu,
                     Mathf.Min(1.3f, 1f + A.muzikHizlanma * (oyun.Zorluk.Value - 1)));
         if (oyun.Seed.Value != kurulanSeed || gorucu != kurulanGorucu)
@@ -198,6 +234,7 @@ public class DRYerel : MonoBehaviour
         {
             if (golge != null) golge.gameObject.SetActive(false);
             Tekrar(dunya);
+            Sinema(oyun, gorucu);
             return;
         }
         TekrarKapat(dunya);
@@ -211,6 +248,8 @@ public class DRYerel : MonoBehaviour
         if (gorucu) Rehber(oyun);
         else Kosucu(oyun, dunya);
         GolgeGoster(oyun, !gorucu);
+        TurIstatistigi(oyun, dunya);
+        Sinema(oyun, gorucu);
         KalpAtisi(oyun);
         Kaydet(oyun, gorucu);
     }
@@ -222,6 +261,7 @@ public class DRYerel : MonoBehaviour
         kayit.Clear();
         kayitSayac = 0f;
         TekrarKapat(dunya);
+        TurIstatistigiSifirla();
         pil = 1f;
         yerelPilMaske = 0;
         yerelAnahtar = false;
@@ -348,6 +388,75 @@ public class DRYerel : MonoBehaviour
         cc.enabled = true;
     }
 
+    // ------------------------------------------------------------------ SİNEMATİK EFEKT
+    // Koşucu: kenar kararması + kumlanma; gölge yaklaşınca kenarlar kızarır, ekran titrer; ölünce kırmızı flaş.
+    UnityEngine.Rendering.Volume hacim;
+    UnityEngine.Rendering.Universal.Vignette vinyet;
+    UnityEngine.Rendering.Universal.FilmGrain kumlanma;
+    UnityEngine.Rendering.Universal.ChromaticAberration renkKaymasi;
+    UnityEngine.Rendering.Universal.ColorAdjustments renkAyari;
+    bool sinemaHazir, oncekiOldum;
+    float flas, sarsinti;
+
+    T Etki<T>(UnityEngine.Rendering.VolumeProfile p) where T : UnityEngine.Rendering.VolumeComponent
+    {
+        if (!p.TryGet<T>(out var c)) c = p.Add<T>(true);
+        c.active = true;
+        return c;
+    }
+
+    void SinemaHazirla()
+    {
+        if (sinemaHazir) return;
+        sinemaHazir = true;
+        foreach (var v in FindObjectsByType<UnityEngine.Rendering.Volume>())
+            if (v.isGlobal) { hacim = v; break; }
+        if (hacim == null) return;
+        var p = hacim.profile; // oyun sırasında kopyası düzenlenir, asıl dosya bozulmaz
+        vinyet = Etki<UnityEngine.Rendering.Universal.Vignette>(p);
+        kumlanma = Etki<UnityEngine.Rendering.Universal.FilmGrain>(p);
+        renkKaymasi = Etki<UnityEngine.Rendering.Universal.ChromaticAberration>(p);
+        renkAyari = Etki<UnityEngine.Rendering.Universal.ColorAdjustments>(p);
+        vinyet.intensity.overrideState = vinyet.color.overrideState = vinyet.smoothness.overrideState = true;
+        kumlanma.intensity.overrideState = kumlanma.type.overrideState = true;
+        kumlanma.type.value = UnityEngine.Rendering.Universal.FilmGrainLookup.Medium3;
+        renkKaymasi.intensity.overrideState = true;
+        renkAyari.colorFilter.overrideState = true;
+    }
+
+    void Sinema(DROyun oyun, bool gorucu)
+    {
+        SinemaHazirla();
+        if (vinyet == null) return;
+        float dt = Time.deltaTime;
+        bool kosucuEkrani = oyun != null && !gorucu && A.sinematikEfekt && tekrarBas < 0f && !DejavuAktif;
+
+        // Gölge ne kadar yakın? (0 = uzak, 1 = dibinde)
+        float tehlike = 0f;
+        if (kosucuEkrani && golge != null && golge.gameObject.activeSelf)
+            tehlike = Mathf.Clamp01(1f - (Vector3.Distance(golge.position, avatar.position) - 1f) / 7f);
+
+        // Ölünce kırmızı flaş
+        if (kosucuEkrani && oldum && !oncekiOldum) { flas = 1f; sarsinti = 0.6f; }
+        oncekiOldum = oldum;
+        flas = Mathf.MoveTowards(flas, 0f, dt * 1.2f);
+        sarsinti = Mathf.MoveTowards(sarsinti, 0f, dt);
+
+        float hedefVinyet = kosucuEkrani ? Mathf.Lerp(0.42f, 0.62f, tehlike) : (oyun != null ? 0.22f : 0.3f);
+        vinyet.intensity.value = Mathf.MoveTowards(vinyet.intensity.value, hedefVinyet, dt);
+        vinyet.smoothness.value = 0.45f;
+        vinyet.color.value = Color.Lerp(Color.black, new Color(0.55f, 0f, 0f), Mathf.Max(tehlike, flas));
+        kumlanma.intensity.value = kosucuEkrani ? Mathf.Lerp(0.35f, 0.7f, tehlike) : 0f;
+        renkKaymasi.intensity.value = kosucuEkrani ? Mathf.Max(tehlike * 0.6f, flas * 0.8f) : 0f;
+        renkAyari.colorFilter.value = Color.Lerp(Color.white, new Color(1f, 0.35f, 0.32f), flas);
+
+        // Kamera titremesi (gölge çok yakınsa / ölünce)
+        float titre = Mathf.Max(tehlike > 0.6f ? (tehlike - 0.6f) * 0.25f : 0f, sarsinti * 0.15f);
+        if (kosucuEkrani && titre > 0f)
+            kamera.transform.position += new Vector3(Mathf.PerlinNoise(Time.time * 25f, 0f) - 0.5f,
+                                                     Mathf.PerlinNoise(0f, Time.time * 25f) - 0.5f, 0f) * titre;
+    }
+
     // Süre azalınca kalp atışı hızlanır (iki oyuncu da duyar)
     float kalpSayac;
     void KalpAtisi(DROyun oyun)
@@ -399,22 +508,73 @@ public class DRYerel : MonoBehaviour
         DROyun.PingGeldi += IsaretGeldi;
         DROyun.SinyalGeldi += SinyalGeldi;
         DROyun.YolGeldi += YolGeldi;
+        DROyun.TurSonucuGeldi += TurSonucu;
+        DROyun.OyunBasladiOlayi += DRProfil.OyunBasladi;
+    }
+
+    // ------------------------------------------------------------------ TUR İSTATİSTİKLERİ
+    int turIsaret, turYol, turSinyal, turSaklanma;
+    bool oncekiSakliNV;
+    readonly System.Collections.Generic.HashSet<Vector2Int> turTuzak = new System.Collections.Generic.HashSet<Vector2Int>();
+    public DRProfil.TurOzeti SonOzet { get; private set; }
+    public int SonOzetTur { get; private set; } = -1;
+
+    void TurIstatistigiSifirla()
+    {
+        turIsaret = turYol = turSinyal = turSaklanma = 0;
+        oncekiSakliNV = false;
+        turTuzak.Clear();
+    }
+
+    void TurIstatistigi(DROyun oyun, DRDunya dunya)
+    {
+        if (oyun.SuAnkiAsama != Asama.Oyun || oyun.TurZamani < 0f) return;
+        var k = dunya.KareBul(avatar.position);
+        if (dunya.TehlikeMi(k)) turTuzak.Add(k);
+        bool sakli = oyun.KosucuSakli.Value && oyun.GolgeAktif.Value;
+        if (sakli && !oncekiSakliNV) turSaklanma++;
+        oncekiSakliNV = sakli;
+    }
+
+    void TurSonucu(int sonuc, int sebep, float sure, int seviye, bool hainTuru, bool rehberHaindi)
+    {
+        var oyun = DROyun.Ornek;
+        var dunya = DRDunya.Ornek;
+        if (oyun == null) return;
+        int pil = 0;
+        for (int m = oyun.PilMaske.Value; m != 0; m &= m - 1) pil++;
+        var o = new DRProfil.TurOzeti
+        {
+            kosucu = oyun.BenKosucuyum,
+            sonuc = sonuc, sebep = sebep, sure = sure, seviye = seviye,
+            hainTuru = hainTuru, rehberHaindi = rehberHaindi,
+            golgeVardi = dunya != null && dunya.GolgeVar,
+            dejavuKullandi = oyun.BenKosucuyum && DejavuHakki < A.dejavuHakki,
+            pil = pil, isaret = turIsaret, yol = turYol, sinyal = turSinyal,
+            saklanma = turSaklanma, tuzakGecis = turTuzak.Count
+        };
+        SonOzet = o;
+        SonOzetTur = oyun.Tur.Value;
+        DRProfil.TurBitti(o);
     }
 
     void YolGeldi(int[] kareler)
     {
+        turYol++;
         DRYolIzi.Olustur(kareler, DRDunya.Ornek);
         DRSes.Cal(DRSesTuru.Ping, 0.8f, 0.8f);
     }
 
     void IsaretGeldi(Vector3 p, int tur)
     {
+        turIsaret++;
         DRIsaret.Olustur(p);
         DRSes.Cal(DRSesTuru.Ping);
     }
 
     void SinyalGeldi(int s)
     {
+        turSinyal++;
         DRSes.Cal(s == 0 ? DRSesTuru.Dur : s == 1 ? DRSesTuru.Kos : DRSesTuru.Bekle);
     }
 
@@ -694,6 +854,8 @@ public class DRYerel : MonoBehaviour
         DROyun.PingGeldi -= IsaretGeldi;
         DROyun.SinyalGeldi -= SinyalGeldi;
         DROyun.YolGeldi -= YolGeldi;
+        DROyun.TurSonucuGeldi -= TurSonucu;
+        DROyun.OyunBasladiOlayi -= DRProfil.OyunBasladi;
     }
 
     void Isik(bool karanlik)

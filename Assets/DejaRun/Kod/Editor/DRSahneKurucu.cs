@@ -160,6 +160,18 @@ public static class DRSahneKurucu
             bloom.name = "Bloom";
             AssetDatabase.AddObjectToAsset(bloom, profil);
         }
+        void Ekle<T>() where T : VolumeComponent
+        {
+            if (profil.TryGet<T>(out _)) return;
+            var c = profil.Add<T>(true);
+            c.name = typeof(T).Name;
+            AssetDatabase.AddObjectToAsset(c, profil);
+        }
+        Ekle<Vignette>();
+        Ekle<FilmGrain>();
+        Ekle<ChromaticAberration>();
+        Ekle<ColorAdjustments>();
+        if (profil.TryGet<Vignette>(out var vg)) { vg.intensity.Override(0.3f); vg.smoothness.Override(0.45f); }
         bloom.intensity.Override(1.1f);
         bloom.threshold.Override(0.9f);
         bloom.scatter.Override(0.7f);
@@ -305,9 +317,33 @@ public static class DRSahneKurucu
         var ayarBtn = CizgiButon("AyarlarButon", a, "AYARLAR", new Vector2(396, -820), new Vector2(150, 66), Camgobegi, 20, 20f);
         var cikis = CizgiButon("CikisButon", a, "ÇIKIŞ", new Vector2(556, -820), new Vector2(128, 66), Kirmizi, 20, 20f);
 
-        ui.bilgiText = Yazi("BilgiText", a, "", 24, new Vector2(126, 56), new Vector2(1100, 100), Kehribar, false, Kose(0, 0), TextAlignmentOptions.BottomLeft, 1f);
+        ui.bilgiText = Yazi("BilgiText", a, "", 24, new Vector2(740, 56), new Vector2(400, 100), Kehribar, false, Kose(0, 0), TextAlignmentOptions.BottomLeft, 1f);
 
         ZamanCizgisi(a);
+
+        // Profil kartı (tıklanınca profil paneli)
+        {
+            var kart = Kart(a, "ProfilKarti", new Vector2(100, -928), new Vector2(610, 70));
+            kart.raycastTarget = true;
+            var pb = kart.gameObject.AddComponent<Button>();
+            pb.targetGraphic = kart;
+            var pr = pb.colors; pr.highlightedColor = new Color(1.6f, 1.9f, 2.2f, 1f); pr.colorMultiplier = 2f; pb.colors = pr;
+            var pnav = pb.navigation; pnav.mode = Navigation.Mode.None; pb.navigation = pnav;
+            kart.gameObject.AddComponent<DRArayuzSesi>();
+            var ik = Resim("Ikon", kart.transform, Ikon("singleplayer"), Kehribar);
+            ik.preserveAspect = true;
+            ik.rectTransform.Konum(new Vector2(20, -15), new Vector2(40, 40));
+            ui.profilAdText = Yazi("Ad", kart.transform, "OYUNCU", 24, new Vector2(76, -8), new Vector2(390, 30), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 8f);
+            ui.profilAdText.enableAutoSizing = true; ui.profilAdText.fontSizeMin = 14; ui.profilAdText.fontSizeMax = 24;
+            ui.profilAltText = Yazi("Alt", kart.transform, "", 15, new Vector2(76, -38), new Vector2(400, 24), Soluk, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 2f);
+            ui.profilAltText.enableAutoSizing = true; ui.profilAltText.fontSizeMin = 10; ui.profilAltText.fontSizeMax = 15;
+            ui.profilLevelText = Yazi("Level", kart.transform, "1", 36, new Vector2(-56, -8), new Vector2(100, 54), Camgobegi, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 0f);
+            ui.profilXpDolgu = XpCubugu(kart.transform, "XpCubuk", new Vector2(8, 5), new Vector2(594, 3), Kose(0, 0));
+            var ok = Resim("Ok", kart.transform, Ikon("arrowRight"), Camgobegi);
+            ok.preserveAspect = true;
+            ok.rectTransform.Konum(new Vector2(-20, -22), new Vector2(26, 26), new Vector2(1, 1));
+            UnityEventTools.AddPersistentListener(pb.onClick, ui.ProfilAc);
+        }
 
         RehberPenceresi(a);
 
@@ -388,6 +424,122 @@ public static class DRSahneKurucu
         dGiris.aralik = 0.04f;
         dGiris.atla.Add("Plaka");
 
+        // ----------------------------------------------------------------- PROFİL (sağdan panel)
+        var profPanel = Tam("ProfilPanel", kok, new Color(0, 0, 0, 0.001f), true);
+        ui.profilPanel = profPanel;
+        var pp = SagPanel(profPanel.transform, 820, Kehribar);
+        Etiket("ProfEtiket", pp, "OYUNCU  ·  BU BİLGİSAYAR", new Vector2(70, -56), Kehribar);
+        Yazi("ProfBaslik", pp, "PROFİL", 64, new Vector2(70, -78), new Vector2(680, 84), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 14f);
+        var pm = profPanel.AddComponent<DRProfilPaneli>();
+        Etiket("AdEtiket", pp, "OYUNCU ADI", new Vector2(70, -172), Soluk);
+        pm.adInput = Girdi("AdInput", pp, "ADINI YAZ", new Vector2(70, -200), new Vector2(330, 56), Kehribar, false);
+        Etiket("LevelEtiket", pp, "LEVEL  ·  RÜTBE", new Vector2(420, -172), Soluk).rectTransform.sizeDelta = new Vector2(330, 28);
+        {
+            var lk = Kart(pp, "LevelKart", new Vector2(420, -200), new Vector2(330, 56));
+            pm.levelText = Yazi("Lv", lk.transform, "1", 40, new Vector2(14, -4), new Vector2(66, 48), Camgobegi, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 0f);
+            pm.levelText.enableAutoSizing = true; pm.levelText.fontSizeMin = 20; pm.levelText.fontSizeMax = 40;
+            pm.rutbeText = Yazi("Rutbe", lk.transform, "ÇAYLAK", 18, new Vector2(84, -6), new Vector2(232, 24), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 4f);
+            pm.rutbeText.enableAutoSizing = true; pm.rutbeText.fontSizeMin = 11; pm.rutbeText.fontSizeMax = 18;
+            pm.xpDolgu = XpCubugu(lk.transform, "XpCubuk", new Vector2(84, -38), new Vector2(136, 6));
+            pm.xpText = Yazi("Xp", lk.transform, "0 / 100 XP", 13, new Vector2(-12, -28), new Vector2(92, 22), Soluk, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 0f);
+            pm.xpText.enableAutoSizing = true; pm.xpText.fontSizeMin = 8; pm.xpText.fontSizeMax = 13;
+        }
+        pm.sonrakiText = Yazi("Sonraki", pp, "", 12, new Vector2(70, -258), new Vector2(680, 16), Soluk, false, Kose(0, 1), TextAlignmentOptions.MidlineRight, 1f);
+        pm.sonrakiText.enableAutoSizing = true; pm.sonrakiText.fontSizeMin = 8; pm.sonrakiText.fontSizeMax = 12;
+        pm.adInput.characterLimit = 14;
+
+        BolumBasligi(pp, "İSTATİSTİKLER", -276, Kehribar);
+        string[] etiketler = { "OYUN", "TUR", "KAÇIŞ", "ÖLÜM", "EN YÜKSEK SEVİYE", "EN HIZLI ÇIKIŞ", "KOŞUCU / REHBER", "OYUN SÜRESİ", "EN ÇOK ÖLDÜREN" };
+        pm.degerler = new TMP_Text[etiketler.Length];
+        for (int i = 0; i < etiketler.Length; i++)
+        {
+            int sx = i % 3, sy = i / 3;
+            var k = Kart(pp, "Ist" + i, new Vector2(70 + sx * 230, -306 - sy * 74), new Vector2(220, 66));
+            Yazi("E", k.transform, etiketler[i], 13, new Vector2(16, -8), new Vector2(200, 20), Soluk, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 4f);
+            pm.degerler[i] = Yazi("D", k.transform, "0", 22, new Vector2(16, -30), new Vector2(196, 30), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 2f);
+            pm.degerler[i].enableAutoSizing = true;
+            pm.degerler[i].fontSizeMin = 12;
+            pm.degerler[i].fontSizeMax = 22;
+        }
+
+        BolumBasligi(pp, "BAŞARIMLAR", -540, Kehribar);
+        pm.rozetSayac = Yazi("RozetSayac", pp, "0 / 12", 18, new Vector2(-70, -528), new Vector2(160, 26), Kehribar, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 4f);
+        var rozetler = DRProfil.Basarimlar;
+        pm.rozetIkon = new Image[rozetler.Length];
+        pm.rozetArka = new Image[rozetler.Length];
+        pm.rozetAd = new TMP_Text[rozetler.Length];
+        pm.rozetAciklama = new TMP_Text[rozetler.Length];
+        pm.basarimIkonlari = new Sprite[rozetler.Length];
+        pm.kilitIkon = Ikon("locked");
+        for (int i = 0; i < rozetler.Length; i++)
+        {
+            pm.basarimIkonlari[i] = Ikon(rozetler[i].ikon);
+            int sx = i % 4, sy = i / 4;
+            var k = Kart(pp, "Rozet" + i, new Vector2(70 + sx * 172, -570 - sy * 128), new Vector2(164, 120));
+            pm.rozetArka[i] = k;
+            var ik = Resim("Ikon", k.transform, pm.kilitIkon, Metin);
+            ik.preserveAspect = true;
+            ik.rectTransform.Konum(new Vector2(0, -12), new Vector2(40, 40), new Vector2(0.5f, 1f));
+            pm.rozetIkon[i] = ik;
+            pm.rozetAd[i] = Yazi("Ad", k.transform, rozetler[i].ad, 13, new Vector2(0, -56), new Vector2(150, 20), Metin, true, Kose(0.5f, 1f), TextAlignmentOptions.Center, 2f);
+            pm.rozetAd[i].enableAutoSizing = true; pm.rozetAd[i].fontSizeMin = 9; pm.rozetAd[i].fontSizeMax = 13;
+            pm.rozetAciklama[i] = Yazi("Aciklama", k.transform, rozetler[i].aciklama, 11, new Vector2(0, -78), new Vector2(150, 36), Soluk, false, Kose(0.5f, 1f), TextAlignmentOptions.Top, 0f);
+            pm.rozetAciklama[i].enableAutoSizing = true; pm.rozetAciklama[i].fontSizeMin = 8; pm.rozetAciklama[i].fontSizeMax = 11;
+        }
+        pm.sifirlaButon = CizgiButon("ProfSifirla", pp, "SIFIRLA", new Vector2(550, -985), new Vector2(200, 56), Kirmizi, 18, 20f, ikon: "trashcan");
+        var profGeri = CizgiButon("ProfGeriButon", pp, "GERİ", new Vector2(70, -985), new Vector2(300, 56), Gri, 24, ikon: "arrowLeft");
+        PanelGirisi(pp);
+
+        // ----------------------------------------------------------------- KARAKTER SEÇİMİ (lobiden)
+        var karPanel = Tam("KarakterPanel", kok, new Color(Gece.r, Gece.g, Gece.b, 0.94f), true);
+        ui.karakterPanel = karPanel;
+        var kt = karPanel.transform;
+        var ks = karPanel.AddComponent<DRKarakterSecim>();
+        // Arka ışık halkası
+        var hale = Resim("Hale", kt, kaynak.knob, new Color(Camgobegi.r, Camgobegi.g, Camgobegi.b, 0.06f));
+        hale.rectTransform.Konum(new Vector2(0, 90), new Vector2(760, 760), new Vector2(0.5f, 0.5f));
+        hale.gameObject.AddComponent<DRDondur>().hiz = 0f;
+        Etiket("KarEtiket", kt, "LOBİ  ·  KARAKTERİNİ SEÇ", new Vector2(120, -70), Camgobegi);
+        Yazi("KarBaslik", kt, "KARAKTERLER", 64, new Vector2(118, -94), new Vector2(900, 84), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 14f);
+        var gor = new GameObject("Goruntu", typeof(RectTransform), typeof(RawImage));
+        Yerlestir(gor, kt, new Vector2(0, 90), new Vector2(640, 640), new Vector2(0.5f, 0.5f));
+        ks.goruntu = gor.GetComponent<RawImage>();
+        ks.goruntu.raycastTarget = true; // sürükleyerek döndür
+        ks.adText = Yazi("Ad", kt, "ROGUE", 80, new Vector2(0, 160), new Vector2(1000, 96), Metin, true, Kose(0.5f, 0f), TextAlignmentOptions.Center, 24f);
+        ks.aciklamaText = Yazi("Aciklama", kt, "", 22, new Vector2(0, 124), new Vector2(1000, 34), Soluk, false, Kose(0.5f, 0f), TextAlignmentOptions.Center, 1f);
+        ks.sayacText = Yazi("Sayac", kt, "1 / 6", 20, new Vector2(-120, -70), new Vector2(300, 28), Camgobegi, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 8f);
+        ks.arkadasText = Yazi("Arkadas", kt, "", 22, new Vector2(-120, -100), new Vector2(600, 30), Metin, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 4f);
+        var nok = new GameObject("Noktalar", typeof(RectTransform));
+        Yerlestir(nok, kt, new Vector2(0, 104), new Vector2(400, 14), new Vector2(0.5f, 0f));
+        ks.noktalar = (RectTransform)nok.transform;
+        ks.noktaOrnek = Resim("Nokta", nok.transform, kaynak.knob, Camgobegi);
+        ks.noktaOrnek.rectTransform.anchorMin = ks.noktaOrnek.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        ks.noktaOrnek.rectTransform.sizeDelta = new Vector2(12, 12);
+        var solOk = OkButonu("SolOk", kt, new Vector2(-420, 90), "arrowLeft");
+        var sagOk = OkButonu("SagOk", kt, new Vector2(420, 90), "arrowRight");
+        var secBtn = CizgiButon("SecButon", kt, "BUNU SEÇ", Vector2.zero, new Vector2(380, 72), Kehribar, 30, ikon: "checkmark");
+        var srt = (RectTransform)secBtn.transform;
+        srt.anchorMin = srt.anchorMax = new Vector2(0.5f, 0f); srt.pivot = new Vector2(0.5f, 0f); srt.anchoredPosition = new Vector2(100, 10) + new Vector2(0, 0);
+        srt.anchoredPosition = new Vector2(100, 24);
+        ks.secButonYazi = secBtn.GetComponentInChildren<TMP_Text>();
+        ks.secButon = secBtn;
+        ks.kilitIkon = Resim("Kilit", kt, Ikon("locked"), new Color(Kehribar.r, Kehribar.g, Kehribar.b, 0.9f));
+        ks.kilitIkon.preserveAspect = true;
+        ks.kilitIkon.raycastTarget = false;
+        ks.kilitIkon.rectTransform.Konum(new Vector2(0, 90), new Vector2(110, 110), new Vector2(0.5f, 0.5f));
+        ks.kilitIkon.gameObject.SetActive(false);
+        var karGeri = CizgiButon("KarGeriButon", kt, "GERİ", Vector2.zero, new Vector2(200, 72), Gri, 24, ikon: "arrowLeft");
+        var grt = (RectTransform)karGeri.transform;
+        grt.anchorMin = grt.anchorMax = new Vector2(0.5f, 0f); grt.pivot = new Vector2(0.5f, 0f); grt.anchoredPosition = new Vector2(-200, 24);
+        // aşağıda bırakılacak boşluk: sayfa altı
+        foreach (var r in new[] { srt, grt }) r.anchoredPosition += new Vector2(0, 0);
+        Yazi("KarNot", kt, "Tüm karakterler aynı hızda koşar  ·  fareyle sürükleyip döndürebilirsin  ·  ESC: geri", 17,
+             new Vector2(120, -182), new Vector2(900, 26), Soluk, false, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 3f);
+        UnityEventTools.AddPersistentListener(solOk.onClick, ks.Sol);
+        UnityEventTools.AddPersistentListener(sagOk.onClick, ks.Sag);
+        UnityEventTools.AddPersistentListener(secBtn.onClick, ks.Sec);
+        UnityEventTools.AddPersistentListener(karGeri.onClick, ks.Kapat);
+
         // ----------------------------------------------------------------- LOBİ (sağdan panel)
         var lobi = Tam("LobiPanel", kok, new Color(0, 0, 0, 0.001f), true);
         ui.lobiPanel = lobi;
@@ -401,8 +553,13 @@ public static class DRSahneKurucu
         Etiket("ModEtiket", lp, "OYUN MODU", new Vector2(70, -492), Camgobegi);
         ui.isBirligiButon = CizgiButon("IsBirligiButon", lp, "İŞ BİRLİĞİ", new Vector2(70, -525), new Vector2(335, 62), Camgobegi, 26, ikon: "multiplayer");
         ui.hainButon = CizgiButon("HainButon", lp, "HAİN", new Vector2(415, -525), new Vector2(335, 62), Kirmizi, 22, ikon: "locked");
-        ui.lobiAciklamaText = Yazi("Aciklama", lp, "", 22, new Vector2(70, -605), new Vector2(680, 120), Soluk, false, Kose(0, 1), TextAlignmentOptions.TopLeft);
-        ui.ilkKosucuButon = CizgiButon("IlkKosucuButon", lp, "İLK KOŞUCU:  ARKADAŞIN", new Vector2(70, -740), new Vector2(680, 58), Kehribar, 24, ikon: "singleplayer");
+        ui.lobiAciklamaText = Yazi("Aciklama", lp, "", 20, new Vector2(70, -600), new Vector2(680, 96), Soluk, false, Kose(0, 1), TextAlignmentOptions.TopLeft);
+        ui.lobiAciklamaText.enableAutoSizing = true;
+        ui.lobiAciklamaText.fontSizeMin = 14;
+        ui.lobiAciklamaText.fontSizeMax = 20;
+        ui.karakterButon = CizgiButon("KarakterButon", lp, "KARAKTER", new Vector2(70, -700), new Vector2(680, 50), Camgobegi, 20, ikon: "arrowRight");
+        ui.karakterText = ui.karakterButon.GetComponentInChildren<TMP_Text>();
+        ui.ilkKosucuButon = CizgiButon("IlkKosucuButon", lp, "İLK KOŞUCU:  ARKADAŞIN", new Vector2(70, -760), new Vector2(680, 50), Kehribar, 22, ikon: "singleplayer");
         ui.lobiIlkKosucuText = ui.ilkKosucuButon.GetComponentInChildren<TMP_Text>();
         ui.baslatButon = CizgiButon("BaslatButon", lp, "BAŞLAT", new Vector2(70, -830), new Vector2(680, 86), Kehribar, 42, ikon: "next");
         ui.baslatButon.GetComponent<DRButonEfekt>().seritInce = 8f;
@@ -429,9 +586,57 @@ public static class DRSahneKurucu
         ui.sonucButonlar = butonlar;
         ui.lobiyeDonButon = CizgiButon("LobiyeDonButon", butonlar.transform, "LOBİYE DÖN", new Vector2(0, 0), new Vector2(380, 64), Camgobegi, 26, ikon: "return");
         var anaMenuBtn = CizgiButon("AnaMenuButon", butonlar.transform, "ANA MENÜ", new Vector2(0, -84), new Vector2(380, 64), Gri, 26, ikon: "home");
+        // Tur özeti kartı (bandın üstünde, sağda)
+        {
+            var oz = Kart(sonuc.transform, "OzetKart", Vector2.zero, new Vector2(430, 420));
+            var ort = oz.rectTransform;
+            ort.anchorMin = ort.anchorMax = ort.pivot = new Vector2(1, 0);
+            ort.anchoredPosition = new Vector2(-60, 320);
+            var ozArka = Resim("Arka", oz.transform, null, new Color(0.02f, 0.03f, 0.05f, 0.85f));
+            Ger(ozArka.rectTransform, Vector2.zero, Vector2.one, new Vector2(3, 3), new Vector2(-3, -3));
+            ozArka.transform.SetAsFirstSibling();
+            Etiket("OzetEtiket", oz.transform, "TUR ÖZETİ", new Vector2(24, -18), Kehribar).rectTransform.sizeDelta = new Vector2(380, 26);
+            Yazi("Etiketler", oz.transform, "SONUÇ\nSÜRE\nTUZAK YANINDAN GEÇİŞ\nTOPLANAN PİL\nİŞARET  /  YOL\nSİNYAL\nSAKLANMA\nDÉJÀ VU", 17,
+                 new Vector2(24, -52), new Vector2(260, 236), Soluk, true, Kose(0, 1), TextAlignmentOptions.TopLeft, 3f).lineSpacing = 6;
+            ui.ozetDegerler = Yazi("Degerler", oz.transform, "", 17, new Vector2(-24, -52), new Vector2(160, 236), Metin, true, Kose(1, 1), TextAlignmentOptions.TopRight, 2f);
+            ui.ozetDegerler.lineSpacing = 6;
+            var ayir = Resim("XpAyirac", oz.transform, null, new Color(1f, 1f, 1f, 0.1f));
+            ayir.rectTransform.Konum(new Vector2(24, -298), new Vector2(382, 1));
+            ui.ozetXpText = Yazi("Xp", oz.transform, "+0 XP", 30, new Vector2(24, -306), new Vector2(150, 40), Kehribar, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 2f);
+            ui.ozetXpText.enableAutoSizing = true; ui.ozetXpText.fontSizeMin = 16; ui.ozetXpText.fontSizeMax = 30;
+            ui.ozetLevelText = Yazi("Level", oz.transform, "", 15, new Vector2(-24, -306), new Vector2(226, 40), Metin, true, Kose(1, 1), TextAlignmentOptions.MidlineRight, 1f);
+            ui.ozetLevelText.enableAutoSizing = true; ui.ozetLevelText.fontSizeMin = 9; ui.ozetLevelText.fontSizeMax = 15;
+            ui.ozetXpDolgu = XpCubugu(oz.transform, "XpCubuk", new Vector2(24, -352), new Vector2(382, 8));
+            ui.ozetXpSatirlar = Yazi("XpSatirlar", oz.transform, "", 13, new Vector2(24, -368), new Vector2(382, 40), Soluk, false, Kose(0, 1), TextAlignmentOptions.TopLeft, 0f);
+            ui.ozetXpSatirlar.enableAutoSizing = true; ui.ozetXpSatirlar.fontSizeMin = 8; ui.ozetXpSatirlar.fontSizeMax = 13;
+            ui.ozetKart = oz.gameObject;
+        }
         var sonucGiris = bant.gameObject.AddComponent<DRGiris>();
         sonucGiris.kayma = new Vector2(0f, -50f);
         sonucGiris.aralik = 0.08f;
+
+        // ----------------------------------------------------------------- BAŞARIM BİLDİRİMİ
+        {
+            var bb = new GameObject("BasarimBildirim", typeof(RectTransform), typeof(CanvasGroup));
+            Yerlestir(bb, kok, new Vector2(-60, -170), new Vector2(470, 96), new Vector2(1, 1));
+            var arka = Resim("Arka", bb.transform, Dilimli(UI_KOK + "SciFi/Extra/panel_glass_notch_tr.png", 20f), new Color(0.03f, 0.03f, 0.04f, 0.92f));
+            arka.type = Image.Type.Sliced; arka.pixelsPerUnitMultiplier = 0.5f;
+            Ger(arka.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var cz = Resim("Serit", bb.transform, null, Kehribar);
+            Ger(cz.rectTransform, Vector2.zero, new Vector2(0, 1), new Vector2(0, 10), new Vector2(5, -10));
+            var bn = bb.AddComponent<DRBasarimBildirim>();
+            bn.ikon = Resim("Ikon", bb.transform, Ikon("trophy"), Kehribar);
+            bn.ikon.preserveAspect = true;
+            bn.ikon.rectTransform.Konum(new Vector2(24, -24), new Vector2(48, 48));
+            bn.ustText = Yazi("Ust", bb.transform, "BAŞARIM AÇILDI", 15, new Vector2(90, -14), new Vector2(360, 20), Kehribar, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 6f);
+            bn.serit = cz;
+            bn.levelIkon = Ikon("medal2");
+            bn.adText = Yazi("Ad", bb.transform, "", 24, new Vector2(90, -34), new Vector2(360, 30), Metin, true, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 4f);
+            bn.aciklamaText = Yazi("Aciklama", bb.transform, "", 15, new Vector2(90, -64), new Vector2(360, 22), Soluk, false, Kose(0, 1), TextAlignmentOptions.MidlineLeft, 1f);
+            bn.basarimIkonlari = new Sprite[DRProfil.Basarimlar.Length];
+            for (int i = 0; i < bn.basarimIkonlari.Length; i++) bn.basarimIkonlari[i] = Ikon(DRProfil.Basarimlar[i].ikon);
+            bb.GetComponent<CanvasGroup>().alpha = 0f;
+        }
 
         // ----------------------------------------------------------------- BAĞLANIYOR (en üstte)
         var bag = Tam("BaglaniyorPanel", kok, new Color(Gece.r, Gece.g, Gece.b, 0.9f), true);
@@ -455,6 +660,8 @@ public static class DRSahneKurucu
         UnityEventTools.AddPersistentListener(ui.isBirligiButon.onClick, ui.ModIsBirligi);
         UnityEventTools.AddPersistentListener(ui.hainButon.onClick, ui.ModHain);
         UnityEventTools.AddPersistentListener(ui.ilkKosucuButon.onClick, ui.IlkKosucuDegistir);
+        UnityEventTools.AddPersistentListener(ui.karakterButon.onClick, ui.KarakterAc);
+        UnityEventTools.AddPersistentListener(profGeri.onClick, ui.ProfilKapat);
         UnityEventTools.AddPersistentListener(ui.baslatButon.onClick, ui.Baslat);
         UnityEventTools.AddPersistentListener(ayril.onClick, ui.Ayril);
         UnityEventTools.AddPersistentListener(ui.lobiyeDonButon.onClick, ui.LobiyeDon);
@@ -464,6 +671,9 @@ public static class DRSahneKurucu
         nasilPanel.SetActive(false);
         ayarPanel.SetActive(false);
         durak.SetActive(false);
+        profPanel.SetActive(false);
+        karPanel.SetActive(false);
+        karPanel.transform.SetSiblingIndex(bag.transform.GetSiblingIndex()); // lobinin ÜSTÜNDE görünsün
         lobi.SetActive(false);
         hud.SetActive(false);
         sonuc.SetActive(false);
@@ -809,6 +1019,26 @@ public static class DRSahneKurucu
         kosEt.rectTransform.Konum(new Vector2(-70, -70 - B - 16), new Vector2(B + 40, 30), new Vector2(1, 1));
     }
 
+    // Büyük yuvarlak ok butonu (karakter seçimi)
+    static Button OkButonu(string ad, Transform ebeveyn, Vector2 konum, string ikon)
+    {
+        var go = new GameObject(ad, typeof(RectTransform), typeof(Image), typeof(Button));
+        Yerlestir(go, ebeveyn, konum, new Vector2(110, 110), new Vector2(0.5f, 0.5f));
+        var img = go.GetComponent<Image>();
+        img.sprite = Dilimli(UI_KOK + "UIPack/button_square_line.png", 14f);
+        img.type = Image.Type.Sliced;
+        img.color = new Color(1f, 1f, 1f, 0.12f);
+        var b = go.GetComponent<Button>();
+        var c = b.colors; c.highlightedColor = new Color(2.2f, 2.6f, 3f, 1f); c.pressedColor = new Color(3f, 2.4f, 1f, 1f); c.colorMultiplier = 3f; b.colors = c;
+        var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
+        var ik = Resim("Ikon", go.transform, Ikon(ikon), Camgobegi);
+        ik.preserveAspect = true;
+        ik.rectTransform.anchorMin = ik.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        ik.rectTransform.sizeDelta = new Vector2(56, 56);
+        go.AddComponent<DRArayuzSesi>();
+        return b;
+    }
+
     // ---- Ayarlar paneli parçaları (Kenney UI Pack + Sci-Fi)
     static void BolumBasligi(Transform ebeveyn, string metin, float y, Color? renk = null)
     {
@@ -818,6 +1048,25 @@ public static class DRSahneKurucu
         var cz = Resim(metin + "Cizgi", ebeveyn, ayir, new Color(c.r, c.g, c.b, 0.35f));
         if (ayir != null) { cz.type = Image.Type.Sliced; }
         cz.rectTransform.Konum(new Vector2(70 + 26 + metin.Length * 15f, y - 12), new Vector2(680 - 26 - metin.Length * 15f, 3));
+    }
+
+    // XP çubuğu: soluk zemin + camgöbeği dolgu (dolgunun anchorMax.x'i = oran) + parlak uç
+    static RectTransform XpCubugu(Transform ebeveyn, string ad, Vector2 konum, Vector2 boyut, Vector2? kose = null)
+    {
+        var arka = Resim(ad, ebeveyn, null, new Color(1f, 1f, 1f, 0.08f));
+        arka.raycastTarget = false;
+        arka.rectTransform.Konum(konum, boyut, kose);
+        var d = Resim("Dolgu", arka.transform, null, Camgobegi);
+        d.raycastTarget = false;
+        Ger(d.rectTransform, Vector2.zero, new Vector2(0.3f, 1f), Vector2.zero, Vector2.zero);
+        var uc = Resim("Uc", d.transform, null, Color.white);
+        uc.raycastTarget = false;
+        uc.rectTransform.anchorMin = new Vector2(1f, 0f);
+        uc.rectTransform.anchorMax = new Vector2(1f, 1f);
+        uc.rectTransform.pivot = new Vector2(1f, 0.5f);
+        uc.rectTransform.anchoredPosition = Vector2.zero;
+        uc.rectTransform.sizeDelta = new Vector2(3f, 0f);
+        return d.rectTransform;
     }
 
     static Image Kart(Transform ebeveyn, string ad, Vector2 konum, Vector2 boyut)

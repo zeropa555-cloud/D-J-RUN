@@ -81,6 +81,10 @@ public class DRAyarlar : ScriptableObject
     public DRModelYuvasi duvar = new DRModelYuvasi(PrimitiveType.Cube, new Vector3(2f, 2.2f, 2f), new Color(0.20f, 0.24f, 0.36f));
     public DRModelYuvasi zemin = new DRModelYuvasi(PrimitiveType.Cube, new Vector3(1.94f, 0.4f, 1.94f), new Color(0.32f, 0.33f, 0.36f)) { zemineOturt = false, konumOfset = new Vector3(0f, -0.2f, 0f) };
     public DRModelYuvasi baslangicNoktasi = new DRModelYuvasi(PrimitiveType.Cube, new Vector3(1.6f, 0.05f, 1.6f), new Color(0.25f, 0.5f, 1f), 1.2f);
+    [Tooltip("Duvar meşalesi (KayKit torch). Boşsa basit bir çubuk + ateş")]
+    public DRModelYuvasi mesale = new DRModelYuvasi(PrimitiveType.Cylinder, new Vector3(0.5f, 0.9f, 0.5f), new Color(0.35f, 0.25f, 0.15f)) { zemineOturt = false };
+    [Tooltip("Lobide seçilebilecek karakterler (Disaridan/Karakterler'e eklenenler otomatik girer). 0. sıra: Koşucu yuvasındaki model")]
+    public GameObject[] karakterler = new GameObject[0];
     public DRModelYuvasi cikisKapisi = new DRModelYuvasi(PrimitiveType.Cylinder, new Vector3(0.9f, 1.2f, 0.9f), new Color(0.2f, 1f, 0.45f), 2.2f);
     public DRModelYuvasi alev = new DRModelYuvasi(PrimitiveType.Cylinder, new Vector3(1.2f, 2.4f, 1.2f), new Color(1f, 0.45f, 0.05f), 3f);
     public DRModelYuvasi kaya = new DRModelYuvasi(PrimitiveType.Sphere, new Vector3(1.6f, 1.6f, 1.6f), new Color(0.45f, 0.42f, 0.4f));
@@ -130,6 +134,16 @@ public class DRAyarlar : ScriptableObject
     [Tooltip("Déjà vu: koşucu turda kaç kez Rehber'in gözünden bakabilir")]
     public int dejavuHakki = 1;
     public float dejavuSuresi = 2f;
+
+    [Header("Görsel")]
+    [Tooltip("Her 100 duvar kenarının kaçında meşale olsun")]
+    [Range(0f, 30f)] public float mesaleYogunlugu = 7f;
+    public int mesaleEnFazla = 22;
+    public Color mesaleIsigi = new Color(1f, 0.58f, 0.22f);
+    public float mesaleSiddeti = 1.8f;
+    public float mesaleMenzili = 5f;
+    [Tooltip("Koşucu ekranında kenar kararması, kumlanma, gölge yaklaşınca kırmızılaşma")]
+    public bool sinematikEfekt = true;
 
     [Header("Kovalayan gölge ve saklanma")]
     [Tooltip("Bu seviyeden itibaren labirentte koşucuyu kovalayan bir gölge olur")]

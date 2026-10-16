@@ -41,6 +41,50 @@ public class DROyun : NetworkBehaviour
     public NetworkVariable<FixedString512Bytes> Mesaj = new NetworkVariable<FixedString512Bytes>();
     public NetworkVariable<Vector3> KosucuPoz = new NetworkVariable<Vector3>(Vector3.zero);
     public NetworkVariable<float> KosucuPil = new NetworkVariable<float>(1f);
+    // Lobide seçilen karakterler (DRYerel.KarakterModeli sırası)
+    public NetworkVariable<FixedString32Bytes> AdHost = new NetworkVariable<FixedString32Bytes>();
+    public NetworkVariable<FixedString32Bytes> AdMisafir = new NetworkVariable<FixedString32Bytes>();
+    public string BenimAdim => (IsServer ? AdHost.Value : AdMisafir.Value).ToString();
+    public string ArkadasAdi => (IsServer ? AdMisafir.Value : AdHost.Value).ToString();
+
+    public NetworkVariable<int> LevelHost = new NetworkVariable<int>(1);
+    public NetworkVariable<int> LevelMisafir = new NetworkVariable<int>(1);
+    public int ArkadasLeveli => IsServer ? LevelMisafir.Value : LevelHost.Value;
+
+    [Rpc(SendTo.Server)]
+    public void AdRpc(FixedString32Bytes ad, int level, RpcParams p = default)
+    {
+        level = Mathf.Clamp(level, 1, DRProfil.MaksLevel);
+        if (p.Receive.SenderClientId == NetworkManager.ServerClientId) { AdHost.Value = ad; LevelHost.Value = level; }
+        else { AdMisafir.Value = ad; LevelMisafir.Value = level; }
+    }
+
+    // Tur sonucu herkese: profil istatistikleri ve başarımlar için
+    public static event Action<int, int, float, int, bool, bool> TurSonucuGeldi;
+    public static event Action OyunBasladiOlayi;
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void SonucYayinRpc(int sonuc, int sebep, float sure, int seviye, bool hainTuru, bool rehberHaindi)
+        => TurSonucuGeldi?.Invoke(sonuc, sebep, sure, seviye, hainTuru, rehberHaindi);
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void OyunBaslaYayinRpc() => OyunBasladiOlayi?.Invoke();
+
+    void Sonuc(int sonuc, int sebep) =>
+        SonucYayinRpc(sonuc, sebep, TurZamani, Zorluk.Value, Mod == OyunModu.Hain, rehberHain);
+
+    public NetworkVariable<int> KarakterHost = new NetworkVariable<int>(0);
+    public NetworkVariable<int> KarakterMisafir = new NetworkVariable<int>(0);
+    public int BenimKarakter => IsServer ? KarakterHost.Value : KarakterMisafir.Value;
+    public int KosucuKarakteri => KosucuId.Value == NetworkManager.ServerClientId ? KarakterHost.Value : KarakterMisafir.Value;
+
+    [Rpc(SendTo.Server)]
+    public void KarakterSecRpc(int karakter, RpcParams p = default)
+    {
+        if (SuAnkiAsama != Asama.Lobi || karakter < 0 || karakter > 64) return;
+        if (p.Receive.SenderClientId == NetworkManager.ServerClientId) KarakterHost.Value = karakter;
+        else KarakterMisafir.Value = karakter;
+    }
     public NetworkVariable<bool> AnahtarAlindi = new NetworkVariable<bool>(false);
     public NetworkVariable<int> PilMaske = new NetworkVariable<int>(0);
 
@@ -146,6 +190,7 @@ public class DROyun : NetworkBehaviour
         Tur.Value = 0;
         oyunBitecek = false;
         sonrakiKosucuHost = IlkKosucuHost.Value;
+        OyunBaslaYayinRpc();
         YeniTur();
     }
 
@@ -259,6 +304,7 @@ public class DROyun : NetworkBehaviour
 
     void SureDoldu()
     {
+        Sonuc(2, -1);
         if (Mod == OyunModu.Hain) HainSonucu("Süre doldu!", false, false);
         else CanKaybet("Süre doldu!");
     }
@@ -299,6 +345,7 @@ public class DROyun : NetworkBehaviour
     public void CikisRpc(RpcParams p = default)
     {
         if (!Gecerli(p) || CikisKilitli) return;
+        Sonuc(0, -1);
         if (Mod == OyunModu.IsBirligi) CikisYayinRpc(Zorluk.Value, TurZamani, Tur.Value);
         if (Mod == OyunModu.Hain) { HainSonucu("ÇIKIŞA ULAŞILDI!", true, false); return; }
         Zorluk.Value++;
@@ -314,6 +361,7 @@ public class DROyun : NetworkBehaviour
 
     void KosucuOldu(int sebep)
     {
+        Sonuc(1, sebep);
         string olay = "Koşucu " + Sebepler[Mathf.Clamp(sebep, 0, Sebepler.Length - 1)] + "!";
         if (Mod == OyunModu.Hain) HainSonucu(olay, false, true);
         else CanKaybet(olay);

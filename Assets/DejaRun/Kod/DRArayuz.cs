@@ -21,6 +21,22 @@ public class DRArayuz : MonoBehaviour
     public GameObject ayarlarPanel;
     [Tooltip("Oyun içinde ESC ile açılan menü")]
     public GameObject duraklatPanel;
+    public GameObject karakterPanel;
+    public GameObject profilPanel;
+
+    [Header("Profil kartı (ana menü)")]
+    public TMP_Text profilAdText;
+    public TMP_Text profilAltText;
+    public TMP_Text profilLevelText;     // kartın sağındaki "LV 7" rozeti
+    public RectTransform profilXpDolgu;  // kartın altındaki ince XP çubuğu (anchorMax.x = oran)
+
+    [Header("Tur özeti (sonuç ekranı)")]
+    public GameObject ozetKart;
+    public TMP_Text ozetDegerler;
+    public TMP_Text ozetXpText;          // "+135 XP"
+    public TMP_Text ozetLevelText;       // "LV 4  ·  GEZGİN" / "LEVEL ATLADIN!"
+    public TMP_Text ozetXpSatirlar;      // XP dökümü
+    public RectTransform ozetXpDolgu;
 
     [Header("Ana menü")]
     public TMP_InputField ipInput;
@@ -40,6 +56,8 @@ public class DRArayuz : MonoBehaviour
     public Button hainButon;
     public Button ilkKosucuButon;
     public Button baslatButon;
+    public Button karakterButon;
+    public TMP_Text karakterText;
 
     [Header("Oyun içi (HUD)")]
     public TMP_Text hudRol;
@@ -78,7 +96,31 @@ public class DRArayuz : MonoBehaviour
     const string IP_ANAHTAR = "dejarun_ip";
     static string bekleyenMesaj = "";
 
-    bool mesgul, ayriliyor, nasilAcik, ayarlarAcik;
+    bool mesgul, ayriliyor, nasilAcik, ayarlarAcik, karakterAcik, profilAcik, adGonderildi, menudeydi;
+    int gonderilenLevel, ozetGorulenTur = -1, ozetSonLv;
+    float ozetBas;
+
+    public void KarakterAc() => karakterAcik = true;
+    public void KarakterKapat() => karakterAcik = false;
+    public void ProfilAc() { profilAcik = true; nasilAcik = ayarlarAcik = false; }
+    public void ProfilKapat() { profilAcik = false; ProfilKartiYenile(); }
+
+    void ProfilKartiYenile()
+    {
+        int xp = DRProfil.XP;
+        int lv = DRProfil.LevelHesapla(xp, out int ilerleme, out int gereken);
+        Yaz(profilAdText, $"{DRProfil.Ad}   <size=62%><color=#39E0FF>{DRProfil.Rutbe(lv)}</color></size>");
+        Yaz(profilLevelText, $"<size=55%><color=#7C8696>LV</color></size>{lv}");
+        Yaz(profilAltText, (gereken > 0 ? $"<color=#39E0FF>{ilerleme}/{gereken} XP</color>   ·   " : "<color=#39E0FF>MAKS LEVEL</color>   ·   ") +
+            $"{DRProfil.Kacis} KAÇIŞ   ·   <color=#FFB020>{DRProfil.AcikSayisi}/{DRProfil.Basarimlar.Length}</color> BAŞARIM");
+        Doldur(profilXpDolgu, DRProfil.Oran(xp));
+    }
+
+    static void Doldur(RectTransform r, float oran)
+    {
+        if (r == null) return;
+        r.anchorMax = new Vector2(Mathf.Clamp01(oran), r.anchorMax.y);
+    }
     // Ortak duraklatma (ağdan): zaman durduysa iki oyuncuda da girdi kapalı
     public static bool Duraklatildi => DROyun.Ornek != null && DROyun.Ornek.IsSpawned && DROyun.Ornek.ZamanDurdu;
 
@@ -287,6 +329,7 @@ public class DRArayuz : MonoBehaviour
         Bilgi(bekleyenMesaj);
         bekleyenMesaj = "";
         Yaz(anaRekorText, DRTercihler.RekorYazisi());
+        ProfilKartiYenile();
     }
 
     void OnDestroy()
@@ -373,6 +416,15 @@ public class DRArayuz : MonoBehaviour
     // ================================================================ butonlar: lobi
     public void ModIsBirligi() => DROyun.Ornek?.SunucuModSec(OyunModu.IsBirligi);
     public void ModHain() => DROyun.Ornek?.SunucuModSec(OyunModu.Hain);
+
+    public void KarakterDegistir()
+    {
+        var o = DROyun.Ornek;
+        if (o == null || !o.IsSpawned) return;
+        int n = Mathf.Max(1, DRYerel.KarakterSayisi), k = o.BenimKarakter;
+        do k = (k + 1) % n; while (k != 0 && !DRProfil.KarakterAcik(k));
+        o.KarakterSecRpc(k);
+    }
     public void IlkKosucuDegistir() => DROyun.Ornek?.SunucuIlkKosucuDegistir();
     public void Baslat() => DROyun.Ornek?.SunucuOyunuBaslat();
     public void LobiyeDon() => DROyun.Ornek?.SunucuLobiyeDon();
@@ -389,6 +441,20 @@ public class DRArayuz : MonoBehaviour
 
         Ac(anaMenu, !aktif && !ayriliyor); // "Nasıl oynanır" paneli menünün üstüne açılır
         Ac(nasilPanel, !aktif && nasilAcik);
+        Ac(profilPanel, !aktif && profilAcik);
+        if (!(hazir && a == Asama.Lobi)) karakterAcik = false;
+        Ac(karakterPanel, karakterAcik);
+        // Bağlanınca adımızı karşıya bildir
+        if (!hazir) adGonderildi = false;
+        else if (!adGonderildi || gonderilenLevel != DRProfil.Level)
+        {
+            adGonderildi = true;
+            gonderilenLevel = DRProfil.Level;
+            oyun.AdRpc(new Unity.Collections.FixedString32Bytes(DRProfil.Ad), gonderilenLevel);
+        }
+        bool menude = !aktif && !ayriliyor;
+        if (menude && !menudeydi) ProfilKartiYenile();
+        menudeydi = menude;
         // Oyun içi duraklatma menüsü (ESC). Oyun ağda devam eder, sadece bu ekran durur.
         // ESC: duraklatmayı başlatır (3 sn geri sayım, sonra iki oyuncuda da durur).
         // Duraklatılmışken ESC / DEVAM = "hazırım". İkisi de hazır olunca 3 sn sonra devam.
@@ -425,7 +491,11 @@ public class DRArayuz : MonoBehaviour
         bool host = oyun.IsServer;
         int n = oyun.OyuncuSayisi.Value;
 
-        Yaz(lobiOyuncuText, $"OYUNCULAR  {n}/2" + (n < 2 ? "   <color=#7C8696>arkadaşın bekleniyor...</color>" : "   <color=#39E0FF>hazır</color>"));
+        string adlar = n >= 2
+            ? $"   <color=#FFB020>{oyun.BenimAdim}</color> <size=70%><color=#7C8696>LV{DRProfil.Level}</color></size>  <color=#7C8696>&</color>  " +
+              $"<color=#39E0FF>{oyun.ArkadasAdi}</color> <size=70%><color=#7C8696>LV{oyun.ArkadasLeveli}</color></size>"
+            : "";
+        Yaz(lobiOyuncuText, $"OYUNCULAR  {n}/2" + (n < 2 ? "   <color=#7C8696>arkadaşın bekleniyor...</color>" : adlar));
 
         string baglanti;
         if (DRBaglanti.OnlineMi)
@@ -447,6 +517,12 @@ public class DRArayuz : MonoBehaviour
               $"Çıkışa ulaşınca seviye atlarsınız ve roller değişir. {A.baslangicCan} canınız var."
             : $"{A.hainTurSayisi} tur, puanla. Bazı turlarda Rehber'e gizlice <color=#FF4D47>HAİN</color> görevi verilir: koşucuyu tuzağa düşürmek!\n" +
               "Koşucu çıkarsa +2, dürüst Rehber +1. Hain Rehber koşucuyu öldürürse +2. Koşucu: rehberine güvenecek misin?");
+
+        int kSayi = DRYerel.KarakterSayisi;
+        if (karakterButon != null) karakterButon.gameObject.SetActive(kSayi > 1);
+        int arkadasK = host ? oyun.KarakterMisafir.Value : oyun.KarakterHost.Value;
+        Yaz(karakterText, $"KARAKTER:  {DRYerel.KarakterAdi(oyun.BenimKarakter)}" +
+            (n >= 2 ? $"   <size=70%><color=#7C8696>ARKADAŞ: {DRYerel.KarakterAdi(arkadasK)}</color></size>" : ""));
 
         bool benIlk = host ? oyun.IlkKosucuHost.Value : !oyun.IlkKosucuHost.Value;
         Yaz(lobiIlkKosucuText, "İLK KOŞUCU:  " + (benIlk ? "SEN" : "ARKADAŞIN"));
@@ -523,6 +599,20 @@ public class DRArayuz : MonoBehaviour
     {
         bool bitti = a == Asama.OyunBitti;
         Yaz(sonucBaslik, bitti ? "OYUN BİTTİ" : "TUR BİTTİ");
+        // Tur özeti kartı
+        var yerel = DRYerel.Ornek;
+        bool ozet = yerel != null && yerel.SonOzetTur == oyun.Tur.Value;
+        Ac(ozetKart, ozet);
+        if (ozet)
+        {
+            var o = yerel.SonOzet;
+            string sonuc = o.sonuc == 0 ? "<color=#59FF80>KAÇTI</color>" : o.sonuc == 1 ? "<color=#FF4D47>ÖLDÜ</color>" : "<color=#FFB020>SÜRE DOLDU</color>";
+            Yaz(ozetDegerler,
+                $"{sonuc}\n{o.sure:0.0} sn\n{o.tuzakGecis}\n{o.pil}\n{o.isaret}  /  {o.yol}\n{o.sinyal}\n{o.saklanma}\n" +
+                (o.kosucu ? (o.dejavuKullandi ? "kullanıldı" : "kullanılmadı") : "—"));
+            XpOzeti(oyun);
+        }
+
         string m = oyun.Mesaj.Value.ToString();
         if (DRTercihler.YeniRekor && DRTercihler.YeniRekorTur == oyun.Tur.Value)
             m += "\n<color=#FFB020><b>YENİ REKOR!</b></color>  " + DRTercihler.RekorYazisi().Replace("REKOR  ·  ", "");
@@ -534,6 +624,31 @@ public class DRArayuz : MonoBehaviour
             var t = lobiyeDonButon.GetComponentInChildren<TMP_Text>();
             if (t != null) t.text = oyun.IsServer ? "LOBİYE DÖN" : "HOST BEKLENİYOR";
         }
+    }
+
+    // XP kazancı: çubuk eski XP'den yeniye dolar, level atlanırsa parlar
+    void XpOzeti(DROyun oyun)
+    {
+        var k = DRProfil.SonKazanc;
+        if (!k.gecerli) return;
+        if (ozetGorulenTur != oyun.Tur.Value)
+        {
+            ozetGorulenTur = oyun.Tur.Value;
+            ozetBas = Time.unscaledTime;
+            ozetSonLv = k.eskiLv;
+        }
+        float t = Mathf.Clamp01((Time.unscaledTime - ozetBas - 0.6f) / 1.6f);
+        float e = 1f - Mathf.Pow(1f - t, 3f);
+        int xp = k.eskiXP + Mathf.RoundToInt(k.toplam * e);
+        int lv = DRProfil.LevelHesapla(xp, out int ilerleme, out int gereken);
+        if (lv > ozetSonLv) { ozetSonLv = lv; DRSes.Cal(DRSesTuru.Topla, 1f, 1.4f); }
+        Doldur(ozetXpDolgu, DRProfil.Oran(xp));
+        Yaz(ozetXpText, $"+{Mathf.RoundToInt(k.toplam * e)} XP");
+        bool atladi = lv > k.eskiLv;
+        Yaz(ozetLevelText, (atladi ? "<color=#59FF80><b>LEVEL ATLADIN!</b></color>   " : "") +
+            $"LV {lv}  <color=#7C8696>·</color>  <color=#39E0FF>{DRProfil.Rutbe(lv)}</color>" +
+            (gereken > 0 ? $"   <size=80%><color=#7C8696>{ilerleme}/{gereken}</color></size>" : ""));
+        Yaz(ozetXpSatirlar, k.satirlar);
     }
 
     // ================================================================ menüye dönüş

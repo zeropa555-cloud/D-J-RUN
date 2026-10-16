@@ -124,6 +124,7 @@ public class DRDunya : MonoBehaviour
         Piller.Clear();
         pilObjeleri.Clear();
         saklanmaObjeleri.Clear();
+        mesaleIsiklari.Clear();
         AnahtarVar = SahteVar = GolgeVar = false;
         Saklanmalar.Clear();
         anahtarObje = kilitObje = null;
@@ -338,6 +339,7 @@ public class DRDunya : MonoBehaviour
         A.baslangicNoktasi.Olustur("Baslangic", kok, KareMerkez(Baslangic), false, YuvaMalzemesi("baslangic", A.baslangicNoktasi));
         A.cikisKapisi.Olustur("Cikis", kok, KareMerkez(Cikis), false, YuvaMalzemesi("cikis", A.cikisKapisi));
         OgeleriInsaEt();
+        MesaleleriKur();
     }
 
     Material IzMalzemesi(TehlikeTuru t) =>
@@ -682,6 +684,7 @@ public class DRDunya : MonoBehaviour
     [System.NonSerialized] public int pilMaske;
 
     public int PilIndeksi(Vector2Int k) => Piller.IndexOf(k);
+    public bool TehlikeMi(Vector2Int k) => harita.ContainsKey(k);
 
     int KomsuZemin(Vector2Int p)
     {
@@ -926,8 +929,57 @@ public class DRDunya : MonoBehaviour
         return dx * dx + dz * dz > r * r;
     }
 
+    // ---- Duvar meşaleleri: karanlıkta küçük ışık adaları (koşucu için yön işareti)
+    readonly List<Light> mesaleIsiklari = new List<Light>();
+
+    void MesaleleriKur()
+    {
+        var kap = new GameObject("Mesaleler").transform;
+        kap.SetParent(kok, false);
+        var y4 = new[] { Vector2Int.right, Vector2Int.left, Vector2Int.up, Vector2Int.down };
+        int sayi = 0;
+        for (int z = 1; z < N - 1 && sayi < A.mesaleEnFazla; z++)
+            for (int x = 1; x < N - 1 && sayi < A.mesaleEnFazla; x++)
+            {
+                var p = new Vector2Int(x, z);
+                if (!ZeminMi(p) || harita.ContainsKey(p) || p == Baslangic || p == Cikis) continue;
+                foreach (var y in y4)
+                {
+                    if (ZeminMi(p + y)) continue; // o tarafta duvar yok
+                    // Seed'e bağlı olmadan ama iki bilgisayarda aynı: konumdan karma sayı
+                    int karma = ((x * 73856093) ^ (z * 19349663) ^ (y.x * 83492791 + y.y * 2654435)) & 0x7fffffff;
+                    if (karma % 1000 >= A.mesaleYogunlugu * 10f) continue;
+                    var yon = new Vector3(y.x, 0f, y.y);
+                    var m = new GameObject("Mesale").transform;
+                    m.SetParent(kap, false);
+                    m.position = KareMerkez(p) + yon * (KARE * 0.46f) + Vector3.up * 1.55f;
+                    m.rotation = Quaternion.LookRotation(-yon); // yüzü koridora
+                    A.mesale.Olustur("Model", m, m.position, false, YuvaMalzemesi("mesale", A.mesale));
+                    // Küçük gerçek ateş (parçacık); ışığı ayrı ekleniyor
+                    var ates = AtesOlustur(m, m.position + Vector3.up * 0.42f + yon * 0.05f);
+                    ates.localScale = Vector3.one * 0.22f;
+                    foreach (var l in ates.GetComponentsInChildren<Light>()) Destroy(l.gameObject);
+                    var isik = new GameObject("Isik").AddComponent<Light>();
+                    isik.transform.SetParent(m, false);
+                    isik.transform.position = m.position + Vector3.up * 0.55f - yon * 0.35f;
+                    isik.type = LightType.Point;
+                    isik.color = A.mesaleIsigi;
+                    isik.range = A.mesaleMenzili;
+                    isik.intensity = A.mesaleSiddeti;
+                    isik.shadows = LightShadows.None;
+                    mesaleIsiklari.Add(isik);
+                    sayi++;
+                    break; // bir kareye bir meşale
+                }
+            }
+    }
+
     void OgeleriGuncelle(float t)
     {
+        // Meşaleler titrer
+        for (int i = 0; i < mesaleIsiklari.Count; i++)
+            if (mesaleIsiklari[i] != null)
+                mesaleIsiklari[i].intensity = A.mesaleSiddeti * (0.75f + 0.35f * Mathf.PerlinNoise(Time.time * 3.1f, i * 7.3f));
         float sallan = Mathf.Sin(Time.time * 2.4f) * 0.12f;
         if (anahtarObje != null)
         {

@@ -92,6 +92,23 @@ MonoBehaviour:
     yedekSekil: 3
     yedekRenk: {r: 0.25, g: 0.5, b: 1, a: 1}
     yedekIsik: 1.2
+  mesale:
+    model: {fileID: 919132149155446097, guid: c32cfc2e6d962114094a259c6b1ae96a, type: 3}
+    olcekModu: 0
+    hedefBoyut: {x: 0.5, y: 0.9, z: 0.5}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 0
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 2
+    yedekRenk: {r: 0.35, g: 0.25, b: 0.15, a: 1}
+    yedekIsik: 0
+  karakterler:
+  - {fileID: 919132149155446097, guid: a9cb82049f8060549a65533a6bb40d21, type: 3}
+  - {fileID: 919132149155446097, guid: 077e464ccc9b9944b8fca54abd1d3249, type: 3}
+  - {fileID: 919132149155446097, guid: fef116579c43de6499ad2784bfb63faa, type: 3}
+  - {fileID: 919132149155446097, guid: 5b9f42ebb560ba04286bd77d2c2054fd, type: 3}
+  - {fileID: 919132149155446097, guid: 91efb0634712a2045b75f4daaf13ef1a, type: 3}
   cikisKapisi:
     model: {fileID: 919132149155446097, guid: 8b5cc8d260948f74b8b0b5b5607d8ef3, type: 3}
     olcekModu: 0
@@ -169,6 +186,12 @@ MonoBehaviour:
   pilDolum: 0.6
   dejavuHakki: 1
   dejavuSuresi: 2
+  mesaleYogunlugu: 7
+  mesaleEnFazla: 22
+  mesaleIsigi: {r: 1, g: 0.58, b: 0.22, a: 1}
+  mesaleSiddeti: 1.8
+  mesaleMenzili: 5
+  sinematikEfekt: 1
   golgeSeviyesi: 3
   golgeGecikme: 10
   golgeHizi: 2.2

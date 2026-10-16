@@ -1,0 +1,85 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// DÉJÀ RUN - Profil paneli: oyuncu adı, istatistikler, başarım rozetleri
+public class DRProfilPaneli : MonoBehaviour
+{
+    public TMP_InputField adInput;
+    public TMP_Text[] degerler;       // istatistik kartlarının değerleri (sırası aşağıda)
+    public Image[] rozetIkon;
+    public Image[] rozetArka;
+    public TMP_Text[] rozetAd;
+    public TMP_Text[] rozetAciklama;
+    public Sprite kilitIkon;
+    public Sprite[] basarimIkonlari;  // DRProfil.Basarimlar sırasıyla
+    public TMP_Text rozetSayac;
+    public Button sifirlaButon;
+    [Header("Level")]
+    public TMP_Text levelText, rutbeText, xpText, sonrakiText;
+    public RectTransform xpDolgu;
+
+    static readonly Color Acik = new Color(1f, 0.69f, 0.13f);
+    static readonly Color Kapali = new Color(1f, 1f, 1f, 0.18f);
+
+    void Awake()
+    {
+        if (adInput != null) adInput.onEndEdit.AddListener(v => { DRProfil.Ad = v; adInput.SetTextWithoutNotify(DRProfil.Ad); });
+        if (sifirlaButon != null) sifirlaButon.onClick.AddListener(() => { DRProfil.Sifirla(); Yenile(); });
+    }
+
+    void OnEnable() => Yenile();
+
+    public void Yenile()
+    {
+        if (adInput != null) adInput.SetTextWithoutNotify(DRProfil.Ad);
+        int xp = DRProfil.XP;
+        int lv = DRProfil.LevelHesapla(xp, out int ilerleme, out int gereken);
+        if (levelText != null) levelText.text = lv.ToString();
+        if (rutbeText != null) rutbeText.text = DRProfil.Rutbe(lv);
+        if (xpText != null) xpText.text = gereken > 0 ? $"{ilerleme} / {gereken} XP" : "MAKS LEVEL";
+        if (xpDolgu != null) xpDolgu.anchorMax = new Vector2(DRProfil.Oran(xp), xpDolgu.anchorMax.y);
+        if (sonrakiText != null)
+        {
+            int r = DRProfil.SonrakiRutbeLv(lv);
+            string kar = "";
+            for (int i = 0; i < DRYerel.KarakterSayisi; i++)
+                if (DRProfil.KarakterLeveli(i) > lv) { kar = $"{DRYerel.KarakterAdi(i)}: LV {DRProfil.KarakterLeveli(i)}"; break; }
+            sonrakiText.text = (r > 0 ? $"SONRAKİ RÜTBE: {DRProfil.Rutbe(r)} (LV {r})" : "EN YÜKSEK RÜTBE") +
+                               (kar != "" ? $"   ·   {kar}" : "");
+        }
+        string[] d =
+        {
+            DRProfil.Oyun.ToString(),
+            DRProfil.Tur.ToString(),
+            DRProfil.Kacis.ToString(),
+            DRProfil.Olum.ToString(),
+            DRTercihler.RekorSeviye > 0 ? DRTercihler.RekorSeviye.ToString() : "—",
+            DRTercihler.RekorSure > 0f ? $"{DRTercihler.RekorSure:0.0} sn" : "—",
+            $"{DRProfil.KosucuTur} / {DRProfil.RehberTur}",
+            DRProfil.SureYazisi(DRProfil.Sure),
+            DRProfil.EnCokOldugun(),
+        };
+        for (int i = 0; i < degerler.Length && i < d.Length; i++) if (degerler[i] != null) degerler[i].text = d[i];
+
+        var b = DRProfil.Basarimlar;
+        for (int i = 0; i < b.Length; i++)
+        {
+            bool acik = DRProfil.Acik(b[i].id);
+            if (i < rozetIkon.Length && rozetIkon[i] != null)
+            {
+                rozetIkon[i].sprite = acik && basarimIkonlari != null && i < basarimIkonlari.Length ? basarimIkonlari[i] : kilitIkon;
+                rozetIkon[i].color = acik ? Acik : Kapali;
+            }
+            if (i < rozetArka.Length && rozetArka[i] != null)
+                rozetArka[i].color = acik ? new Color(1f, 0.69f, 0.13f, 0.16f) : new Color(1f, 1f, 1f, 0.05f);
+            if (i < rozetAd.Length && rozetAd[i] != null)
+            {
+                rozetAd[i].text = b[i].ad;
+                rozetAd[i].color = acik ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            }
+            if (i < rozetAciklama.Length && rozetAciklama[i] != null) rozetAciklama[i].text = b[i].aciklama;
+        }
+        if (rozetSayac != null) rozetSayac.text = $"{DRProfil.AcikSayisi} / {b.Length}";
+    }
+}
