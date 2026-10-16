@@ -68,7 +68,7 @@ public class DRButonEfekt : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     // Tüm butonlar tek bir ses kaynağını paylaşır
     static AudioSource kaynak;
-    static void Cal(AudioClip k, float carpan)
+    public static void Cal(AudioClip k, float carpan)
     {
         if (k == null) return;
         if (kaynak == null)
@@ -79,7 +79,7 @@ public class DRButonEfekt : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             kaynak.playOnAwake = false;
             kaynak.spatialBlend = 0f;
         }
-        kaynak.PlayOneShot(k, DRAyarlar.Al().arayuzSesSeviyesi * carpan);
+        kaynak.PlayOneShot(k, DRAyarlar.Al().arayuzSesSeviyesi * DRTercihler.ArayuzSes * carpan);
     }
     public void OnPointerExit(PointerEventData e) { ustunde = false; basili = false; }
     public void OnPointerDown(PointerEventData e) => basili = true;

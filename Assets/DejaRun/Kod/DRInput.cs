@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 // DÉJÀ RUN - Klavye / fare okuma.
 // Proje yeni Input System'i kullanıyor; eski Input Manager'a geçilirse de çalışır.
-public enum DRTus { Q, Bir, Iki, Uc, Esc }
+public enum DRTus { Q, Bir, Iki, Uc, Esc, E }
 
 public static class DRInput
 {
@@ -42,6 +42,7 @@ public static class DRInput
             case DRTus.Iki: return k.digit2Key.wasPressedThisFrame || k.numpad2Key.wasPressedThisFrame;
             case DRTus.Uc: return k.digit3Key.wasPressedThisFrame || k.numpad3Key.wasPressedThisFrame;
             case DRTus.Esc: return k.escapeKey.wasPressedThisFrame;
+            case DRTus.E: return k.eKey.wasPressedThisFrame;
         }
         return false;
 #else
@@ -52,6 +53,7 @@ public static class DRInput
             case DRTus.Iki: return Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2);
             case DRTus.Uc: return Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3);
             case DRTus.Esc: return Input.GetKeyDown(KeyCode.Escape);
+            case DRTus.E: return Input.GetKeyDown(KeyCode.E);
         }
         return false;
 #endif
@@ -64,6 +66,26 @@ public static class DRInput
         return m != null && m.leftButton.wasPressedThisFrame;
 #else
         return Input.GetMouseButtonDown(0);
+#endif
+    }
+
+    public static bool SolBasili()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var m = Mouse.current;
+        return m != null && m.leftButton.isPressed;
+#else
+        return Input.GetMouseButton(0);
+#endif
+    }
+
+    public static bool SolBirakildi()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var m = Mouse.current;
+        return m != null && m.leftButton.wasReleasedThisFrame;
+#else
+        return Input.GetMouseButtonUp(0);
 #endif
     }
 

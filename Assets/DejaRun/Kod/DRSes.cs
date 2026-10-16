@@ -6,7 +6,7 @@ using UnityEngine;
 // Kendi sesini koymak istersen: Ayarlar > Oyun sesleri.
 public enum DRSesTuru
 {
-    Ping, Dur, Kos, Bekle, Ayak, Ates, KayaGurultu, KayaCarpma, Diken, Cokme, Kalp, Olum, Cikis
+    Ping, Dur, Kos, Bekle, Ayak, Ates, KayaGurultu, KayaCarpma, Diken, Cokme, Kalp, Olum, Cikis, Bicak, Topla, Kapi, Dejavu, Nefes, Hirlama
 }
 
 public static class DRSes
@@ -97,6 +97,12 @@ public static class DRSes
             case DRSesTuru.Cokme: return new[] { Yap("cokme", 0.8f, Cokme) };
             case DRSesTuru.Kalp: return new[] { Yap("kalp", 0.5f, Kalp) };
             case DRSesTuru.Olum: return new[] { Yap("olum", 0.8f, Olum) };
+            case DRSesTuru.Bicak: return new[] { Yap("bicak", 0.5f, Bicak) };
+            case DRSesTuru.Topla: return new[] { Yap("topla", 0.35f, Topla) };
+            case DRSesTuru.Kapi: return new[] { Yap("kapi", 0.45f, Kapi) };
+            case DRSesTuru.Dejavu: return new[] { Yap("dejavu", 1.2f, Dejavu) };
+            case DRSesTuru.Nefes: return new[] { Yap("nefes", 3.2f, Nefes) };
+            case DRSesTuru.Hirlama: return new[] { Yap("hirlama", 1.1f, Hirlama) };
             default: return new[] { Yap("cikis", 0.7f, Cikis) };
         }
     }
@@ -212,6 +218,65 @@ public static class DRSes
     {
         float Vur(float x) => x > 0f ? Sin(55f, x) * Mathf.Exp(-x * 22f) : 0f;
         return (Vur(t) + 0.7f * Vur(t - 0.17f)) * 0.9f;
+    }
+
+    static float Bicak(float t, float s, System.Random r)
+    {
+        // "Vuuş": yükselip alçalan hava sesi
+        if (t < 0.0001f) { lp1 = 0f; lp2 = 0f; }
+        float zarf = Mathf.Sin(Mathf.PI * t / s);
+        float k = Mathf.Lerp(0.05f, 0.35f, zarf);       // ortada daha tiz
+        lp1 += (Gurultu(r) - lp1) * k;
+        lp2 += (lp1 - lp2) * k;
+        return (lp1 - lp2) * 3.2f * zarf * zarf;
+    }
+
+    static float Topla(float t, float s, System.Random r)
+    {
+        // Parlak "tring": iki hızlı yükselen nota
+        float f = t < 0.09f ? 988f : 1480f;
+        float p = t < 0.09f ? t : t - 0.09f;
+        return (Sin(f, t) + 0.3f * Sin(f * 2f, t)) * 0.3f * Mathf.Exp(-p * 12f);
+    }
+
+    static float Kapi(float t, float s, System.Random r)
+    {
+        // Ağır metal kapı: gürültülü sürtünme + sonda "küt"
+        if (t < 0.0001f) lp1 = 0f;
+        lp1 += (Gurultu(r) - lp1) * 0.08f;
+        float surt = lp1 * 1.5f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, t / 0.32f));
+        float kut = t > 0.32f ? Sin(62f, t) * Mathf.Exp(-(t - 0.32f) * 25f) : 0f;
+        return (surt + kut) * 0.6f;
+    }
+
+    static float Dejavu(float t, float s, System.Random r)
+    {
+        // Rüya gibi, titreyen geri sarma tonu
+        float f = Mathf.Lerp(880f, 330f, t / s);
+        float tit = 1f + 0.5f * Sin(7f, t);
+        return (Sin(f, t) * 0.25f + Sin(f * 1.5f, t) * 0.12f) * tit * Mathf.Sin(Mathf.PI * t / s);
+    }
+
+    static float Nefes(float t, float s, System.Random r)
+    {
+        // Ağır, hırıltılı nefes: içeri (1.4 sn) - dışarı (1.6 sn), döngü
+        if (t < 0.0001f) { lp1 = 0f; lp2 = 0f; }
+        float faz = t < 1.4f ? Mathf.Sin(Mathf.PI * t / 1.4f) : Mathf.Sin(Mathf.PI * (t - 1.4f) / 1.8f);
+        float k = t < 1.4f ? 0.12f : 0.07f;
+        lp1 += (Gurultu(r) - lp1) * k;
+        lp2 += (lp1 - lp2) * 0.3f;
+        float hirilti = 1f + 0.6f * Mathf.Sin(2f * Mathf.PI * 38f * t);
+        return (lp1 - lp2) * 2.6f * faz * faz * hirilti;
+    }
+
+    static float Hirlama(float t, float s, System.Random r)
+    {
+        // Alçak, titreyen hırlama
+        if (t < 0.0001f) lp1 = 0f;
+        lp1 += (Gurultu(r) - lp1) * 0.05f;
+        float zarf = Mathf.Sin(Mathf.PI * t / s);
+        float ton = Mathf.Sign(Sin(48f + 10f * Sin(3f, t), t)) * 0.25f + Sin(96f, t) * 0.2f;
+        return (ton * (0.6f + 0.4f * Sin(23f, t)) + lp1 * 1.2f) * zarf * 0.7f;
     }
 
     static float Olum(float t, float s, System.Random r)

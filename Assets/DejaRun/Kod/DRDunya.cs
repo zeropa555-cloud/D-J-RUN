@@ -6,7 +6,7 @@ using UnityEngine;
 // Objeler DRAyarlar'daki model yuvalarından oluşur (model yoksa basit şekiller).
 // Tuzaklar zamana bağlı bir formülle çalışır: "3 saniye sonrasını göstermek" = formüle şimdi + 3 vermek.
 
-public enum TehlikeTuru { CokenZemin = 0, Alev = 1, Kaya = 2, Diken = 3 }
+public enum TehlikeTuru { CokenZemin = 0, Alev = 1, Kaya = 2, Diken = 3, Bicak = 4 }
 
 public class Tehlike
 {
@@ -26,7 +26,13 @@ public class Tehlike
         return a - periyot * Mathf.Floor(a / periyot);
     }
 
-    public bool Aktif(float t) => YerelFaz(t) < sure;
+    public bool bicakX;          // bıçak koridoru x yönünde mi (sallanma yönü)
+
+    // Sallanan bıçak: en alttan geçerken (açı ~0) öldürür, her turda iki kez
+    public const float BICAK_ESIK = 0.3f;
+    public float BicakAcisi(float lp) => Mathf.Cos(2f * Mathf.PI * lp / periyot);
+    public bool AktifFaz(float lp) => tur == TehlikeTuru.Bicak ? Mathf.Abs(BicakAcisi(lp)) < BICAK_ESIK : lp < sure;
+    public bool Aktif(float t) => AktifFaz(YerelFaz(t));
 }
 
 public class DRDunya : MonoBehaviour
@@ -114,10 +120,19 @@ public class DRDunya : MonoBehaviour
         kok = null;
         tehlikeler.Clear();
         harita.Clear();
+        kapilar.Clear();
+        Piller.Clear();
+        pilObjeleri.Clear();
+        saklanmaObjeleri.Clear();
+        AnahtarVar = SahteVar = GolgeVar = false;
+        Saklanmalar.Clear();
+        anahtarObje = kilitObje = null;
+        anahtarAlindi = false;
+        pilMaske = 0;
     }
 
     // gorucu = true ise tuzak kareleri renkli işaretli görünür (sadece Rehber'in ekranında)
-    public void Kur(int seed, int zorluk, bool gorucu)
+    public void Kur(int seed, int zorluk, bool gorucu, bool ogeler = true)
     {
         Temizle();
         // Ayarlar değişmiş olabilir: malzemeleri tazele
@@ -206,8 +221,8 @@ public class DRDunya : MonoBehaviour
                 var h = new Tehlike
                 {
                     kare = p,
-                    tur = r < 0.35 ? TehlikeTuru.CokenZemin : r < 0.6 ? TehlikeTuru.Alev
-                        : r < 0.8 ? TehlikeTuru.Kaya : TehlikeTuru.Diken,
+                    tur = r < 0.3 ? TehlikeTuru.CokenZemin : r < 0.5 ? TehlikeTuru.Alev
+                        : r < 0.67 ? TehlikeTuru.Kaya : r < 0.84 ? TehlikeTuru.Diken : TehlikeTuru.Bicak,
                     periyot = 2.8f + (float)rng.NextDouble() * 2.4f
                 };
                 h.sure = h.tur == TehlikeTuru.CokenZemin ? 1.0f + (float)rng.NextDouble() * 0.6f
@@ -215,11 +230,20 @@ public class DRDunya : MonoBehaviour
                        : h.tur == TehlikeTuru.Diken ? 0.9f + (float)rng.NextDouble() * 0.5f
                        : 0.5f;
                 h.faz = (float)rng.NextDouble() * h.periyot;
+                if (h.tur == TehlikeTuru.Bicak)
+                {
+                    // Bıçak sadece düz koridora konur (yoksa diken olur)
+                    bool xYonu = !duvar[x - 1, z] && !duvar[x + 1, z] && duvar[x, z - 1] && duvar[x, z + 1];
+                    bool zYonu = !duvar[x, z - 1] && !duvar[x, z + 1] && duvar[x - 1, z] && duvar[x + 1, z];
+                    if (xYonu || zYonu) h.bicakX = xYonu;
+                    else h.tur = TehlikeTuru.Diken;
+                }
                 tehlikeler.Add(h);
                 harita[p] = h;
             }
         }
 
+        if (ogeler) OgeleriYerlestir(rng, zorluk, mesafe);
         Insa();
     }
 
@@ -269,8 +293,8 @@ public class DRDunya : MonoBehaviour
                     h.ses = DRSes.UcBoyutlu(sg, A.tuzakDuyulmaMesafesi);
                 }
 
-                // Rehber'e özel renkli işaret (zeminin hemen üstünde ince plaka)
-                if (gorucuGorunumu)
+                // Rehber'e özel renkli işaret (zeminin hemen üstünde ince plaka).
+                // Koşucuda da kurulur ama koşucu kamerası bu katmanı görmez (déjà vu anında görür)
                 {
                     var iz = GameObject.CreatePrimitive(PrimitiveType.Cube);
                     Destroy(iz.GetComponent<Collider>());
@@ -304,17 +328,23 @@ public class DRDunya : MonoBehaviour
                     h.efektY = h.efekt.position.y;
                     h.efekt.gameObject.SetActive(false);
                 }
+                else if (h.tur == TehlikeTuru.Bicak)
+                {
+                    h.efekt = BicakOlustur(tuzaklar, m, h.bicakX);
+                }
             }
         }
 
         A.baslangicNoktasi.Olustur("Baslangic", kok, KareMerkez(Baslangic), false, YuvaMalzemesi("baslangic", A.baslangicNoktasi));
         A.cikisKapisi.Olustur("Cikis", kok, KareMerkez(Cikis), false, YuvaMalzemesi("cikis", A.cikisKapisi));
+        OgeleriInsaEt();
     }
 
     Material IzMalzemesi(TehlikeTuru t) =>
         t == TehlikeTuru.CokenZemin ? M("izCoken", A.cokenZeminIzi)
         : t == TehlikeTuru.Alev ? M("izAlev", A.alevIzi)
         : t == TehlikeTuru.Diken ? M("izDiken", A.dikenIzi)
+        : t == TehlikeTuru.Bicak ? M("izBicak", A.bicakIzi)
         : M("izKaya", A.kayaIzi);
 
     const float DikenDerinligi = 1.2f;
@@ -378,6 +408,40 @@ public class DRDunya : MonoBehaviour
         return go.transform;
     }
 
+    // Sallanan bıçak: tavandaki mafsal + uzun kol + koridoru kesen geniş bıçak (ağzı parlak)
+    Transform BicakOlustur(Transform ebeveyn, Vector3 merkez, bool xYonu)
+    {
+        var pivot = new GameObject("Bicak").transform;
+        pivot.SetParent(ebeveyn, false);
+        pivot.position = merkez + Vector3.up * 3.1f;
+        // x koridorunda z ekseni etrafında sallanır (bıçak koridoru enine keser)
+        pivot.rotation = xYonu ? Quaternion.identity : Quaternion.Euler(0f, 90f, 0f);
+
+        var govde = new GameObject("Govde").transform; // sallanan kısım
+        govde.SetParent(pivot, false);
+
+        var celik = M("bicakCelik", new Color(0.62f, 0.64f, 0.7f));
+        var agiz = M("bicakAgiz", new Color(1f, 0.25f, 0.2f), 1.6f);
+        Parca(PrimitiveType.Cylinder, govde, new Vector3(0f, -1.1f, 0f), new Vector3(0.09f, 1.1f, 0.09f), celik, Quaternion.identity);
+        Parca(PrimitiveType.Cube, govde, new Vector3(0f, -2.35f, 0f), new Vector3(0.08f, 0.55f, KARE * 0.85f), celik, Quaternion.identity);
+        Parca(PrimitiveType.Cube, govde, new Vector3(0f, -2.65f, 0f), new Vector3(0.1f, 0.05f, KARE * 0.85f), agiz, Quaternion.identity);
+        Parca(PrimitiveType.Sphere, pivot, Vector3.zero, Vector3.one * 0.3f, celik, Quaternion.identity);
+        return pivot;
+    }
+
+    static GameObject Parca(PrimitiveType tur, Transform ebeveyn, Vector3 yer, Vector3 olcek, Material mat, Quaternion don)
+    {
+        var g = GameObject.CreatePrimitive(tur);
+        var c = g.GetComponent<Collider>();
+        if (Application.isPlaying) Destroy(c); else DestroyImmediate(c);
+        g.transform.SetParent(ebeveyn, false);
+        g.transform.localPosition = yer;
+        g.transform.localRotation = don;
+        g.transform.localScale = olcek;
+        g.GetComponent<Renderer>().sharedMaterial = mat;
+        return g;
+    }
+
     static Material parcacik;
     static Material ParcacikMalzemesi()
     {
@@ -402,10 +466,12 @@ public class DRDunya : MonoBehaviour
     [System.NonSerialized] public float izOnsezi;
     // İşaretli haritada bile uzaktaki tuzak efektlerini gizle (menüdeki koşucu görüntüsü için)
     [System.NonSerialized] public bool uzaktakiniGizle;
+    // Tur tekrarında her şey görünsün
+    [System.NonSerialized] public bool hepsiniGoster;
 
     bool Gizli(Tehlike h)
     {
-        if (gorucuGorunumu && !uzaktakiniGizle) return false;
+        if (hepsiniGoster || (gorucuGorunumu && !uzaktakiniGizle)) return false;
         float dx = h.kare.x * KARE - kosucuKonumu.x, dz = h.kare.y * KARE - kosucuKonumu.z;
         float r = A.tuzakGorusMesafesi;
         return dx * dx + dz * dz > r * r;
@@ -413,12 +479,13 @@ public class DRDunya : MonoBehaviour
 
     public void Guncelle(float t)
     {
+        OgeleriGuncelle(t);
         foreach (var h in tehlikeler)
         {
             float lp = h.YerelFaz(t);
             bool gizli = Gizli(h);
             // Uzaktaki tuzak koşucu için "boşta" gibi görünür (ölümcüllük ayrıca hesaplanır)
-            bool aktif = lp < h.sure && !gizli;
+            bool aktif = h.AktifFaz(lp) && !gizli;
             bool izAktif = izOnsezi > 0f ? h.Aktif(t + izOnsezi) : aktif;
             if (h.ses != null) TuzakSesi(h, lp);
             switch (h.tur)
@@ -460,6 +527,13 @@ public class DRDunya : MonoBehaviour
                     }
                     break;
                 }
+                case TehlikeTuru.Bicak:
+                {
+                    if (h.efekt.gameObject.activeSelf == gizli) h.efekt.gameObject.SetActive(!gizli);
+                    if (!gizli)
+                        h.efekt.GetChild(0).localRotation = Quaternion.Euler(0f, 0f, 62f * h.BicakAcisi(lp));
+                    break;
+                }
                 case TehlikeTuru.Kaya:
                 {
                     const float dusus = 0.8f;
@@ -481,7 +555,7 @@ public class DRDunya : MonoBehaviour
             }
 
             // Alev ve kaya işaretleri de çalışırken kızarsın (çöken zemin / diken yukarıda yapıyor)
-            if ((h.tur == TehlikeTuru.Alev || h.tur == TehlikeTuru.Kaya) && h.iz != null)
+            if ((h.tur == TehlikeTuru.Alev || h.tur == TehlikeTuru.Kaya || h.tur == TehlikeTuru.Bicak) && h.iz != null)
             {
                 var hedef = izAktif ? M("aktif" + h.tur, A.cokenZeminAktif, 1.2f) : IzMalzemesi(h.tur);
                 if (h.iz.sharedMaterial != hedef) h.iz.sharedMaterial = hedef;
@@ -492,9 +566,12 @@ public class DRDunya : MonoBehaviour
     // Tuzak görünmese de sesi duyulur: koşucu için önemli ipucu
     void TuzakSesi(Tehlike h, float lp)
     {
-        bool calisiyor = lp < h.sure;
+        bool calisiyor = h.AktifFaz(lp);
         switch (h.tur)
         {
+            case TehlikeTuru.Bicak:
+                if (calisiyor && !h.sesAktif) h.ses.PlayOneShot(DRSes.Klip(DRSesTuru.Bicak));
+                break;
             case TehlikeTuru.Alev:
                 if (calisiyor && !h.ses.isPlaying)
                 {
@@ -525,6 +602,388 @@ public class DRDunya : MonoBehaviour
                 break;
         }
         h.sesAktif = calisiyor;
+    }
+
+    // ================================================================== EŞYALAR / ÖZEL KARELER
+    // Anahtar (kilitli çıkış), sahte çıkış, piller, zamanlı kapılar. Hepsi seed'den: iki bilgisayarda aynı.
+    public class Kapi
+    {
+        public Vector2Int kare;
+        public bool xYonu;
+        public float periyot, faz, acikOran;
+        public Transform panel;
+        public BoxCollider carpisma;
+        public Renderer iz;
+        public AudioSource ses;
+        public bool sonKapali;
+
+        public bool Kapali(float t)
+        {
+            float a = t - faz;
+            float lp = a - periyot * Mathf.Floor(a / periyot);
+            return lp >= periyot * acikOran;
+        }
+    }
+
+    public bool GolgeVar { get; private set; }
+    public Vector2Int GolgeBaslangic { get; private set; }
+    public readonly List<Vector2Int> Saklanmalar = new List<Vector2Int>();
+    readonly List<Transform> saklanmaObjeleri = new List<Transform>();
+    public bool SaklanmaMi(Vector2Int k) => Saklanmalar.Contains(k);
+
+    public Vector2Int RastgeleZemin(System.Random r)
+    {
+        for (int i = 0; i < 100; i++)
+        {
+            var p = new Vector2Int(r.Next(1, N - 1), r.Next(1, N - 1));
+            if (ZeminMi(p)) return p;
+        }
+        return Baslangic;
+    }
+
+    // En kısa yol (BFS). yol: bas dahil, son dahil
+    public void YolBul(Vector2Int bas, Vector2Int son, List<Vector2Int> yol)
+    {
+        yol.Clear();
+        if (!ZeminMi(bas) || !ZeminMi(son)) return;
+        var once = new Dictionary<Vector2Int, Vector2Int> { [bas] = bas };
+        var q = new Queue<Vector2Int>();
+        q.Enqueue(bas);
+        var y4 = new[] { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+        while (q.Count > 0)
+        {
+            var k = q.Dequeue();
+            if (k == son) break;
+            foreach (var y in y4)
+            {
+                var n = k + y;
+                if (!ZeminMi(n) || once.ContainsKey(n)) continue;
+                once[n] = k;
+                q.Enqueue(n);
+            }
+        }
+        if (!once.ContainsKey(son)) return;
+        for (var k = son; k != bas; k = once[k]) yol.Add(k);
+        yol.Add(bas);
+        yol.Reverse();
+    }
+
+    public bool AnahtarVar { get; private set; }
+    public Vector2Int Anahtar { get; private set; }
+    public bool SahteVar { get; private set; }
+    public Vector2Int SahteCikis { get; private set; }
+    public readonly List<Vector2Int> Piller = new List<Vector2Int>();
+    readonly List<Transform> pilObjeleri = new List<Transform>();
+    readonly List<Kapi> kapilar = new List<Kapi>();
+    Transform anahtarObje, kilitObje;
+
+    // Ağdan gelen durum (DRYerel her kare yazar)
+    [System.NonSerialized] public bool anahtarAlindi;
+    [System.NonSerialized] public int pilMaske;
+
+    public int PilIndeksi(Vector2Int k) => Piller.IndexOf(k);
+
+    int KomsuZemin(Vector2Int p)
+    {
+        int n = 0;
+        if (ZeminMi(p + Vector2Int.right)) n++;
+        if (ZeminMi(p + Vector2Int.left)) n++;
+        if (ZeminMi(p + Vector2Int.up)) n++;
+        if (ZeminMi(p + Vector2Int.down)) n++;
+        return n;
+    }
+
+    void OgeleriYerlestir(System.Random rng, int zorluk, int[,] mesafe)
+    {
+        var dolu = new HashSet<Vector2Int>(harita.Keys) { Baslangic, Cikis };
+        var cikmazlar = new List<Vector2Int>();
+        for (int z = 1; z < N - 1; z++)
+            for (int x = 1; x < N - 1; x++)
+            {
+                var p = new Vector2Int(x, z);
+                if (!duvar[x, z] && !dolu.Contains(p) && KomsuZemin(p) == 1 && mesafe[x, z] > 2) cikmazlar.Add(p);
+            }
+        // En uzaktan yakına
+        cikmazlar.Sort((a, b) => mesafe[b.x, b.y].CompareTo(mesafe[a.x, a.y]));
+
+        // Anahtar: uzak çıkmazlardan biri (çıkışın yanında olmasın)
+        if (zorluk >= A.anahtarSeviyesi && cikmazlar.Count > 0)
+        {
+            int ust = Mathf.Max(1, cikmazlar.Count / 2);
+            var a = cikmazlar[rng.Next(ust)];
+            Anahtar = a;
+            AnahtarVar = true;
+            cikmazlar.Remove(a);
+            dolu.Add(a);
+        }
+
+        // Sahte çıkış: kalan en uzak çıkmaz
+        if (zorluk >= A.sahteCikisSeviyesi && cikmazlar.Count > 0)
+        {
+            SahteCikis = cikmazlar[0];
+            SahteVar = true;
+            cikmazlar.RemoveAt(0);
+            dolu.Add(SahteCikis);
+        }
+
+        // Piller: önce çıkmazlar, yetmezse rastgele boş kare
+        int pil = A.pilSayisi + zorluk / 2;
+        for (int i = 0; i < pil && cikmazlar.Count > 0; i++)
+        {
+            var p = cikmazlar[rng.Next(cikmazlar.Count)];
+            cikmazlar.Remove(p);
+            Piller.Add(p);
+            dolu.Add(p);
+        }
+        for (int deneme = 0; Piller.Count < pil && deneme < 200; deneme++)
+        {
+            var p = new Vector2Int(rng.Next(1, N - 1), rng.Next(1, N - 1));
+            if (duvar[p.x, p.y] || dolu.Contains(p)) continue;
+            Piller.Add(p);
+            dolu.Add(p);
+        }
+
+        // Kovalayan gölge + saklanma köşeleri (kalan çıkmazlar)
+        if (zorluk >= A.golgeSeviyesi)
+        {
+            GolgeVar = true;
+            GolgeBaslangic = cikmazlar.Count > 0 ? cikmazlar[0] : Cikis;
+            for (int i = 0; i < A.saklanmaSayisi && cikmazlar.Count > 1; i++)
+            {
+                var p = cikmazlar[1 + rng.Next(cikmazlar.Count - 1)];
+                cikmazlar.Remove(p);
+                Saklanmalar.Add(p);
+                dolu.Add(p);
+            }
+        }
+
+        // Zamanlı kapılar: düz koridorlara, tuzakların yanına değil
+        if (zorluk >= A.kapiSeviyesi)
+        {
+            int kapi = Mathf.Min(4, 1 + (zorluk - A.kapiSeviyesi) / 2);
+            var adaylar = new List<Vector2Int>();
+            for (int z = 2; z < N - 2; z++)
+                for (int x = 2; x < N - 2; x++)
+                {
+                    var p = new Vector2Int(x, z);
+                    if (duvar[x, z] || dolu.Contains(p) || KomsuTehlike(p)) continue;
+                    bool xY = !duvar[x - 1, z] && !duvar[x + 1, z] && duvar[x, z - 1] && duvar[x, z + 1];
+                    bool zY = !duvar[x, z - 1] && !duvar[x, z + 1] && duvar[x - 1, z] && duvar[x + 1, z];
+                    if (xY || zY) adaylar.Add(p);
+                }
+            for (int i = 0; i < kapi && adaylar.Count > 0; i++)
+            {
+                var p = adaylar[rng.Next(adaylar.Count)];
+                adaylar.Remove(p);
+                adaylar.RemoveAll(q => Mathf.Abs(q.x - p.x) + Mathf.Abs(q.y - p.y) < 4);
+                var k = new Kapi
+                {
+                    kare = p,
+                    xYonu = !duvar[p.x - 1, p.y] && !duvar[p.x + 1, p.y],
+                    periyot = 4f + (float)rng.NextDouble() * 2.5f,
+                    acikOran = 0.5f + (float)rng.NextDouble() * 0.15f
+                };
+                k.faz = (float)rng.NextDouble() * k.periyot;
+                kapilar.Add(k);
+                dolu.Add(p);
+            }
+        }
+    }
+
+    void OgeleriInsaEt()
+    {
+        var ogeler = new GameObject("Ogeler").transform;
+        ogeler.SetParent(kok, false);
+
+        // ---- Anahtar (altın, döner) + çıkışta kırmızı parmaklıklar
+        if (AnahtarVar)
+        {
+            var altin = M("altin", new Color(1f, 0.78f, 0.2f), 1.8f);
+            var a = new GameObject("Anahtar").transform;
+            a.SetParent(ogeler, false);
+            a.position = KareMerkez(Anahtar) + Vector3.up * 1.1f;
+            Parca(PrimitiveType.Cylinder, a, new Vector3(0f, 0.32f, 0f), new Vector3(0.42f, 0.04f, 0.42f), altin, Quaternion.Euler(90f, 0f, 0f));
+            Parca(PrimitiveType.Cube, a, new Vector3(0f, -0.12f, 0f), new Vector3(0.09f, 0.62f, 0.09f), altin, Quaternion.identity);
+            Parca(PrimitiveType.Cube, a, new Vector3(0.1f, -0.36f, 0f), new Vector3(0.16f, 0.07f, 0.09f), altin, Quaternion.identity);
+            Parca(PrimitiveType.Cube, a, new Vector3(0.08f, -0.2f, 0f), new Vector3(0.12f, 0.06f, 0.09f), altin, Quaternion.identity);
+            var l = new GameObject("Isik").AddComponent<Light>();
+            l.transform.SetParent(a, false);
+            l.type = LightType.Point; l.color = new Color(1f, 0.8f, 0.3f); l.range = 3.5f; l.intensity = 2f; l.shadows = LightShadows.None;
+            anahtarObje = a;
+            IzKoy(Anahtar, M("izAnahtar", new Color(1f, 0.78f, 0.2f), 1.2f));
+
+            var kirmizi = M("kilit", new Color(1f, 0.2f, 0.18f), 2f);
+            var k = new GameObject("Kilit").transform;
+            k.SetParent(ogeler, false);
+            k.position = KareMerkez(Cikis);
+            for (int i = -2; i <= 2; i++)
+            {
+                Parca(PrimitiveType.Cylinder, k, new Vector3(i * KARE * 0.18f, 1.2f, 0f), new Vector3(0.07f, 1.2f, 0.07f), kirmizi, Quaternion.identity);
+                Parca(PrimitiveType.Cylinder, k, new Vector3(0f, 1.2f, i * KARE * 0.18f), new Vector3(0.07f, 1.2f, 0.07f), kirmizi, Quaternion.identity);
+            }
+            kilitObje = k;
+        }
+
+        // ---- Sahte çıkış: koşucu için gerçeğinin aynısı, Rehber'de kırmızı çarpı
+        if (SahteVar)
+        {
+            A.cikisKapisi.Olustur("SahteCikis", ogeler, KareMerkez(SahteCikis), false, YuvaMalzemesi("cikis", A.cikisKapisi));
+            var carpi = M("izSahte", new Color(1f, 0.15f, 0.15f), 2f);
+            var c = new GameObject("SahteIsaret").transform;
+            c.SetParent(ogeler, false);
+            c.position = KareMerkez(SahteCikis) + Vector3.up * 0.05f;
+            var c1 = Parca(PrimitiveType.Cube, c, Vector3.zero, new Vector3(KARE * 1.0f, 0.05f, 0.22f), carpi, Quaternion.Euler(0f, 45f, 0f));
+            var c2 = Parca(PrimitiveType.Cube, c, Vector3.zero, new Vector3(KARE * 1.0f, 0.05f, 0.22f), carpi, Quaternion.Euler(0f, -45f, 0f));
+            c1.layer = c2.layer = IZ_KATMANI;
+        }
+
+        // ---- Piller (yeşil parlayan)
+        var yesil = M("pil", new Color(0.3f, 1f, 0.45f), 2f);
+        var gri = M("pilGovde", new Color(0.25f, 0.27f, 0.3f));
+        foreach (var p in Piller)
+        {
+            var b = new GameObject("Pil").transform;
+            b.SetParent(ogeler, false);
+            b.position = KareMerkez(p) + Vector3.up * 0.8f;
+            Parca(PrimitiveType.Cylinder, b, Vector3.zero, new Vector3(0.28f, 0.3f, 0.28f), gri, Quaternion.identity);
+            Parca(PrimitiveType.Cylinder, b, new Vector3(0f, 0.05f, 0f), new Vector3(0.3f, 0.18f, 0.3f), yesil, Quaternion.identity);
+            Parca(PrimitiveType.Cylinder, b, new Vector3(0f, 0.34f, 0f), new Vector3(0.12f, 0.05f, 0.12f), gri, Quaternion.identity);
+            pilObjeleri.Add(b);
+            IzKoy(p, M("izPil", new Color(0.3f, 1f, 0.45f), 1f));
+        }
+
+        // ---- Saklanma köşeleri: koyu perde + mor parıltı
+        var perde = M("perde", new Color(0.08f, 0.05f, 0.1f));
+        var mor = M("saklanma", new Color(0.62f, 0.35f, 1f), 1.4f);
+        foreach (var p in Saklanmalar)
+        {
+            // Çıkmazın ağzı hangi yönde? Perde oraya asılır
+            var acik = ZeminMi(p + Vector2Int.right) ? Vector2Int.right : ZeminMi(p + Vector2Int.left) ? Vector2Int.left
+                     : ZeminMi(p + Vector2Int.up) ? Vector2Int.up : Vector2Int.down;
+            var s = new GameObject("Saklanma").transform;
+            s.SetParent(ogeler, false);
+            s.position = KareMerkez(p) + new Vector3(acik.x, 0f, acik.y) * KARE * 0.42f;
+            s.rotation = Quaternion.LookRotation(new Vector3(acik.x, 0f, acik.y));
+            for (int i = -2; i <= 2; i++) // şerit şerit perde
+                Parca(PrimitiveType.Cube, s, new Vector3(i * KARE * 0.17f, 1.15f, 0.02f * (i % 2)), new Vector3(KARE * 0.16f, 2.1f, 0.04f), perde, Quaternion.Euler(0f, 0f, i * 1.5f));
+            Parca(PrimitiveType.Cube, s, new Vector3(0f, 2.25f, 0f), new Vector3(KARE * 0.95f, 0.08f, 0.08f), mor, Quaternion.identity);
+            Parca(PrimitiveType.Cube, s, new Vector3(0f, 0.03f, -0.5f), new Vector3(KARE * 0.7f, 0.02f, 0.7f), mor, Quaternion.identity);
+            saklanmaObjeleri.Add(s);
+            IzKoy(p, M("izSaklanma", new Color(0.62f, 0.35f, 1f), 1f));
+        }
+
+        // ---- Zamanlı kapılar
+        var celik = M("kapiCelik", new Color(0.42f, 0.45f, 0.5f));
+        var serit = M("kapiSerit", new Color(1f, 0.69f, 0.13f), 1.2f);
+        foreach (var k in kapilar)
+        {
+            var kok2 = new GameObject("Kapi").transform;
+            kok2.SetParent(ogeler, false);
+            kok2.position = KareMerkez(k.kare);
+            kok2.rotation = k.xYonu ? Quaternion.identity : Quaternion.Euler(0f, 90f, 0f);
+            // panel koridoru enine kapatır (x koridorunda z boyunca)
+            var panel = new GameObject("Panel").transform;
+            panel.SetParent(kok2, false);
+            Parca(PrimitiveType.Cube, panel, Vector3.zero, new Vector3(0.18f, 2.4f, KARE * 0.98f), celik, Quaternion.identity);
+            Parca(PrimitiveType.Cube, panel, new Vector3(0.1f, 0.6f, 0f), new Vector3(0.02f, 0.12f, KARE * 0.9f), serit, Quaternion.identity);
+            Parca(PrimitiveType.Cube, panel, new Vector3(-0.1f, 0.6f, 0f), new Vector3(0.02f, 0.12f, KARE * 0.9f), serit, Quaternion.identity);
+            panel.localPosition = Vector3.up * 1.2f;
+            var bc = panel.gameObject.AddComponent<BoxCollider>();
+            bc.size = new Vector3(0.3f, 2.4f, KARE);
+            k.panel = panel;
+            k.carpisma = bc;
+            k.iz = IzKoy(k.kare, M("izKapiAcik", new Color(0.3f, 0.9f, 0.5f), 0.6f));
+            if (sesler)
+            {
+                var sg = new GameObject("Ses");
+                sg.transform.SetParent(kok2, false);
+                sg.transform.localPosition = Vector3.up;
+                k.ses = DRSes.UcBoyutlu(sg, A.tuzakDuyulmaMesafesi);
+            }
+        }
+    }
+
+    // Rehber katmanında ince işaret plakası
+    Renderer IzKoy(Vector2Int kare, Material m)
+    {
+        var iz = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Destroy(iz.GetComponent<Collider>());
+        iz.name = "Iz";
+        iz.layer = IZ_KATMANI;
+        iz.transform.SetParent(kok, false);
+        iz.transform.position = KareMerkez(kare) + Vector3.up * 0.02f;
+        iz.transform.localScale = new Vector3(KARE * 0.9f, 0.02f, KARE * 0.9f);
+        var r = iz.GetComponent<Renderer>();
+        r.sharedMaterial = m;
+        return r;
+    }
+
+    bool Uzak(Vector2Int k)
+    {
+        if (hepsiniGoster || (gorucuGorunumu && !uzaktakiniGizle)) return false;
+        float dx = k.x * KARE - kosucuKonumu.x, dz = k.y * KARE - kosucuKonumu.z;
+        float r = A.tuzakGorusMesafesi * 1.2f;
+        return dx * dx + dz * dz > r * r;
+    }
+
+    void OgeleriGuncelle(float t)
+    {
+        float sallan = Mathf.Sin(Time.time * 2.4f) * 0.12f;
+        if (anahtarObje != null)
+        {
+            bool goster = !anahtarAlindi && !Uzak(Anahtar);
+            if (anahtarObje.gameObject.activeSelf != goster) anahtarObje.gameObject.SetActive(goster);
+            if (goster)
+            {
+                anahtarObje.position = KareMerkez(Anahtar) + Vector3.up * (1.1f + sallan);
+                anahtarObje.rotation = Quaternion.Euler(0f, Time.time * 90f, 0f);
+            }
+        }
+        if (kilitObje != null && kilitObje.gameObject.activeSelf == anahtarAlindi)
+            kilitObje.gameObject.SetActive(!anahtarAlindi);
+
+        for (int i = 0; i < saklanmaObjeleri.Count; i++)
+        {
+            bool g = !Uzak(Saklanmalar[i]);
+            if (saklanmaObjeleri[i].gameObject.activeSelf != g) saklanmaObjeleri[i].gameObject.SetActive(g);
+        }
+
+        for (int i = 0; i < pilObjeleri.Count; i++)
+        {
+            bool alindi = (pilMaske & (1 << i)) != 0;
+            bool goster = !alindi && !Uzak(Piller[i]);
+            var b = pilObjeleri[i];
+            if (b.gameObject.activeSelf != goster) b.gameObject.SetActive(goster);
+            if (goster)
+            {
+                b.position = KareMerkez(Piller[i]) + Vector3.up * (0.8f + sallan);
+                b.rotation = Quaternion.Euler(0f, Time.time * 70f, 0f);
+            }
+        }
+
+        foreach (var k in kapilar)
+        {
+            bool kapali = k.Kapali(t);
+            // Kapanırken / açılırken 0.35 sn kayar
+            float hedefY = kapali ? 1.2f : -1.3f;
+            var lp = k.panel.localPosition;
+            lp.y = Mathf.MoveTowards(lp.y, hedefY, Time.deltaTime * 2.5f / 0.35f);
+            k.panel.localPosition = lp;
+            // Koşucu tam kapının içindeyse çarpışma açılmaz (sıkışmasın)
+            float dx = k.kare.x * KARE - kosucuKonumu.x, dz = k.kare.y * KARE - kosucuKonumu.z;
+            bool icinde = (k.xYonu ? Mathf.Abs(dx) : Mathf.Abs(dz)) < A.kosucuYaricapi + 0.25f
+                          && (k.xYonu ? Mathf.Abs(dz) : Mathf.Abs(dx)) < KARE * 0.6f;
+            bool carp = lp.y > 0f && !icinde;
+            if (k.carpisma.enabled != carp) k.carpisma.enabled = carp;
+            if (k.ses != null && kapali != k.sonKapali) k.ses.PlayOneShot(DRSes.Klip(DRSesTuru.Kapi), 0.8f);
+            k.sonKapali = kapali;
+            if (k.iz != null)
+            {
+                bool izKapali = izOnsezi > 0f ? k.Kapali(t + izOnsezi) : kapali;
+                var m = izKapali ? M("izKapiKapali", new Color(1f, 0.35f, 0.2f), 1f) : M("izKapiAcik", new Color(0.3f, 0.9f, 0.5f), 0.6f);
+                if (k.iz.sharedMaterial != m) k.iz.sharedMaterial = m;
+            }
+        }
     }
 
     public bool Olumcul(Vector2Int kare, float t, out int sebep)

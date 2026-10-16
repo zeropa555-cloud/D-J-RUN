@@ -13,6 +13,10 @@ public class DRAyarlar : ScriptableObject
     [Header("Önsezi")]
     [Tooltip("Rehber haritayı kaç saniye ileriden görüyor")]
     public float onseziSuresi = 3f;
+    [Tooltip("Önsezi her kaç seviyede bir 1 saniye kısalır (0 = hiç kısalmaz)")]
+    public int onseziKisalmaAraligi = 2;
+    [Tooltip("Önsezi en fazla bu kadar kısalır")]
+    public float onseziEnAz = 1f;
     [Tooltip("Tur başlamadan önceki geri sayım")]
     public float geriSayim = 4f;
 
@@ -88,6 +92,7 @@ public class DRAyarlar : ScriptableObject
     public Color alevIzi = new Color(0.55f, 0.2f, 0.05f);
     public Color kayaIzi = new Color(0.3f, 0.3f, 0.42f);
     public Color dikenIzi = new Color(0.35f, 0.42f, 0.3f);
+    public Color bicakIzi = new Color(0.45f, 0.3f, 0.45f);
 
     [Header("Animasyon (Asset Kontrol penceresi doldurur)")]
     public RuntimeAnimatorController kosucuAnimator;
@@ -109,6 +114,53 @@ public class DRAyarlar : ScriptableObject
     [Tooltip("Süre bu kadar saniyenin altına inince kalp atışı başlar")]
     public float kalpAtisiSuresi = 15f;
     public AudioClip sesPing, sesAyak, sesAtes, sesKaya, sesDiken, sesCokme, sesKalp;
+
+    [Header("Eşyalar ve özel kareler")]
+    [Tooltip("Bu seviyeden itibaren çıkış kilitli, önce anahtar bulunmalı")]
+    public int anahtarSeviyesi = 2;
+    [Tooltip("Bu seviyeden itibaren bir de SAHTE çıkış olur (sadece Rehber ayırt eder)")]
+    public int sahteCikisSeviyesi = 3;
+    [Tooltip("Bu seviyeden itibaren koridorlarda açılıp kapanan kapılar olur")]
+    public int kapiSeviyesi = 2;
+    [Tooltip("Haritadaki pil sayısı (her 2 seviyede +1)")]
+    public int pilSayisi = 2;
+    [Tooltip("Dolu fener pili kaç saniye dayanır")]
+    public float pilSuresi = 55f;
+    [Range(0f, 1f)] public float pilDolum = 0.6f;
+    [Tooltip("Déjà vu: koşucu turda kaç kez Rehber'in gözünden bakabilir")]
+    public int dejavuHakki = 1;
+    public float dejavuSuresi = 2f;
+
+    [Header("Kovalayan gölge ve saklanma")]
+    [Tooltip("Bu seviyeden itibaren labirentte koşucuyu kovalayan bir gölge olur")]
+    public int golgeSeviyesi = 3;
+    [Tooltip("Tur başladıktan kaç saniye sonra gölge uyanır")]
+    public float golgeGecikme = 10f;
+    public float golgeHizi = 2.2f;
+    [Tooltip("Her seviyede gölge bu kadar hızlanır")]
+    public float golgeHizArtisi = 0.15f;
+    public float golgeYakalamaMesafesi = 0.9f;
+    [Tooltip("Gölgenin nefesi kaç metreden duyulur")]
+    public float golgeDuyulmaMesafesi = 12f;
+    [Tooltip("Haritadaki saklanma köşesi sayısı")]
+    public int saklanmaSayisi = 3;
+
+    [Header("Rehber yol çizimi")]
+    [Tooltip("Rehber'in çizdiği yol kaç saniye yerde parlasın")]
+    public float yolSuresi = 6f;
+    public int yolEnFazlaKare = 40;
+
+    [Header("Hain modu")]
+    [Tooltip("Hain modunda toplam kaç tur oynanır")]
+    public int hainTurSayisi = 6;
+    [Tooltip("Rehber'in bir turda hain olma ihtimali")]
+    [Range(0f, 1f)] public float hainOlasiligi = 0.5f;
+
+    [Header("Müzik (boş bırakırsan kodla üretilir)")]
+    [Range(0f, 1f)] public float muzikSesSeviyesi = 0.45f;
+    public AudioClip muzikMenu, muzikKosucu, muzikRehber;
+    [Tooltip("Her seviyede müzik bu kadar hızlanır (1.03 = %3)")]
+    public float muzikHizlanma = 0.03f;
 
     [Header("Rehber işaretleri")]
     [Tooltip("Rehber'in koyduğu işaret kaç saniye görünsün")]
@@ -146,4 +198,12 @@ public class DRAyarlar : ScriptableObject
     public int HucreSayisi(int zorluk) => Mathf.Clamp(baslangicHucre - 1 + zorluk, baslangicHucre, enBuyukHucre);
     public float Yogunluk(int zorluk) => Mathf.Min(tuzakYogunlugu + seviyeBasinaYogunluk * (zorluk - 1), enFazlaYogunluk);
     public float TurSuresi(int zorluk) => Mathf.Min(turSuresiTemel + turSuresiSeviyeBasina * zorluk, turSuresiEnFazla);
+
+    // Seviyeye göre Rehber kaç saniye ileriyi görür (Seviye 1-2: 3 sn, 3-4: 2 sn, 5+: 1 sn)
+    public float Onsezi(int seviye)
+    {
+        if (onseziKisalmaAraligi <= 0) return onseziSuresi;
+        float kisalma = Mathf.Floor((Mathf.Max(1, seviye) - 1) / (float)onseziKisalmaAraligi);
+        return Mathf.Max(onseziEnAz, onseziSuresi - kisalma);
+    }
 }

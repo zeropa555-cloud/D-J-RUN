@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: DejaRunAyarlar
   m_EditorClassIdentifier: Assembly-CSharp::DRAyarlar
   onseziSuresi: 3
+  onseziKisalmaAraligi: 2
+  onseziEnAz: 1
   geriSayim: 4
   kareBoyutu: 2
   baslangicHucre: 5
@@ -139,6 +141,7 @@ MonoBehaviour:
   alevIzi: {r: 0.55, g: 0.2, b: 0.05, a: 1}
   kayaIzi: {r: 0.3, g: 0.3, b: 0.42, a: 1}
   dikenIzi: {r: 0.35, g: 0.42, b: 0.3, a: 1}
+  bicakIzi: {r: 0.45, g: 0.3, b: 0.45, a: 1}
   kosucuAnimator: {fileID: 9100000, guid: d788cf4e8b30bca4983bbec8fec2da78, type: 2}
   animBekleme: {fileID: 9061338213343248790, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
   animKosma: {fileID: 1395189703230314720, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
@@ -158,6 +161,30 @@ MonoBehaviour:
   sesDiken: {fileID: 0}
   sesCokme: {fileID: 0}
   sesKalp: {fileID: 0}
+  anahtarSeviyesi: 2
+  sahteCikisSeviyesi: 3
+  kapiSeviyesi: 2
+  pilSayisi: 2
+  pilSuresi: 55
+  pilDolum: 0.6
+  dejavuHakki: 1
+  dejavuSuresi: 2
+  golgeSeviyesi: 3
+  golgeGecikme: 10
+  golgeHizi: 2.2
+  golgeHizArtisi: 0.15
+  golgeYakalamaMesafesi: 0.9
+  golgeDuyulmaMesafesi: 12
+  saklanmaSayisi: 3
+  yolSuresi: 6
+  yolEnFazlaKare: 40
+  hainTurSayisi: 6
+  hainOlasiligi: 0.5
+  muzikSesSeviyesi: 0.45
+  muzikMenu: {fileID: 0}
+  muzikKosucu: {fileID: 0}
+  muzikRehber: {fileID: 0}
+  muzikHizlanma: 0.03
   isaretSuresi: 3.5
   isaretAraligi: 0.3
   normalMalzeme: {fileID: 2100000, guid: 49423814e3721f74aba4ea9ff3ea32ab, type: 2}
