@@ -1,0 +1,1 @@
+Sadece Unity editöründe çalışan araçlar (kurulum, menü kurucu, asset kontrol).

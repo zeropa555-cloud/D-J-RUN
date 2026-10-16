@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fd27811337811146bf75b99688e1e00, type: 3}
+  m_Name: DejaRunAyarlar
+  m_EditorClassIdentifier: Assembly-CSharp::DRAyarlar
+  onseziSuresi: 3
+  geriSayim: 4
+  kareBoyutu: 2
+  baslangicHucre: 5
+  enBuyukHucre: 11
+  tuzakYogunlugu: 0.18
+  seviyeBasinaYogunluk: 0.04
+  enFazlaYogunluk: 0.42
+  kosucuHizi: 5
+  kosucuYaricapi: 0.45
+  konumGondermeAraligi: 0.05
+  tuzakGorusMesafesi: 2.6
+  kosucuFPS: 1
+  gozYuksekligi: 1.55
+  fareHassasiyeti: 0.12
+  fpsGorusAcisi: 75
+  elFeneriAcisi: 65
+  elFeneriMenzili: 11
+  kosucuKameraOfset: {x: 0, y: 9, z: -5.5}
+  kosucuKameraGorusAcisi: 55
+  rehberKenarPayi: 1.15
+  menuKameraHizi: 6
+  menuYorungeSuresi: 12
+  menuOynanisEnFazla: 45
+  kosucuOrtamIsigi: {r: 0.025, g: 0.025, b: 0.04, a: 1}
+  rehberOrtamIsigi: {r: 0.45, g: 0.47, b: 0.55, a: 1}
+  fenerRengi: {r: 1, g: 0.85, b: 0.6, a: 1}
+  fenerMenzili: 7
+  fenerSiddeti: 3
+  gunesSiddeti: 1.1
+  baslangicCan: 3
+  turSuresiTemel: 50
+  turSuresiSeviyeBasina: 8
+  turSuresiEnFazla: 120
+  kosucu:
+    model: {fileID: 919132149155446097, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
+    olcekModu: 0
+    hedefBoyut: {x: 0, y: 1.8, z: 0}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 1
+    yedekRenk: {r: 1, g: 0.55, b: 0.15, a: 1}
+    yedekIsik: 0.4
+  duvar:
+    model: {fileID: 919132149155446097, guid: aeb40114796c51c4dbfab7c5063440a4, type: 3}
+    olcekModu: 1
+    hedefBoyut: {x: 2, y: 2.2, z: 2}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 3
+    yedekRenk: {r: 0.2, g: 0.24, b: 0.36, a: 1}
+    yedekIsik: 0
+  zemin:
+    model: {fileID: 919132149155446097, guid: 85f722770288d774d824cb99fdb5e6d7, type: 3}
+    olcekModu: 1
+    hedefBoyut: {x: 1.94, y: 0.4, z: 1.94}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 0
+    konumOfset: {x: 0, y: -0.2, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 3
+    yedekRenk: {r: 0.32, g: 0.33, b: 0.36, a: 1}
+    yedekIsik: 0
+  baslangicNoktasi:
+    model: {fileID: 0}
+    olcekModu: 0
+    hedefBoyut: {x: 1.6, y: 0.05, z: 1.6}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 3
+    yedekRenk: {r: 0.25, g: 0.5, b: 1, a: 1}
+    yedekIsik: 1.2
+  cikisKapisi:
+    model: {fileID: 919132149155446097, guid: 8b5cc8d260948f74b8b0b5b5607d8ef3, type: 3}
+    olcekModu: 0
+    hedefBoyut: {x: 2, y: 2.4, z: 2}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 2
+    yedekRenk: {r: 0.2, g: 1, b: 0.45, a: 1}
+    yedekIsik: 2.2
+  alev:
+    model: {fileID: 0}
+    olcekModu: 0
+    hedefBoyut: {x: 1.2, y: 2.4, z: 1.2}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 2
+    yedekRenk: {r: 1, g: 0.45, b: 0.05, a: 1}
+    yedekIsik: 3
+  kaya:
+    model: {fileID: 919132149155446097, guid: 2f1d69594a55ee840a9774880a37b2af, type: 3}
+    olcekModu: 0
+    hedefBoyut: {x: 1.6, y: 1.6, z: 1.6}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 0
+    yedekRenk: {r: 0.45, g: 0.42, b: 0.4, a: 1}
+    yedekIsik: 0
+  diken:
+    model: {fileID: 919132149155446097, guid: 9c53bb32a3d1a584eac174effc7df45c, type: 3}
+    olcekModu: 0
+    hedefBoyut: {x: 1.8, y: 0.8, z: 1.8}
+    olcek: {x: 1, y: 1, z: 1}
+    zemineOturt: 1
+    konumOfset: {x: 0, y: 0, z: 0}
+    donus: {x: 0, y: 0, z: 0}
+    yedekSekil: 3
+    yedekRenk: {r: 0.55, g: 0.55, b: 0.6, a: 1}
+    yedekIsik: 0
+  cokenZeminIzi: {r: 0.42, g: 0.27, b: 0.15, a: 1}
+  cokenZeminAktif: {r: 0.9, g: 0.15, b: 0.1, a: 1}
+  alevIzi: {r: 0.55, g: 0.2, b: 0.05, a: 1}
+  kayaIzi: {r: 0.3, g: 0.3, b: 0.42, a: 1}
+  dikenIzi: {r: 0.35, g: 0.42, b: 0.3, a: 1}
+  kosucuAnimator: {fileID: 9100000, guid: d788cf4e8b30bca4983bbec8fec2da78, type: 2}
+  animBekleme: {fileID: 9061338213343248790, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
+  animKosma: {fileID: 1395189703230314720, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
+  animOlum: {fileID: 4447012609936615250, guid: 5b9bca05db0edee43a9497909043a3a4, type: 3}
+  animZafer: {fileID: 0}
+  sesUstunde: {fileID: 8300000, guid: 8cfb9c21208b86943ad3b7e6079fd9cb, type: 3}
+  sesTik: {fileID: 8300000, guid: f75c6241b7e2de94da0112d2f5266c38, type: 3}
+  sesGeri: {fileID: 8300000, guid: aaff39f43d6102e409c3fcf407a62978, type: 3}
+  arayuzSesSeviyesi: 0.6
+  oyunSesSeviyesi: 0.8
+  tuzakDuyulmaMesafesi: 9
+  kalpAtisiSuresi: 15
+  sesPing: {fileID: 0}
+  sesAyak: {fileID: 0}
+  sesAtes: {fileID: 0}
+  sesKaya: {fileID: 0}
+  sesDiken: {fileID: 0}
+  sesCokme: {fileID: 0}
+  sesKalp: {fileID: 0}
+  isaretSuresi: 3.5
+  isaretAraligi: 0.3
+  normalMalzeme: {fileID: 2100000, guid: 49423814e3721f74aba4ea9ff3ea32ab, type: 2}
+  isikliMalzeme: {fileID: 2100000, guid: 48dccf1494808cd41b2484b377adadeb, type: 2}
+  parcacikMalzeme: {fileID: 2100000, guid: 99c6f86396bcc684e8208e3573a9fc3d, type: 2}

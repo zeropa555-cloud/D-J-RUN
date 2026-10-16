@@ -1,0 +1,2 @@
+Animasyon FBX'leri (idle, run, death...). Otomatik Humanoid yapılır,
+idle/run/walk isimliler döngüye alınır.

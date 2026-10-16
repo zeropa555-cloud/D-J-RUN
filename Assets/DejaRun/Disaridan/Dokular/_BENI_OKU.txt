@@ -1,0 +1,1 @@
+Resimler / texture'lar. Adında 'normal' geçenler normal map yapılır.

@@ -1,0 +1,1 @@
+Oyunun kendi malzemeleri (otomatik oluşur).
