@@ -23,12 +23,15 @@ public class DRArayuz : MonoBehaviour
     public GameObject duraklatPanel;
     public GameObject karakterPanel;
     public GameObject profilPanel;
+    public GameObject ekipPanel;
 
     [Header("Profil kartı (ana menü)")]
     public TMP_Text profilAdText;
     public TMP_Text profilAltText;
     public TMP_Text profilLevelText;     // kartın sağındaki "LV 7" rozeti
     public RectTransform profilXpDolgu;  // kartın altındaki ince XP çubuğu (anchorMax.x = oran)
+
+    public TMP_Text sonucTekrarText;     // "TEKRAR · SON ANLAR" / "ÖLÜM ANI · YAVAŞ ÇEKİM"
 
     [Header("Tur özeti (sonuç ekranı)")]
     public GameObject ozetKart;
@@ -47,6 +50,9 @@ public class DRArayuz : MonoBehaviour
 
     [Header("Lobi")]
     public TMP_Text lobiOyuncuText;
+    public GameObject lobiArkadasAvatar;
+    public Button hazirButon;            // misafir: HAZIRIM
+    public TMP_Text hazirButonYazi;
     public TMP_Text lobiBaglantiText;
     public TMP_Text lobiAciklamaText;
     public TMP_Text lobiIlkKosucuText;
@@ -98,11 +104,15 @@ public class DRArayuz : MonoBehaviour
 
     bool mesgul, ayriliyor, nasilAcik, ayarlarAcik, karakterAcik, profilAcik, adGonderildi, menudeydi;
     int gonderilenLevel, ozetGorulenTur = -1, ozetSonLv;
+    bool fotoGonderildi, fotoCevaplandi, ekipAcik;
+    int gonderilenKozmetik = -1;
     float ozetBas;
 
     public void KarakterAc() => karakterAcik = true;
     public void KarakterKapat() => karakterAcik = false;
-    public void ProfilAc() { profilAcik = true; nasilAcik = ayarlarAcik = false; }
+    public void ProfilAc() { profilAcik = true; nasilAcik = ayarlarAcik = ekipAcik = false; }
+    public void EkipAc() { ekipAcik = true; nasilAcik = ayarlarAcik = profilAcik = false; }
+    public void EkipKapat() => ekipAcik = false;
     public void ProfilKapat() { profilAcik = false; ProfilKartiYenile(); }
 
     void ProfilKartiYenile()
@@ -162,18 +172,18 @@ public class DRArayuz : MonoBehaviour
     // ---------------------------------------------------------------- eğitim ipuçları
     static readonly string[] KosucuIpuclari =
     {
-        "<b>WASD</b> ile yürü, <b>fare</b> ile etrafa bak. Ekrana tıklayınca fare kilitlenir, <b>ESC</b> menüyü açar.",
+        "<b>{HAREKET}</b> ile yürü, <b>fare</b> ile etrafa bak. Ekrana tıklayınca fare kilitlenir, <b>ESC</b> menüyü açar.",
         "Tuzakları <b>göremezsin</b> ama yaklaşınca <b>DUYARSIN</b>. Ateş çıtırdar, bıçak vınlar, kaya gürler.",
         "Rehberin <color=#39E0FF>ışık sütunu</color> koyarsa oraya git, yerde <color=#39E0FF>oklar</color> belirirse takip et. <color=#FF4D47>DUR</color> derse hemen dur!",
         "Fenerin pili azalıyor. Yerdeki <color=#59FF80>yeşil pilleri</color> topla.",
-        "Sıkışınca <b>E</b>'ye bas: <color=#39E0FF>DÉJÀ VU</color> ile 2 saniye Rehber'in gözünden bak. Turda 1 kez!"
+        "Sıkışınca <b>{DEJAVU}</b> tuşuna bas: <color=#39E0FF>DÉJÀ VU</color> ile 2 saniye Rehber'in gözünden bak. Turda 1 kez!"
     };
     static readonly string[] RehberIpuclari =
     {
         "Haritayı <color=#39E0FF>3 saniye İLERİDEN</color> görüyorsun. Kızaran kare = 3 sn sonra tehlike.",
         "Haritaya <b>tıkla</b>: koşucunun karanlık ekranında <color=#39E0FF>ışık sütunu</color> çıkar.",
         "Fareyi <b>basılı tutup sürükle</b>: koşucunun yerinde parlayan <color=#39E0FF>OKLARLA YOL</color> çizilir.",
-        "<b>1</b> <color=#FF4D47>DUR</color>,  <b>2</b> <color=#59FF80>KOŞ</color>,  <b>3</b> <color=#FFB020>BEKLE</color>: koşucuya anında sinyal gönder.",
+        "<b>{S1}</b> <color=#FF4D47>DUR</color>,  <b>{S2}</b> <color=#59FF80>KOŞ</color>,  <b>{S3}</b> <color=#FFB020>BEKLE</color>: koşucuya anında sinyal gönder.",
         "Koşucu tuzakları göremiyor. Konuşarak yönlendir: <i>\"sağa dön, iki kare ilerle, bekle...\"</i>",
         "Sarı nokta koşucunun ŞİMDİKİ yeri. Haritadaki her şey ondan 3 sn ileride!"
     };
@@ -220,7 +230,7 @@ public class DRArayuz : MonoBehaviour
         hudKoc.alpha = Mathf.MoveTowards(hudKoc.alpha, hedefAlfa, Time.unscaledDeltaTime * 6f);
         if (goster)
         {
-            Yaz(hudKocYazi, ipuclari[i]);
+            Yaz(hudKocYazi, DRTuslar.Yaz(ipuclari[i]));
             Yaz(hudKocSayac, $"İPUCU {i + 1}/{ipuclari.Length}");
         }
     }
@@ -236,7 +246,7 @@ public class DRArayuz : MonoBehaviour
         if (dunya != null && dunya.AnahtarVar)
             s += oyun.AnahtarAlindi.Value ? "     ANAHTAR <color=#FFB020><b>ALINDI</b></color>" : "     ANAHTAR <color=#7C8696>YOK</color>";
         if (kosucu && yerel != null)
-            s += yerel.DejavuHakki > 0 ? $"     <color=#39E0FF>E / SAĞ TIK: DÉJÀ VU ({yerel.DejavuHakki})</color>" : "     <color=#7C8696>DÉJÀ VU KULLANILDI</color>";
+            s += yerel.DejavuHakki > 0 ? $"     <color=#39E0FF>{DRTuslar.Ad(DRAksiyon.Dejavu)} / SAĞ TIK: DÉJÀ VU ({yerel.DejavuHakki})</color>" : "     <color=#7C8696>DÉJÀ VU KULLANILDI</color>";
         Yaz(hudDurum, s);
 
         // Déjà vu anı
@@ -395,9 +405,9 @@ public class DRArayuz : MonoBehaviour
         else Bilgi("Bağlantı başlatılamadı.");
     }
 
-    public void NasilAc() { nasilAcik = true; ayarlarAcik = false; }
+    public void NasilAc() { nasilAcik = true; ayarlarAcik = ekipAcik = false; }
     public void NasilKapat() => nasilAcik = false;
-    public void AyarlarAc() { ayarlarAcik = true; nasilAcik = false; }
+    public void AyarlarAc() { ayarlarAcik = true; nasilAcik = ekipAcik = false; }
     public void AyarlarKapat()
     {
         ayarlarAcik = false;
@@ -427,6 +437,11 @@ public class DRArayuz : MonoBehaviour
     }
     public void IlkKosucuDegistir() => DROyun.Ornek?.SunucuIlkKosucuDegistir();
     public void Baslat() => DROyun.Ornek?.SunucuOyunuBaslat();
+    public void HazirDegistir()
+    {
+        var o = DROyun.Ornek;
+        if (o != null && o.IsSpawned && !o.IsServer) o.HazirRpc(!o.MisafirHazir.Value);
+    }
     public void LobiyeDon() => DROyun.Ornek?.SunucuLobiyeDon();
     public void Ayril() => AnaMenuyeDon("");
 
@@ -442,15 +457,32 @@ public class DRArayuz : MonoBehaviour
         Ac(anaMenu, !aktif && !ayriliyor); // "Nasıl oynanır" paneli menünün üstüne açılır
         Ac(nasilPanel, !aktif && nasilAcik);
         Ac(profilPanel, !aktif && profilAcik);
+        Ac(ekipPanel, !aktif && ekipAcik);
         if (!(hazir && a == Asama.Lobi)) karakterAcik = false;
         Ac(karakterPanel, karakterAcik);
         // Bağlanınca adımızı karşıya bildir
         if (!hazir) adGonderildi = false;
-        else if (!adGonderildi || gonderilenLevel != DRProfil.Level)
+        else if (!adGonderildi || gonderilenLevel != DRProfil.Level || gonderilenKozmetik != DRKozmetik.Paket)
         {
             adGonderildi = true;
             gonderilenLevel = DRProfil.Level;
-            oyun.AdRpc(new Unity.Collections.FixedString32Bytes(DRProfil.Ad), gonderilenLevel);
+            gonderilenKozmetik = DRKozmetik.Paket;
+            oyun.AdRpc(new Unity.Collections.FixedString32Bytes(DRProfil.Ad), gonderilenLevel, gonderilenKozmetik);
+        }
+        // Profil fotoğrafı: iki oyuncu olunca bir kez yolla; arkadaşınki gelince bir kez de cevap ver
+        if (!hazir || oyun.OyuncuSayisi.Value < 2)
+        {
+            fotoGonderildi = fotoCevaplandi = false;
+            DRFoto.ArkadasTemizle();
+        }
+        else
+        {
+            if (!fotoGonderildi) { fotoGonderildi = true; oyun.FotoRpc(DRFoto.AgVerisi); }
+            if (DRFoto.CevapBekliyor)
+            {
+                DRFoto.CevapBekliyor = false;
+                if (!fotoCevaplandi) { fotoCevaplandi = true; oyun.FotoRpc(DRFoto.AgVerisi); }
+            }
         }
         bool menude = !aktif && !ayriliyor;
         if (menude && !menudeydi) ProfilKartiYenile();
@@ -491,10 +523,13 @@ public class DRArayuz : MonoBehaviour
         bool host = oyun.IsServer;
         int n = oyun.OyuncuSayisi.Value;
 
+        bool misafirHazir = oyun.MisafirHazir.Value;
+        string hazirEk(bool misafir) => misafir ? (misafirHazir ? " <size=70%><color=#59FF80>HAZIR</color></size>" : " <size=70%><color=#7C8696>bekliyor</color></size>") : "";
         string adlar = n >= 2
-            ? $"   <color=#FFB020>{oyun.BenimAdim}</color> <size=70%><color=#7C8696>LV{DRProfil.Level}</color></size>  <color=#7C8696>&</color>  " +
-              $"<color=#39E0FF>{oyun.ArkadasAdi}</color> <size=70%><color=#7C8696>LV{oyun.ArkadasLeveli}</color></size>"
+            ? $"   <color=#FFB020>{oyun.BenimAdim}</color> <size=70%><color=#7C8696>LV{DRProfil.Level}</color></size>{hazirEk(!host)}  <color=#7C8696>&</color>  " +
+              $"<color=#39E0FF>{oyun.ArkadasAdi}</color> <size=70%><color=#7C8696>LV{oyun.ArkadasLeveli}</color></size>{hazirEk(host)}"
             : "";
+        Ac(lobiArkadasAvatar, n >= 2);
         Yaz(lobiOyuncuText, $"OYUNCULAR  {n}/2" + (n < 2 ? "   <color=#7C8696>arkadaşın bekleniyor...</color>" : adlar));
 
         string baglanti;
@@ -531,9 +566,17 @@ public class DRArayuz : MonoBehaviour
         if (baslatButon != null)
         {
             baslatButon.gameObject.SetActive(host);
-            baslatButon.interactable = n >= 2;
+            baslatButon.interactable = n >= 2 && misafirHazir;
         }
-        Yaz(lobiBekleText, host ? (n < 2 ? "Başlatmak için 2 oyuncu gerekli." : "") : "Host'un oyunu başlatması bekleniyor...");
+        if (hazirButon != null)
+        {
+            hazirButon.gameObject.SetActive(!host);
+            Secili(hazirButon, misafirHazir);
+        }
+        Yaz(hazirButonYazi, misafirHazir ? "HAZIRSIN  (iptal)" : "HAZIRIM");
+        Yaz(lobiBekleText, host
+            ? (n < 2 ? "Başlatmak için 2 oyuncu gerekli." : misafirHazir ? "<color=#59FF80>Arkadaşın hazır!</color> BAŞLAT'a basabilirsin." : "Arkadaşının HAZIRIM'a basması bekleniyor...")
+            : misafirHazir ? "Hazırsın! Host'un başlatması bekleniyor..." : "Hazır olunca HAZIRIM'a bas.");
         Yaz(lobiMesajText, oyun.Mesaj.Value.ToString());
     }
 
@@ -585,10 +628,10 @@ public class DRArayuz : MonoBehaviour
             orta = $"<size=32%><color=#FFB020>{yerel.UyariMetni}</color></size>";
         Yaz(hudOrta, orta);
 
-        Yaz(hudIpucu, kosucu
-            ? (A.kosucuFPS ? "WASD: Hareket   •   Fare: Bak (tıkla, ESC bırakır)   •   Tuzakları göremezsin ama DUYARSIN!"
-                           : "WASD / Ok tuşları: Hareket   •   Tuzakları göremezsin ama DUYARSIN!")
-            : $"Tıkla: İŞARET   •   Basılı tut + sürükle: YOL ÇİZ   •   <color=#FF4D47>1</color> DUR   •   <color=#59FF80>2</color> KOŞ   •   <color=#FFB020>3</color> BEKLE   •   Gördüğün her şey {oyun.Onsezi:0} sn sonra olacak!");
+        Yaz(hudIpucu, DRTuslar.Yaz(kosucu
+            ? (A.kosucuFPS ? "{HAREKET}: Hareket   •   Fare: Bak (tıkla, ESC bırakır)   •   Tuzakları göremezsin ama DUYARSIN!"
+                           : "{HAREKET} / Ok tuşları: Hareket   •   Tuzakları göremezsin ama DUYARSIN!")
+            : $"Tıkla: İŞARET   •   Basılı tut + sürükle: YOL ÇİZ   •   <color=#FF4D47>{{S1}}</color> DUR   •   <color=#59FF80>{{S2}}</color> KOŞ   •   <color=#FFB020>{{S3}}</color> BEKLE   •   Gördüğün her şey {oyun.Onsezi:0} sn sonra olacak!"));
 
         SinyalGoster(kosucu);
         IsaretOku(kosucu);
@@ -599,6 +642,7 @@ public class DRArayuz : MonoBehaviour
     {
         bool bitti = a == Asama.OyunBitti;
         Yaz(sonucBaslik, bitti ? "OYUN BİTTİ" : "TUR BİTTİ");
+        Yaz(sonucTekrarText, DRYerel.TekrarYazisi);
         // Tur özeti kartı
         var yerel = DRYerel.Ornek;
         bool ozet = yerel != null && yerel.SonOzetTur == oyun.Tur.Value;

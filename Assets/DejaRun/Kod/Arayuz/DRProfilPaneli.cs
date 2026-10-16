@@ -15,6 +15,9 @@ public class DRProfilPaneli : MonoBehaviour
     public Sprite[] basarimIkonlari;  // DRProfil.Basarimlar sırasıyla
     public TMP_Text rozetSayac;
     public Button sifirlaButon;
+    [Header("Fotoğraf")]
+    public TMP_Text fotoMesaj;
+    public Button fotoKaldirButon;
     [Header("Level")]
     public TMP_Text levelText, rutbeText, xpText, sonrakiText;
     public RectTransform xpDolgu;
@@ -28,11 +31,30 @@ public class DRProfilPaneli : MonoBehaviour
         if (sifirlaButon != null) sifirlaButon.onClick.AddListener(() => { DRProfil.Sifirla(); Yenile(); });
     }
 
-    void OnEnable() => Yenile();
+    void OnEnable() { Yenile(); if (fotoMesaj != null) fotoMesaj.text = "FOTOĞRAF EKLE"; }
+
+    public void FotoSec()
+    {
+        string m = DRFoto.Sec();
+        if (m == null) return; // vazgeçti
+        if (fotoMesaj != null) fotoMesaj.text = m == "" ? "DEĞİŞTİR" : $"<color=#FF4D47>{m}</color>";
+        if (m == "") DRSes.Cal(DRSesTuru.Topla, 0.8f, 1.3f);
+        Yenile();
+    }
+
+    public void FotoKaldir()
+    {
+        DRFoto.Kaldir();
+        if (fotoMesaj != null) fotoMesaj.text = "FOTOĞRAF EKLE";
+        Yenile();
+    }
 
     public void Yenile()
     {
         if (adInput != null) adInput.SetTextWithoutNotify(DRProfil.Ad);
+        bool foto = DRFoto.Benim != null;
+        if (fotoKaldirButon != null) fotoKaldirButon.gameObject.SetActive(foto);
+        if (fotoMesaj != null && foto && fotoMesaj.text == "FOTOĞRAF EKLE") fotoMesaj.text = "DEĞİŞTİR";
         int xp = DRProfil.XP;
         int lv = DRProfil.LevelHesapla(xp, out int ilerleme, out int gereken);
         if (levelText != null) levelText.text = lv.ToString();

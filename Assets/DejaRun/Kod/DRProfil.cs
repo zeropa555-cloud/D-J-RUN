@@ -172,7 +172,7 @@ public static class DRProfil
     public const int MaksLevel = 30;
 
     // lv'den lv+1'e geçmek için gereken XP
-    public static int GerekenXP(int lv) => 100 + 50 * (lv - 1);
+    public static int GerekenXP(int lv) => 100 + 50 * lv;   // LV 0 → 1: 100 XP
 
     public static int XP
     {
@@ -188,7 +188,7 @@ public static class DRProfil
     // Toplam XP'den level, o leveldeki ilerleme ve gereken XP
     public static int LevelHesapla(int xp, out int ilerleme, out int gereken)
     {
-        int lv = 1;
+        int lv = 0;
         while (lv < MaksLevel && xp >= GerekenXP(lv)) { xp -= GerekenXP(lv); lv++; }
         gereken = lv >= MaksLevel ? 0 : GerekenXP(lv);
         ilerleme = lv >= MaksLevel ? 0 : xp;
@@ -204,7 +204,7 @@ public static class DRProfil
 
     public static int Level => LevelHesapla(XP);
 
-    static readonly int[] RutbeLv = { 1, 3, 6, 10, 14, 19, 24, 30 };
+    static readonly int[] RutbeLv = { 0, 3, 6, 10, 14, 19, 24, 30 };
     static readonly string[] RutbeAd = { "ÇAYLAK", "GEZGİN", "İZCİ", "KAŞİF", "YOL BULUCU", "KÂHİN", "ZAMAN BÜKÜCÜ", "DÉJÀ USTASI" };
 
     public static string Rutbe(int lv)
@@ -222,9 +222,9 @@ public static class DRProfil
     }
 
     // Karakter kilitleri: 0. karakter hep açık, sonrakiler levelle açılır
-    static readonly int[] KarakterLv = { 1, 2, 4, 6, 9, 12 };
+    static readonly int[] KarakterLv = { 0, 2, 4, 6, 9, 12 };
     public static int KarakterLeveli(int i) =>
-        i <= 0 ? 1 : i < KarakterLv.Length ? KarakterLv[i] : Mathf.Min(MaksLevel, 12 + 3 * (i - KarakterLv.Length + 1));
+        i <= 0 ? 0 : i < KarakterLv.Length ? KarakterLv[i] : Mathf.Min(MaksLevel, 12 + 3 * (i - KarakterLv.Length + 1));
     public static bool KarakterAcik(int i) => Level >= KarakterLeveli(i);
 
     public static event Action<int> LevelAtladi; // yeni level

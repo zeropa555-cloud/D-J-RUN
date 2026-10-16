@@ -47,16 +47,47 @@ public class DROyun : NetworkBehaviour
     public string BenimAdim => (IsServer ? AdHost.Value : AdMisafir.Value).ToString();
     public string ArkadasAdi => (IsServer ? AdMisafir.Value : AdHost.Value).ToString();
 
-    public NetworkVariable<int> LevelHost = new NetworkVariable<int>(1);
-    public NetworkVariable<int> LevelMisafir = new NetworkVariable<int>(1);
+    public NetworkVariable<int> LevelHost = new NetworkVariable<int>(0);
+    public NetworkVariable<int> LevelMisafir = new NetworkVariable<int>(0);
     public int ArkadasLeveli => IsServer ? LevelMisafir.Value : LevelHost.Value;
 
+    // Profil fotoğrafı (küçük JPG) doğrudan arkadaşa gider; boş dizi = foto yok
+    [Rpc(SendTo.NotMe)]
+    public void FotoRpc(byte[] veri) => DRFoto.ArkadasAyarla(veri);
+
+    // Kozmetik paket (DRKozmetik.Paket): fener | işaret << 8
+    public NetworkVariable<int> KozmetikHost = new NetworkVariable<int>(0);
+    public NetworkVariable<int> KozmetikMisafir = new NetworkVariable<int>(0);
+    // Rehberin seçtiği işaret / yol rengi (koşucu da bu renkte görür)
+    public Color RehberIsaretRengi =>
+        DRKozmetik.IsaretRengi(DRKozmetik.PaketIsaret(KosucuId.Value == NetworkManager.ServerClientId ? KozmetikMisafir.Value : KozmetikHost.Value));
+
     [Rpc(SendTo.Server)]
-    public void AdRpc(FixedString32Bytes ad, int level, RpcParams p = default)
+    public void AdRpc(FixedString32Bytes ad, int level, int kozmetik, RpcParams p = default)
     {
-        level = Mathf.Clamp(level, 1, DRProfil.MaksLevel);
-        if (p.Receive.SenderClientId == NetworkManager.ServerClientId) { AdHost.Value = ad; LevelHost.Value = level; }
-        else { AdMisafir.Value = ad; LevelMisafir.Value = level; }
+        level = Mathf.Clamp(level, 0, DRProfil.MaksLevel);
+        if (p.Receive.SenderClientId == NetworkManager.ServerClientId) { AdHost.Value = ad; LevelHost.Value = level; KozmetikHost.Value = kozmetik; }
+        else { AdMisafir.Value = ad; LevelMisafir.Value = level; KozmetikMisafir.Value = kozmetik; }
+    }
+
+    // ---------------------------------------------------------------- lobi: hazır + hızlı sohbet
+    public NetworkVariable<bool> MisafirHazir = new NetworkVariable<bool>(false);
+
+    [Rpc(SendTo.Server)]
+    public void HazirRpc(bool hazir, RpcParams p = default)
+    {
+        if (p.Receive.SenderClientId == NetworkManager.ServerClientId || SuAnkiAsama != Asama.Lobi) return;
+        MisafirHazir.Value = hazir;
+    }
+
+    public static readonly string[] SohbetMesajlari = { "SELAM!", "HAZIRIM", "BİR DAKİKA", "HADİ BAŞLAYALIM!", "İYİ ŞANSLAR", "GG" };
+    public static event Action<bool, int> SohbetGeldi; // (benden mi, mesaj)
+
+    [Rpc(SendTo.Everyone)]
+    public void SohbetRpc(int mesaj, RpcParams p = default)
+    {
+        if (mesaj < 0 || mesaj >= SohbetMesajlari.Length) return;
+        SohbetGeldi?.Invoke(p.Receive.SenderClientId == NetworkManager.LocalClientId, mesaj);
     }
 
     // Tur sonucu herkese: profil istatistikleri ve başarımlar için
@@ -156,6 +187,7 @@ public class DROyun : NetworkBehaviour
 
         int sayi = NetworkManager.ConnectedClientsIds.Count;
         if (OyuncuSayisi.Value != sayi) OyuncuSayisi.Value = sayi;
+        if (sayi < 2 && MisafirHazir.Value) MisafirHazir.Value = false;
 
         var a = SuAnkiAsama;
         DurakGuncelle(a);
@@ -182,13 +214,14 @@ public class DROyun : NetworkBehaviour
 
     public void SunucuOyunuBaslat()
     {
-        if (!IsServer || MisafirId() == ulong.MaxValue) return;
+        if (!IsServer || MisafirId() == ulong.MaxValue || !MisafirHazir.Value) return;
         PuanHost.Value = 0;
         PuanMisafir.Value = 0;
         Can.Value = Mod == OyunModu.Hain ? 1 : A.baslangicCan;
         Zorluk.Value = 1;
         Tur.Value = 0;
         oyunBitecek = false;
+        MisafirHazir.Value = false; // lobiye dönünce yeniden HAZIR'a basılsın
         sonrakiKosucuHost = IlkKosucuHost.Value;
         OyunBaslaYayinRpc();
         YeniTur();

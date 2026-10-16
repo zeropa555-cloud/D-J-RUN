@@ -288,6 +288,12 @@ public class DRYerel : MonoBehaviour
     LineRenderer iz;
     Vector3 tekrarKamHiz;
     const float TEKRAR_SON = 8f, TEKRAR_HIZ = 2f;
+    // Ölüm anı (killcam): koşucu öldüyse önce son 3 sn yavaş çekimde, yakın kamerayla
+    const float OLUM_SURE = 3f, OLUM_HIZ = 0.35f, OLUM_BEKLE = 1.1f;
+    bool olumSesiCalindi, olumSonrasiSifir;
+
+    // Sonuç ekranının üstündeki yazı (DRArayuz okur)
+    public static string TekrarYazisi { get; private set; } = "";
 
     void Kaydet(DROyun oyun, bool gorucu)
     {
@@ -327,9 +333,12 @@ public class DRYerel : MonoBehaviour
     {
         float son = kayit[kayit.Count - 1].t;
         float bas = Mathf.Max(kayit[0].t, son - TEKRAR_SON);
+        var oyunT = DROyun.Ornek;
+        bool olumTuru = oyunT != null && SonOzetTur == oyunT.Tur.Value && SonOzet.sonuc == 1;
         if (tekrarBas < 0f)
         {
             tekrarBas = Time.time;
+            olumSesiCalindi = olumSonrasiSifir = false;
             IzOlustur();
             iz.gameObject.SetActive(true);
             iz.positionCount = kayit.Count;
@@ -342,9 +351,36 @@ public class DRYerel : MonoBehaviour
             kamera.transform.position = kayit[kayit.Count - 1].p + new Vector3(0f, 14f, -10f);
         }
 
-        // Son saniyeler 2 kat hızla döner; sonda kısa bir duraklama, sonra baştan
-        float uzun = (son - bas) / TEKRAR_HIZ + 0.8f;
-        float rt = bas + Mathf.Min(son - bas, ((Time.time - tekrarBas) % uzun) * TEKRAR_HIZ);
+        // Ölüm anı: önce son 3 saniye yavaş çekim (bir kez), sonra normal tekrar
+        float gecen = Time.time - tekrarBas;
+        float olumUzun = OLUM_SURE / OLUM_HIZ + OLUM_BEKLE;
+        bool olumAni = olumTuru && gecen < olumUzun;
+        float rt;
+        if (olumAni)
+        {
+            float ob = Mathf.Max(kayit[0].t, son - OLUM_SURE);
+            rt = ob + Mathf.Min(son - ob, gecen * OLUM_HIZ);
+            if (rt >= son - 0.001f && !olumSesiCalindi)
+            {
+                olumSesiCalindi = true;
+                DRSes.Cal(DRSesTuru.Olum, 0.7f, 0.8f);
+                if (animOlum) anim.SetTrigger("Olum");
+            }
+            if (olumSesiCalindi && !animOlum)
+                avatar.localScale = Vector3.Lerp(avatar.localScale, new Vector3(1f, 0.15f, 1f), 6f * Time.deltaTime);
+            int sb = SonOzet.sebep;
+            string sebep = sb >= 0 && sb < DRProfil.SebepAdlari.Length ? DRProfil.SebepAdlari[sb].ToUpperInvariant() : "";
+            TekrarYazisi = $"<color=#FF4D47>●</color>  ÖLÜM ANI  ·  YAVAŞ ÇEKİM" + (sebep != "" ? $"  ·  <color=#FF4D47>{sebep}</color>" : "");
+        }
+        else
+        {
+            // Son saniyeler 2 kat hızla döner; sonda kısa bir duraklama, sonra baştan
+            float uzun = (son - bas) / TEKRAR_HIZ + 0.8f;
+            float g2 = olumTuru ? gecen - olumUzun : gecen;
+            if (olumTuru && !olumSonrasiSifir) { olumSonrasiSifir = true; avatar.localScale = Vector3.one; AnimSifirla(); }
+            rt = bas + Mathf.Min(son - bas, (g2 % uzun) * TEKRAR_HIZ);
+            TekrarYazisi = "<color=#FFB020>●</color>  TEKRAR  ·  SON ANLAR  ·  2x";
+        }
 
         dunya.hepsiniGoster = true;
         dunya.izOnsezi = 0f;
@@ -370,9 +406,22 @@ public class DRYerel : MonoBehaviour
         float hiz = (b.t > a.t ? yon.magnitude / (b.t - a.t) : 0f) / Mathf.Max(0.01f, A.kosucuHizi);
         AnimHiz(Mathf.Clamp01(hiz));
 
-        // Kamera: yukarıdan-çapraz, koşucuyu takip eder (sonuç bandı altta kalır)
         kamera.orthographic = false;
-        kamera.fieldOfView = 55f;
+        if (olumAni)
+        {
+            // Ölüm anı kamerası: alçaktan, yavaşça dönerek koşucuya yaklaşır
+            kamera.fieldOfView = Mathf.Lerp(kamera.fieldOfView, 42f, 2f * Time.deltaTime);
+            float aci = 25f + gecen * 9f;
+            float yak = Mathf.Lerp(7f, 4.2f, Mathf.Clamp01(gecen / olumUzun));
+            Vector3 kh = p + Quaternion.Euler(0f, aci, 0f) * new Vector3(0f, 0f, -yak) + Vector3.up * (2.6f + yak * 0.35f);
+            kamera.transform.position = Vector3.SmoothDamp(kamera.transform.position, kh, ref tekrarKamHiz, 0.35f);
+            kamera.transform.rotation = Quaternion.Slerp(kamera.transform.rotation,
+                Quaternion.LookRotation(p + Vector3.up * 0.8f - kamera.transform.position), 6f * Time.deltaTime);
+            return;
+        }
+
+        // Kamera: yukarıdan-çapraz, koşucuyu takip eder (sonuç bandı altta kalır)
+        kamera.fieldOfView = Mathf.Lerp(kamera.fieldOfView, 55f, 3f * Time.deltaTime);
         Vector3 hedef = p + new Vector3(0f, 12f, -7.5f);
         kamera.transform.position = Vector3.SmoothDamp(kamera.transform.position, hedef, ref tekrarKamHiz, 0.25f);
         kamera.transform.rotation = Quaternion.Slerp(kamera.transform.rotation,
@@ -381,6 +430,7 @@ public class DRYerel : MonoBehaviour
 
     void TekrarKapat(DRDunya dunya)
     {
+        TekrarYazisi = "";
         if (tekrarBas < 0f) return;
         tekrarBas = -1f;
         dunya.hepsiniGoster = false;
@@ -561,14 +611,14 @@ public class DRYerel : MonoBehaviour
     void YolGeldi(int[] kareler)
     {
         turYol++;
-        DRYolIzi.Olustur(kareler, DRDunya.Ornek);
+        DRYolIzi.Olustur(kareler, DRDunya.Ornek, DROyun.Ornek != null ? DROyun.Ornek.RehberIsaretRengi : (Color?)null);
         DRSes.Cal(DRSesTuru.Ping, 0.8f, 0.8f);
     }
 
     void IsaretGeldi(Vector3 p, int tur)
     {
         turIsaret++;
-        DRIsaret.Olustur(p);
+        DRIsaret.Olustur(p, DROyun.Ornek != null ? DROyun.Ornek.RehberIsaretRengi : (Color?)null);
         DRSes.Cal(DRSesTuru.Ping);
     }
 
@@ -866,7 +916,7 @@ public class DRYerel : MonoBehaviour
         fener.enabled = karanlik;
         fener.range = A.fenerMenzili;
         fener.intensity = A.fenerSiddeti;
-        fener.color = A.fenerRengi;
+        fener.color = DRKozmetik.FenerRengi;
         kamera.backgroundColor = karanlik ? Color.black : new Color(0.05f, 0.07f, 0.12f);
     }
 

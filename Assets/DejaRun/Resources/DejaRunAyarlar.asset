@@ -208,6 +208,10 @@ MonoBehaviour:
   muzikKosucu: {fileID: 0}
   muzikRehber: {fileID: 0}
   muzikHizlanma: 0.03
+  ekipSes: "AL\u0130"
+  ekipKod: KEOS  &  ALPARSLAN
+  ekipAsset: EREN
+  ekipNot: "S\u0131n\u0131f projesi  \xB7  Unity 6  \xB7  Netcode for GameObjects  \xB7  URP"
   isaretSuresi: 3.5
   isaretAraligi: 0.3
   normalMalzeme: {fileID: 2100000, guid: 49423814e3721f74aba4ea9ff3ea32ab, type: 2}

@@ -8,7 +8,8 @@ public class DRIsaret : MonoBehaviour
     public static float SonZaman { get; private set; } = -100f;
     public static bool Aktif => Time.time - SonZaman < DRAyarlar.Al().isaretSuresi;
 
-    static readonly Color Renk = new Color(0.22f, 0.88f, 1f);
+    static readonly Color Varsayilan = new Color(0.22f, 0.88f, 1f);
+    static readonly System.Collections.Generic.Dictionary<Color, Material> malzemeler = new System.Collections.Generic.Dictionary<Color, Material>();
     static Material malzeme;
 
     Transform sutun, halka;
@@ -20,13 +21,17 @@ public class DRIsaret : MonoBehaviour
     {
         SonZaman = -100f;
         malzeme = null;
+        malzemeler.Clear();
     }
 
-    public static void Olustur(Vector3 p)
+    // renk: rehberin seçtiği kozmetik renk (yoksa camgöbeği)
+    public static void Olustur(Vector3 p, Color? renk = null)
     {
         SonKonum = p;
         SonZaman = Time.time;
-        if (malzeme == null) malzeme = DRDunya.YeniMalzeme(Renk, 4f);
+        var Renk = renk ?? Varsayilan;
+        if (!malzemeler.TryGetValue(Renk, out malzeme) || malzeme == null)
+            malzemeler[Renk] = malzeme = DRDunya.YeniMalzeme(Renk, 4f);
 
         var go = new GameObject("RehberIsareti");
         go.transform.position = new Vector3(p.x, 0f, p.z);

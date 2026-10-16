@@ -57,6 +57,7 @@ public class DRBasarimBildirim : MonoBehaviour
         string aciklama = "";
         for (int i = 1; i < DRYerel.KarakterSayisi; i++)
             if (DRProfil.KarakterLeveli(i) == lv) { aciklama = $"Yeni karakter açıldı: {DRYerel.KarakterAdi(i)}"; break; }
+        if (aciklama == "") aciklama = DRKozmetik.LevelleAcilan(lv);
         if (aciklama == "" && DRProfil.Rutbe(lv) != DRProfil.Rutbe(lv - 1)) aciklama = $"Yeni rütbe: {DRProfil.Rutbe(lv)}";
         if (aciklama == "")
         {

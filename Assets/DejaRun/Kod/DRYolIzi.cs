@@ -5,22 +5,25 @@ using UnityEngine;
 // Karanlıkta koşucu tarafından da görülür; birkaç saniye sonra söner.
 public class DRYolIzi : MonoBehaviour
 {
-    static readonly Color Renk = new Color(0.22f, 0.88f, 1f);
+    static readonly Color Varsayilan = new Color(0.22f, 0.88f, 1f);
+    static readonly Dictionary<Color, Material> malzemeler = new Dictionary<Color, Material>();
     static Material malzeme;
 
     readonly List<Transform> oklar = new List<Transform>();
     float bas, sure;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Sifirla() => malzeme = null;
+    static void Sifirla() { malzeme = null; malzemeler.Clear(); }
 
     public static int Paketle(Vector2Int k) => k.x * 1000 + k.y;
     public static Vector2Int Ac(int v) => new Vector2Int(v / 1000, v % 1000);
 
-    public static void Olustur(int[] kareler, DRDunya d)
+    public static void Olustur(int[] kareler, DRDunya d, Color? renk = null)
     {
         if (d == null || kareler == null || kareler.Length < 2) return;
-        if (malzeme == null) malzeme = DRDunya.YeniMalzeme(Renk, 3f);
+        var Renk = renk ?? Varsayilan;
+        if (!malzemeler.TryGetValue(Renk, out malzeme) || malzeme == null)
+            malzemeler[Renk] = malzeme = DRDunya.YeniMalzeme(Renk, 3f);
         var go = new GameObject("RehberYolu");
         var iz = go.AddComponent<DRYolIzi>();
         iz.bas = Time.time;

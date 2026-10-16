@@ -176,6 +176,12 @@ public class DRAyarlar : ScriptableObject
     [Tooltip("Her seviyede müzik bu kadar hızlanır (1.03 = %3)")]
     public float muzikHizlanma = 0.03f;
 
+    [Header("Ekip (ana menü > EKİP ekranı)")]
+    public string ekipSes = "ALİ";
+    public string ekipKod = "KEOS  &  ALPARSLAN";
+    public string ekipAsset = "EREN";
+    [TextArea(2, 4)] public string ekipNot = "Sınıf projesi  ·  Unity 6  ·  Netcode for GameObjects  ·  URP";
+
     [Header("Rehber işaretleri")]
     [Tooltip("Rehber'in koyduğu işaret kaç saniye görünsün")]
     public float isaretSuresi = 3.5f;
