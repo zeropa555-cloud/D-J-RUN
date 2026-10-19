@@ -13,6 +13,9 @@ public class DRAyarMenusu : MonoBehaviour
     public TMP_Text tamEkranDurum, ipucuDurum;
     public Sprite kutuBos, kutuTik;
     public TMP_Text rekorText;
+    public Button renkKoruButon, dilButon;
+    public Image renkKoruKutu;
+    public TMP_Text renkKoruDurum, dilYazi;
     public Button rekorSilButon;
 
     static readonly Color Acik = new Color(0.22f, 0.88f, 1f);
@@ -27,6 +30,8 @@ public class DRAyarMenusu : MonoBehaviour
         Bagla(fare, v => DRTercihler.FareCarpani = v);
         if (tamEkranButon != null) tamEkranButon.onClick.AddListener(() => { DRTercihler.TamEkran = !DRTercihler.TamEkran; Yenile(); });
         if (ipucuButon != null) ipucuButon.onClick.AddListener(() => { DRTercihler.Ipuclari = !DRTercihler.Ipuclari; Yenile(); });
+        if (renkKoruButon != null) renkKoruButon.onClick.AddListener(() => { DRTercihler.RenkKoru = !DRTercihler.RenkKoru; Yenile(); });
+        if (dilButon != null) dilButon.onClick.AddListener(() => { DRDil.Sonraki(); Yenile(); });
         if (rekorSilButon != null) rekorSilButon.onClick.AddListener(() =>
         {
             PlayerPrefs.DeleteKey("dr_rekorSeviye");
@@ -63,7 +68,7 @@ public class DRAyarMenusu : MonoBehaviour
             kutu.color = acik ? Acik : Kapali;
         }
         if (durum != null)
-            durum.text = (acik ? "<color=#39E0FF>AÇIK</color>" : "<color=#7C8696>KAPALI</color>") + ek;
+            durum.text = DRDil.Cevir((acik ? "<color=#39E0FF>AÇIK</color>" : "<color=#7C8696>KAPALI</color>") + ek);
     }
 
     void Yenile()
@@ -75,6 +80,8 @@ public class DRAyarMenusu : MonoBehaviour
         Kutu(tamEkranKutu, tamEkranDurum, DRTercihler.TamEkran,
              Application.isEditor ? "  <size=75%><color=#7C8696>(build'de)</color></size>" : "");
         Kutu(ipucuKutu, ipucuDurum, DRTercihler.Ipuclari);
+        Kutu(renkKoruKutu, renkKoruDurum, DRTercihler.RenkKoru, "  <size=75%><color=#7C8696>(yeni haritada)</color></size>");
+        if (dilYazi != null) dilYazi.text = DRDil.Ad(DRDil.Secili);
         if (rekorText != null)
             rekorText.text = DRTercihler.RekorSeviye > 0
                 ? $"Seviye <color=#FFB020><b>{DRTercihler.RekorSeviye}</b></color>     En hızlı çıkış <color=#FFB020><b>{DRTercihler.RekorSure:0.0} sn</b></color>"

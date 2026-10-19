@@ -176,6 +176,58 @@ public class DRAyarlar : ScriptableObject
     [Tooltip("Her seviyede müzik bu kadar hızlanır (1.03 = %3)")]
     public float muzikHizlanma = 0.03f;
 
+    [Header("Zaman mekanikleri")]
+    [Tooltip("Bu seviyeden itibaren Rehber'in gördüğü gelecek arada bir BOZULUR (bazı tuzaklar yanlış görünür)")]
+    public int kirilmaSeviyesi = 3;
+    public int kirilmaSayisi = 2;
+    public float kirilmaSuresi = 3.5f;
+    [Tooltip("Kırılma anında kaç tuzak yalan söyler")]
+    public int kirilmaYalanSayisi = 4;
+    [Tooltip("Bu seviyeden itibaren basınç plakası + yankı kapısı olur")]
+    public int ekoSeviyesi = 2;
+    [Tooltip("Yankı koşucunun kaç saniye gerisinden gelir")]
+    public float ekoGecikme = 4f;
+    [Tooltip("Zaman çapası: turda kaç kez (ölünce çapada dirilirsin)")]
+    public int capaHakki = 1;
+    [Tooltip("Çapada dirilince zaman bu kadar ileri atlar (süre azalır)")]
+    public float capaCezasi = 10f;
+
+    [Header("Rehber enerjisi ve tuzak dondurma")]
+    public float enerjiEnFazla = 100f;
+    [Tooltip("Saniyede dolan enerji")]
+    public float enerjiDolum = 9f;
+    public float isaretMaliyet = 15f, yolMaliyet = 30f, sinyalMaliyet = 8f, dondurMaliyet = 50f;
+    [Tooltip("Rehber sağ tıkla bir tuzağı bu kadar saniye dondurur")]
+    public float dondurSuresi = 2.5f;
+    public float dondurBekleme = 10f;
+
+    [Header("Harita şekli")]
+    [Tooltip("Harita kare değil; daire, halka, artı, elmas, L, U, mağara gibi şekillerde olur")]
+    public bool haritaSekilleri = true;
+    [Tooltip("Bu seviyeden itibaren şekilli haritalar çıkar (öncesi klasik kare)")]
+    public int sekilSeviyesi = 2;
+    [Tooltip("Şekilli haritalar alan kaybetmesin diye bu kadar büyütülür")]
+    public float sekilBuyutme = 1.3f;
+
+    [Header("Haritada yeni şeyler")]
+    [Tooltip("Bu seviyeden itibaren Rehber'in göremediği sisli bir bölge olur")]
+    public int korNoktaSeviyesi = 2;
+    [Tooltip("Bu seviyeden itibaren fenerin çalışmadığı karanlık bir bölge olur")]
+    public int karanlikSeviyesi = 3;
+    [Tooltip("Bölgelerin yarıçapı (kare)")]
+    public int bolgeYaricap = 2;
+    [Tooltip("Bu seviyeden itibaren inip kalkan duvarlar olur (kısa yollar açar)")]
+    public int kayanDuvarSeviyesi = 4;
+    public int kayanDuvarSayisi = 3;
+    [Tooltip("Koşucunun turda bırakabileceği ışık kristali sayısı")]
+    public int kristalSayisi = 3;
+
+    [Header("Hain modu: suçlama ve sahte işaret")]
+    [Tooltip("Koşucu haini doğru suçlarsa alacağı puan")]
+    public int suclamaOdul = 2;
+    [Tooltip("Yanlış suçlarsa kaybedeceği puan (Rehber +1 alır)")]
+    public int suclamaCeza = 1;
+
     [Header("Ekip (ana menü > EKİP ekranı)")]
     public string ekipSes = "ALİ";
     public string ekipKod = "KEOS  &  ALPARSLAN";

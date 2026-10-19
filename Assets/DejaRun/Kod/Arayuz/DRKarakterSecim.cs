@@ -63,7 +63,7 @@ public class DRKarakterSecim : MonoBehaviour, IDragHandler
         }
         if (kilitIkon != null) kilitIkon.gameObject.SetActive(kilit);
         string ad = DRYerel.KarakterAdi(secili);
-        if (adText != null) adText.text = kilit ? $"<color=#7C8696>{ad}</color>" : ad;
+        if (adText != null) adText.text = DRDil.Cevir(kilit ? $"<color=#7C8696>{ad}</color>" : ad);
         if (aciklamaText != null)
             aciklamaText.text = kilit
                 ? $"<color=#FFB020>LV {DRProfil.KarakterLeveli(secili)}</color> olunca açılır  ·  şu an LV {DRProfil.Level}"
@@ -82,12 +82,12 @@ public class DRKarakterSecim : MonoBehaviour, IDragHandler
         if (arkadasText != null)
         {
             int k = o.IsServer ? o.KarakterMisafir.Value : o.KarakterHost.Value;
-            arkadasText.text = o.OyuncuSayisi.Value >= 2 ? $"ARKADAŞIN:  <color=#FFB020>{DRYerel.KarakterAdi(k)}</color>" : "";
+            arkadasText.text = DRDil.Cevir(o.OyuncuSayisi.Value >= 2 ? $"ARKADAŞIN:  <color=#FFB020>{DRYerel.KarakterAdi(k)}</color>" : "");
         }
         bool kilit = Kilitli;
         if (secButon != null) secButon.interactable = !kilit;
         if (secButonYazi != null)
-            secButonYazi.text = kilit ? $"KİLİTLİ · LV {DRProfil.KarakterLeveli(secili)}" : o.BenimKarakter == secili ? "SEÇİLİ" : "BUNU SEÇ";
+            secButonYazi.text = DRDil.Cevir(kilit ? $"KİLİTLİ · LV {DRProfil.KarakterLeveli(secili)}" : o.BenimKarakter == secili ? "SEÇİLİ" : "BUNU SEÇ");
         if (DRInput.Basildi(DRTus.Esc)) Kapat();
     }
 

@@ -15,6 +15,7 @@ public class DRIsaret : MonoBehaviour
     Transform sutun, halka;
     Light isik;
     float bas, sure;
+    bool sahte; // hain Rehber'in sahte işareti: biraz farklı (düzensiz) titrer
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Sifirla()
@@ -25,7 +26,7 @@ public class DRIsaret : MonoBehaviour
     }
 
     // renk: rehberin seçtiği kozmetik renk (yoksa camgöbeği)
-    public static void Olustur(Vector3 p, Color? renk = null)
+    public static void Olustur(Vector3 p, Color? renk = null, bool sahte = false)
     {
         SonKonum = p;
         SonZaman = Time.time;
@@ -49,6 +50,7 @@ public class DRIsaret : MonoBehaviour
         i.isik.intensity = 5f;
         i.isik.shadows = LightShadows.None;
 
+        i.sahte = sahte;
         i.bas = Time.time;
         i.sure = DRAyarlar.Al().isaretSuresi;
     }
@@ -74,12 +76,14 @@ public class DRIsaret : MonoBehaviour
         float giris = Mathf.Clamp01(t / 0.15f);                 // hızlıca belirir
 
         float kalinlik = 0.18f * giris * son * (1f + 0.25f * Mathf.Sin(t * 12f));
+        // Sahte işaret: ara ara "takılır" (dikkatli koşucu fark eder)
+        if (sahte && Mathf.PerlinNoise(t * 5f, 1.7f) > 0.62f) kalinlik *= 0.35f;
         sutun.localScale = new Vector3(kalinlik, 6f, kalinlik);
 
         float dalga = (t % 0.9f) / 0.9f;                        // yerde genişleyen halka
         float r = Mathf.Lerp(0.3f, 3.2f, dalga);
         halka.localScale = new Vector3(r, 0.01f, r) * son;
 
-        isik.intensity = 5f * son * giris;
+        isik.intensity = 5f * son * giris * (sahte ? 0.75f + 0.25f * Mathf.PerlinNoise(t * 9f, 0.3f) : 1f);
     }
 }

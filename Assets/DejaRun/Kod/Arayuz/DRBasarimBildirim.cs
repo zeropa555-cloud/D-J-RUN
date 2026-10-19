@@ -73,8 +73,8 @@ public class DRBasarimBildirim : MonoBehaviour
         if (t > SURE && sira.Count > 0)
         {
             var b = sira.Dequeue();
-            if (adText != null) adText.text = b.ad;
-            if (aciklamaText != null) aciklamaText.text = b.aciklama;
+            if (adText != null) adText.text = DRDil.Cevir(b.ad);
+            if (aciklamaText != null) aciklamaText.text = DRDil.Cevir(b.aciklama);
             if (ustText != null) { ustText.text = b.ust; ustText.color = b.renk; }
             if (ikon != null) { if (b.ikon != null) ikon.sprite = b.ikon; ikon.color = b.renk; }
             if (serit != null) serit.color = b.renk;

@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 // DÉJÀ RUN - Klavye / fare okuma.
 // Proje yeni Input System'i kullanıyor; eski Input Manager'a geçilirse de çalışır.
-public enum DRTus { Q, Bir, Iki, Uc, Esc, E }
+public enum DRTus { Q, Bir, Iki, Uc, Esc, E, V, Tab, L, G, Bosluk, Ctrl, Shift }
 
 public static class DRInput
 {
@@ -44,6 +44,10 @@ public static class DRInput
             case DRTus.Uc: return DRTuslar.Basildi(DRAksiyon.SinyalBekle) || k.numpad3Key.wasPressedThisFrame;
             case DRTus.Esc: return k.escapeKey.wasPressedThisFrame && !DRTuslar.Dinliyor;
             case DRTus.E: return DRTuslar.Basildi(DRAksiyon.Dejavu);
+            case DRTus.V: return k.vKey.wasPressedThisFrame && !DRTuslar.Dinliyor;
+            case DRTus.Tab: return k.tabKey.wasPressedThisFrame && !DRTuslar.Dinliyor;
+            case DRTus.L: return k.lKey.wasPressedThisFrame && !DRTuslar.Dinliyor;
+            case DRTus.G: return k.gKey.wasPressedThisFrame && !DRTuslar.Dinliyor;
         }
         return false;
 #else
@@ -55,8 +59,49 @@ public static class DRInput
             case DRTus.Uc: return Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3);
             case DRTus.Esc: return Input.GetKeyDown(KeyCode.Escape);
             case DRTus.E: return Input.GetKeyDown(KeyCode.E);
+            case DRTus.V: return Input.GetKeyDown(KeyCode.V);
+            case DRTus.Tab: return Input.GetKeyDown(KeyCode.Tab);
+            case DRTus.L: return Input.GetKeyDown(KeyCode.L);
+            case DRTus.G: return Input.GetKeyDown(KeyCode.G);
         }
         return false;
+#endif
+    }
+
+    // Basılı tutulan tuşlar (serbest kamera, harita büyütme)
+    public static bool Basili(DRTus t)
+    {
+        if (DRTuslar.Dinliyor) return false;
+#if ENABLE_INPUT_SYSTEM
+        var k = Keyboard.current;
+        if (k == null) return false;
+        switch (t)
+        {
+            case DRTus.Tab: return k.tabKey.isPressed;
+            case DRTus.Bosluk: return k.spaceKey.isPressed;
+            case DRTus.Ctrl: return k.leftCtrlKey.isPressed || k.cKey.isPressed;
+            case DRTus.Shift: return k.leftShiftKey.isPressed || k.rightShiftKey.isPressed;
+        }
+        return false;
+#else
+        switch (t)
+        {
+            case DRTus.Tab: return Input.GetKey(KeyCode.Tab);
+            case DRTus.Bosluk: return Input.GetKey(KeyCode.Space);
+            case DRTus.Ctrl: return Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.C);
+            case DRTus.Shift: return Input.GetKey(KeyCode.LeftShift);
+        }
+        return false;
+#endif
+    }
+
+    public static bool SagBasili()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var m = Mouse.current;
+        return m != null && m.rightButton.isPressed;
+#else
+        return Input.GetMouseButton(1);
 #endif
     }
 
@@ -124,19 +169,20 @@ public static class DRInput
 
 // ---------------------------------------------------------------- TUŞ ATAMA
 // Ayarlar > TUŞLAR'dan değiştirilir, bu bilgisayarda saklanır. Ok tuşları ve numpad hep çalışır.
-public enum DRAksiyon { Ileri, Geri, Sol, Sag, Dejavu, Isaret, SinyalDur, SinyalKos, SinyalBekle }
+public enum DRAksiyon { Ileri, Geri, Sol, Sag, Dejavu, Isaret, SinyalDur, SinyalKos, SinyalBekle, Capa, Kristal, Sucla, SahteIsaret }
 
 public static class DRTuslar
 {
     public static readonly string[] Adlar =
-        { "İLERİ", "GERİ", "SOL", "SAĞ", "DÉJÀ VU  (koşucu)", "İŞARET  (rehber)", "SİNYAL: DUR", "SİNYAL: KOŞ", "SİNYAL: BEKLE" };
+        { "İLERİ", "GERİ", "SOL", "SAĞ", "DÉJÀ VU  (koşucu)", "İŞARET  (rehber)", "SİNYAL: DUR", "SİNYAL: KOŞ", "SİNYAL: BEKLE",
+          "ZAMAN ÇAPASI  (koşucu)", "IŞIK KRİSTALİ  (koşucu)", "SUÇLA  (koşucu, hain modu)", "SAHTE İŞARET  (hain rehber)" };
     public static int Sayi => Adlar.Length;
 
     // Bir tuş bekleniyorken (ESC menüyü kapatmasın)
     public static bool Dinliyor;
 
 #if ENABLE_INPUT_SYSTEM
-    static readonly Key[] Varsayilan = { Key.W, Key.S, Key.A, Key.D, Key.E, Key.Q, Key.Digit1, Key.Digit2, Key.Digit3 };
+    static readonly Key[] Varsayilan = { Key.W, Key.S, Key.A, Key.D, Key.E, Key.Q, Key.Digit1, Key.Digit2, Key.Digit3, Key.F, Key.R, Key.H, Key.T };
     static Key[] tuslar;
 
     static Key[] Liste
@@ -192,6 +238,51 @@ public static class DRTuslar
         return ad.ToUpperInvariant();
     }
 
+    // Tuşun Kenney resminin adı (keyboard_f, keyboard_1, keyboard_f5, keyboard_arrow_up ...)
+    public static string IkonAdi(DRAksiyon a) => IkonAdi(Al(a));
+    public static string IkonAdi(Key k)
+    {
+        if (k >= Key.A && k <= Key.Z) return "keyboard_" + k.ToString().ToLowerInvariant();
+        if (k >= Key.Digit1 && k <= Key.Digit9) return "keyboard_" + (1 + k - Key.Digit1);
+        if (k == Key.Digit0) return "keyboard_0";
+        if (k >= Key.Numpad0 && k <= Key.Numpad9) return "keyboard_" + (k - Key.Numpad0);
+        if (k >= Key.F1 && k <= Key.F12) return "keyboard_f" + (1 + k - Key.F1);
+        switch (k)
+        {
+            case Key.Space: return "keyboard_space";
+            case Key.Tab: return "keyboard_tab";
+            case Key.Enter: return "keyboard_enter";
+            case Key.NumpadEnter: return "keyboard_numpad_enter";
+            case Key.Backspace: return "keyboard_backspace";
+            case Key.LeftShift: case Key.RightShift: return "keyboard_shift";
+            case Key.LeftCtrl: case Key.RightCtrl: return "keyboard_ctrl";
+            case Key.LeftAlt: case Key.RightAlt: return "keyboard_alt";
+            case Key.CapsLock: return "keyboard_capslock";
+            case Key.UpArrow: return "keyboard_arrow_up";
+            case Key.DownArrow: return "keyboard_arrow_down";
+            case Key.LeftArrow: return "keyboard_arrow_left";
+            case Key.RightArrow: return "keyboard_arrow_right";
+            case Key.Comma: return "keyboard_comma";
+            case Key.Period: return "keyboard_period";
+            case Key.Minus: return "keyboard_minus";
+            case Key.Equals: return "keyboard_equals";
+            case Key.Semicolon: return "keyboard_semicolon";
+            case Key.Quote: return "keyboard_apostrophe";
+            case Key.Slash: return "keyboard_slash_forward";
+            case Key.Backslash: return "keyboard_slash_back";
+            case Key.LeftBracket: return "keyboard_bracket_open";
+            case Key.RightBracket: return "keyboard_bracket_close";
+            case Key.Backquote: return "keyboard_tilde";
+            case Key.Home: return "keyboard_home";
+            case Key.End: return "keyboard_end";
+            case Key.PageUp: return "keyboard_page_up";
+            case Key.PageDown: return "keyboard_page_down";
+            case Key.Insert: return "keyboard_insert";
+            case Key.Delete: return "keyboard_delete";
+        }
+        return "";
+    }
+
     // Bu karede basılan tuş (ESC hariç); yoksa Key.None
     public static Key BasilanTus()
     {
@@ -202,11 +293,12 @@ public static class DRTuslar
         return Key.None;
     }
 #else
-    static readonly KeyCode[] Varsayilan = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.E, KeyCode.Q, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3 };
+    static readonly KeyCode[] Varsayilan = { KeyCode.W, KeyCode.S, KeyCode.A, KeyCode.D, KeyCode.E, KeyCode.Q, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.F, KeyCode.R, KeyCode.H, KeyCode.T };
     public static bool Basili(DRAksiyon a) => Input.GetKey(Varsayilan[(int)a]);
     public static bool Basildi(DRAksiyon a) => Input.GetKeyDown(Varsayilan[(int)a]);
     public static void Varsayilana() { }
     public static string Ad(DRAksiyon a) => Varsayilan[(int)a].ToString().Replace("Alpha", "").ToUpperInvariant();
+    public static string IkonAdi(DRAksiyon a) => "keyboard_" + Varsayilan[(int)a].ToString().Replace("Alpha", "").ToLowerInvariant();
 #endif
 
     // Yazılardaki {ILERI} {GERI} {SOL} {SAG} {DEJAVU} {ISARET} {S1} {S2} {S3} {HAREKET} yerlerine güncel tuşları koyar
@@ -217,6 +309,8 @@ public static class DRTuslar
                 .Replace("{ILERI}", Ad(DRAksiyon.Ileri)).Replace("{GERI}", Ad(DRAksiyon.Geri))
                 .Replace("{SOL}", Ad(DRAksiyon.Sol)).Replace("{SAG}", Ad(DRAksiyon.Sag))
                 .Replace("{DEJAVU}", Ad(DRAksiyon.Dejavu)).Replace("{ISARET}", Ad(DRAksiyon.Isaret))
-                .Replace("{S1}", Ad(DRAksiyon.SinyalDur)).Replace("{S2}", Ad(DRAksiyon.SinyalKos)).Replace("{S3}", Ad(DRAksiyon.SinyalBekle));
+                .Replace("{S1}", Ad(DRAksiyon.SinyalDur)).Replace("{S2}", Ad(DRAksiyon.SinyalKos)).Replace("{S3}", Ad(DRAksiyon.SinyalBekle))
+                .Replace("{CAPA}", Ad(DRAksiyon.Capa)).Replace("{KRISTAL}", Ad(DRAksiyon.Kristal))
+                .Replace("{SUCLA}", Ad(DRAksiyon.Sucla)).Replace("{SAHTE}", Ad(DRAksiyon.SahteIsaret));
     }
 }

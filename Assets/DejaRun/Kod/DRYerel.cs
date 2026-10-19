@@ -6,7 +6,7 @@ using UnityEngine;
 //  - Rehbersen: aydınlık, yukarıdan kamera, harita +3 saniye İLERİDEN. Koşucunun şimdiki yerini görürsün.
 //  - Menüdeyken: arkada örnek bir harita döner.
 
-public class DRYerel : MonoBehaviour
+public partial class DRYerel : MonoBehaviour
 {
     public static DRYerel Ornek { get; private set; }
 
@@ -204,6 +204,10 @@ public class DRYerel : MonoBehaviour
         {
             TekrarKapat(dunya);
             kayit.Clear();
+            KirilmaVar = false;
+            CapaGoster(null);
+            if (izleyiciIsik != null) izleyiciIsik.enabled = false;
+            izleyiciBasladi = false;
             if (golge != null) golge.gameObject.SetActive(false);
             if (kurulanKarakter != 0 && !avatar.gameObject.activeSelf) AvatarOlustur(0);
             Sinema(null, true);
@@ -221,7 +225,8 @@ public class DRYerel : MonoBehaviour
             if (perde != null) perde.alpha = 0f;
         }
 
-        bool gorucu = !oyun.BenKosucuyum;
+        bool izleyici = oyun.BenIzleyiciyim;           // sunum modunda hoca: serbest kamera
+        bool gorucu = !oyun.BenKosucuyum && !izleyici;
         KarakterAyarla(oyun.KosucuKarakteri);
         DRMuzik.Cal(gorucu ? DRParca.Rehber : DRParca.Kosucu,
                     Mathf.Min(1.3f, 1f + A.muzikHizlanma * (oyun.Zorluk.Value - 1)));
@@ -230,11 +235,13 @@ public class DRYerel : MonoBehaviour
 
         // Tur bitti: son anları tekrar oynat
         var asama = oyun.SuAnkiAsama;
+        CapaGoster(oyun);
         if ((asama == Asama.TurSonu || asama == Asama.OyunBitti) && kayit.Count > 3)
         {
+            KirilmaVar = false;
             if (golge != null) golge.gameObject.SetActive(false);
             Tekrar(dunya);
-            Sinema(oyun, gorucu);
+            Sinema(oyun, gorucu || izleyici);
             return;
         }
         TekrarKapat(dunya);
@@ -243,25 +250,34 @@ public class DRYerel : MonoBehaviour
         dunya.kosucuKonumu = avatar.position;
         dunya.anahtarAlindi = oyun.AnahtarAlindi.Value || yerelAnahtar;
         dunya.pilMaske = oyun.PilMaske.Value | yerelPilMaske;
+        KirilmaVar = gorucu && asama == Asama.Oyun && oyun.TurZamani >= 0f && dunya.KirilmaAktif(t);
+        EkoGuncelle(oyun, dunya, gorucu || izleyici);
         dunya.Guncelle(t);
 
-        if (gorucu) Rehber(oyun);
+        if (izleyici) Izleyici(oyun, dunya);
+        else if (gorucu) Rehber(oyun);
         else Kosucu(oyun, dunya);
-        GolgeGoster(oyun, !gorucu);
+        PencereGuncelle(oyun, dunya, gorucu, izleyici);
+        GolgeGoster(oyun, !gorucu && !izleyici);
         TurIstatistigi(oyun, dunya);
-        Sinema(oyun, gorucu);
+        Sinema(oyun, gorucu || izleyici);
         KalpAtisi(oyun);
-        Kaydet(oyun, gorucu);
+        Kaydet(oyun, gorucu || izleyici);
     }
 
     void YeniTur(DROyun oyun, DRDunya dunya, bool gorucu)
     {
+        DRDunya.SunumMaske = oyun.Mod == OyunModu.Sunum ? DRSunum.Maske(oyun.SunumBolum.Value)
+                           : oyun.Mod == OyunModu.Egitim ? DRSunum.SUNUM : 0;   // eğitim: sadece temel tuzaklar
+        DRDunya.ZorlaSekil = oyun.Mod == OyunModu.Egitim ? DRDunya.HaritaSekli.Kare : (DRDunya.HaritaSekli?)null;
         dunya.Kur(oyun.Seed.Value, oyun.Zorluk.Value, gorucu);
+        DRDunya.ZorlaSekil = null;
         kurulanSeed = oyun.Seed.Value;
         kayit.Clear();
         kayitSayac = 0f;
         TekrarKapat(dunya);
         TurIstatistigiSifirla();
+        ZamanSifirla();
         pil = 1f;
         yerelPilMaske = 0;
         yerelAnahtar = false;
@@ -500,6 +516,8 @@ public class DRYerel : MonoBehaviour
         renkKaymasi.intensity.value = kosucuEkrani ? Mathf.Max(tehlike * 0.6f, flas * 0.8f) : 0f;
         renkAyari.colorFilter.value = Color.Lerp(Color.white, new Color(1f, 0.35f, 0.32f), flas);
 
+        KirilmaEfekti(oyun, gorucu);
+
         // Kamera titremesi (gölge çok yakınsa / ölünce)
         float titre = Mathf.Max(tehlike > 0.6f ? (tehlike - 0.6f) * 0.25f : 0f, sarsinti * 0.15f);
         if (kosucuEkrani && titre > 0f)
@@ -536,6 +554,8 @@ public class DRYerel : MonoBehaviour
     // Oynanış sahnesinde sağ üstte Rehber'in gözü (ikinci kamera, aydınlık, +3 sn işaretler)
     Camera rehberKam;
     bool ikiliGoruntu;
+    Camera karanlikKam;            // ikili görüntüde karanlıkta (koşucu gibi) çizilen kamera
+    bool karanliktaFener = true;
     Transform rehberIsaret; // Rehber penceresinde koşucunun yeri (parlayan nokta, koşucu kamerası görmez)
 
     void RehberKameraOlustur()
@@ -560,6 +580,7 @@ public class DRYerel : MonoBehaviour
         DROyun.YolGeldi += YolGeldi;
         DROyun.TurSonucuGeldi += TurSonucu;
         DROyun.OyunBasladiOlayi += DRProfil.OyunBasladi;
+        ZamanOlaylari(true);
     }
 
     // ------------------------------------------------------------------ TUR İSTATİSTİKLERİ
@@ -618,7 +639,7 @@ public class DRYerel : MonoBehaviour
     void IsaretGeldi(Vector3 p, int tur)
     {
         turIsaret++;
-        DRIsaret.Olustur(p, DROyun.Ornek != null ? DROyun.Ornek.RehberIsaretRengi : (Color?)null);
+        DRIsaret.Olustur(p, DROyun.Ornek != null ? DROyun.Ornek.RehberIsaretRengi : (Color?)null, tur == 1);
         DRSes.Cal(DRSesTuru.Ping);
     }
 
@@ -632,10 +653,11 @@ public class DRYerel : MonoBehaviour
     void KameraOncesi(UnityEngine.Rendering.ScriptableRenderContext ctx, Camera cam)
     {
         if (!ikiliGoruntu || gunes == null || fener == null) return;
-        bool rehber = cam == rehberKam;
-        if (cam != kamera && !rehber) return;
-        gunes.enabled = rehber;
-        RenderSettings.ambientLight = rehber ? A.rehberOrtamIsigi : A.kosucuOrtamIsigi;
+        if (cam != kamera && cam != rehberKam) return;
+        bool karanlik = cam == karanlikKam;
+        gunes.enabled = !karanlik;
+        RenderSettings.ambientLight = karanlik ? A.kosucuOrtamIsigi : A.rehberOrtamIsigi;
+        fener.enabled = karanlik && karanliktaFener;
     }
 
     // Yukarıdan bakışta koşucunun yerini gösteren parlak nokta (sadece işaret katmanını gören kamera görür)
@@ -663,6 +685,8 @@ public class DRYerel : MonoBehaviour
         if (p != null) p.Goster(ac);
         ac = ac && p != null && p.isActiveAndEnabled;
         ikiliGoruntu = ac;
+        karanlikKam = kamera;
+        karanliktaFener = true;
         dunya.izOnsezi = ac ? A.onseziSuresi : 0f;
         dunya.uzaktakiniGizle = ac;
         // Koşucu kamerası Rehber işaretlerini görmez
@@ -767,9 +791,24 @@ public class DRYerel : MonoBehaviour
         }
     }
 
+    // Menü arka planı: her yörüngede yeni bir harita şekli, ardından o haritada oynanış
+    int menuSekil = -1;
+    public static string MenuSekilAdi { get; private set; } = "";
+
+    void MenuHaritasiKur(DRDunya dunya)
+    {
+        var s = DRDunya.TanitimSirasi[Mathf.Max(0, menuSekil) % DRDunya.TanitimSirasi.Length];
+        DRDunya.ZorlaSekil = s;
+        DRDunya.SunumMaske = 0;
+        dunya.Kur(MENU_SEED + menuSekil * 7919, 3, true, false);
+        DRDunya.ZorlaSekil = null;
+        MenuSekilAdi = DRDunya.SekilAdi(dunya.Sekil);
+    }
+
     void YorungeyeGec(DRDunya dunya)
     {
-        dunya.Kur(MENU_SEED, 3, true, false);
+        menuSekil++;
+        MenuHaritasiKur(dunya);
         avatar.gameObject.SetActive(false);
         menuSahne = MenuSahne.Yorunge;
         menuSahneBas = Time.time;
@@ -777,8 +816,8 @@ public class DRYerel : MonoBehaviour
 
     void OynanisaGec(DRDunya dunya)
     {
-        // İşaretli kur: koşucu kamerası işaretleri görmez, Rehber penceresi görür
-        dunya.Kur(MENU_SEED, 3, true, false);
+        // İşaretli kur: koşucu kamerası işaretleri görmez, Rehber penceresi görür (aynı şekil)
+        MenuHaritasiKur(dunya);
         menuSahne = MenuSahne.Oynanis;
         menuSahneBas = Time.time;
         demoBitis = -1f;
@@ -906,6 +945,7 @@ public class DRYerel : MonoBehaviour
         DROyun.YolGeldi -= YolGeldi;
         DROyun.TurSonucuGeldi -= TurSonucu;
         DROyun.OyunBasladiOlayi -= DRProfil.OyunBasladi;
+        ZamanOlaylari(false);
     }
 
     void Isik(bool karanlik)
@@ -953,6 +993,7 @@ public class DRYerel : MonoBehaviour
                 Vector2 d = DRInput.FareHareketi() * A.fareHassasiyeti * DRTercihler.FareCarpani;
                 yaw += d.x;
                 pitch = Mathf.Clamp(pitch - d.y, -70f, 75f);
+                BakisToplam += Mathf.Abs(d.x) + Mathf.Abs(d.y);
             }
             if (!oldum) avatar.rotation = Quaternion.Euler(0f, yaw, 0f);
         }
@@ -965,6 +1006,7 @@ public class DRYerel : MonoBehaviour
             var yon = fps ? Quaternion.Euler(0f, yaw, 0f) * new Vector3(v.x, 0f, v.y) : new Vector3(v.x, 0f, v.y);
             if (yon.sqrMagnitude > 0.01f)
             {
+                YurunenMesafe += yon.magnitude * A.kosucuHizi * dt;
                 cc.Move(yon * A.kosucuHizi * dt);
                 if (!fps) avatar.rotation = Quaternion.Slerp(avatar.rotation, Quaternion.LookRotation(yon), 15f * dt);
                 hiz = yon.magnitude;
@@ -973,6 +1015,8 @@ public class DRYerel : MonoBehaviour
             if (Mathf.Abs(p.y) > 0.001f) { p.y = 0f; Isinla(p); }
         }
         AnimHiz(hiz);
+
+        KosucuZaman(oyun, dunya, hareket);
 
         // Saklanma köşesinde kıpırdamadan durursan gölge seni göremez
         var buKare = dunya.KareBul(avatar.position);
@@ -996,14 +1040,17 @@ public class DRYerel : MonoBehaviour
         if (pozSayac <= 0f && oyun.SuAnkiAsama == Asama.Oyun)
         {
             pozSayac = A.konumGondermeAraligi;
-            oyun.KosucuPozRpc(avatar.position, pil, Sakli);
+            oyun.KosucuPozRpc(avatar.position, pil, Sakli, new Vector2(fps ? yaw : avatar.eulerAngles.y, fps ? pitch : 10f));
         }
 
         // Tuzak / çıkış kontrolü (şimdiki zaman)
         if (hareket)
         {
             var kare = dunya.KareBul(avatar.position);
-            if (dunya.Olumcul(kare, oyun.TurZamani, out int sebep))
+            bool olumsuz = oyun.Mod == OyunModu.Sunum && oyun.SunumOlumsuz.Value;
+            if (olumsuz && (dunya.Olumcul(kare, oyun.TurZamani, out int os) || (dunya.SahteVar && kare == dunya.SahteCikis)))
+                Uyari("ÖLÜMSÜZ  ·  burada ölürdün!");
+            else if (dunya.Olumcul(kare, oyun.TurZamani, out int sebep))
             {
                 oldum = true;
                 DRSes.Cal(DRSesTuru.Olum);
@@ -1083,6 +1130,7 @@ public class DRYerel : MonoBehaviour
         if (pil < 0.2f) guc *= 0.65f + 0.35f * Mathf.PerlinNoise(Time.time * 9f, 0.3f);
         fener.intensity *= guc;
         fener.range *= Mathf.Lerp(0.45f, 1f, Mathf.Clamp01(pil / 0.6f));
+        KaranlikFener(dunya);
 
         // Koşucu kamerası Rehber işaretlerini görmez; déjà vu anında yukarıdan, +önsezi ile görür
         if (dejavu)
@@ -1116,33 +1164,36 @@ public class DRYerel : MonoBehaviour
         cc.enabled = false;
 
         // Koşucunun ŞİMDİKİ yeri (harita ise 3 sn ileride)
-        Vector3 hedef = oyun.KosucuPoz.Value;
-        if (Vector3.Distance(avatar.position, hedef) > 4f) avatar.position = hedef;
-        else avatar.position = Vector3.Lerp(avatar.position, hedef, 15f * Time.deltaTime);
+        KosucuyuTakip(oyun);
 
-        Vector3 hareket = avatar.position - oncekiPoz;
-        hareket.y = 0f;
-        float hiz = Time.deltaTime > 0f ? hareket.magnitude / Time.deltaTime / Mathf.Max(0.01f, A.kosucuHizi) : 0f;
-        if (hareket.sqrMagnitude > 0.0001f)
-            avatar.rotation = Quaternion.Slerp(avatar.rotation, Quaternion.LookRotation(hareket), 12f * Time.deltaTime);
-        oncekiPoz = avatar.position;
-        AnimHiz(Mathf.Clamp01(hiz));
-
-        // Yukarıdan, bütün haritayı gören kamera
+        // V: ana ekran koşucunun gözü <-> harita
+        if (DRInput.Basildi(DRTus.V) && !DRArayuz.Duraklatildi) RehberGoz = !RehberGoz;
         var dunya = DRDunya.Ornek;
+        if (RehberGoz && oyun.SuAnkiAsama == Asama.Oyun)
+        {
+            // Ana ekran: koşucunun gözü (karanlık, işaretler görünmez). Harita sağ üstte.
+            kamera.cullingMask = ~(1 << DRDunya.IZ_KATMANI);
+            GovdeGorunur(!A.kosucuFPS);
+            GozKamerasi(kamera, oyun);
+        }
+        else
+        {
+        // Yukarıdan, bütün haritayı gören kamera
         kamera.orthographic = true;
         float yarim = dunya.Boyut * 0.5f;
         kamera.orthographicSize = Mathf.Max(yarim, yarim / Mathf.Max(0.1f, kamera.aspect)) * A.rehberKenarPayi;
         kamera.transform.position = dunya.Merkez + Vector3.up * 60f;
         kamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        }
 
         // İşaret ve sinyaller (sadece tur sürerken)
         if (oyun.SuAnkiAsama != Asama.Oyun || oyun.TurZamani < 0f) return;
         if (DRArayuz.Duraklatildi) return;
         bool arayuzUstunde = UnityEngine.EventSystems.EventSystem.current != null &&
                              UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject();
+        RehberZaman(oyun, dunya, arayuzUstunde);
         // Sol tık: bırakınca İŞARET. Basılı tutup sürükle: YOL çiz.
-        if (DRInput.Basildi(DRTus.Q) && FareKaresi(out var qk)) oyun.IsaretRpc(dunya.KareMerkez(qk));
+        if (DRInput.Basildi(DRTus.Q) && FareKaresi(out var qk) && Harca(A.isaretMaliyet)) oyun.IsaretRpc(dunya.KareMerkez(qk));
         if (DRInput.SolTik() && !arayuzUstunde && FareKaresi(out var ilk))
         {
             ciziyor = true;
@@ -1164,16 +1215,19 @@ public class DRYerel : MonoBehaviour
                 CizimOnizleme(dunya, false);
                 if (cizim.Count >= 3)
                 {
-                    var paket = new int[cizim.Count];
-                    for (int i = 0; i < cizim.Count; i++) paket[i] = DRYolIzi.Paketle(cizim[i]);
-                    oyun.YolRpc(paket);
+                    if (Harca(A.yolMaliyet))
+                    {
+                        var paket = new int[cizim.Count];
+                        for (int i = 0; i < cizim.Count; i++) paket[i] = DRYolIzi.Paketle(cizim[i]);
+                        oyun.YolRpc(paket);
+                    }
                 }
-                else oyun.IsaretRpc(dunya.KareMerkez(cizim[0]));
+                else if (Harca(A.isaretMaliyet)) oyun.IsaretRpc(dunya.KareMerkez(cizim[0]));
             }
         }
-        if (DRInput.Basildi(DRTus.Bir)) oyun.SinyalRpc(0);
-        if (DRInput.Basildi(DRTus.Iki)) oyun.SinyalRpc(1);
-        if (DRInput.Basildi(DRTus.Uc)) oyun.SinyalRpc(2);
+        if (DRInput.Basildi(DRTus.Bir) && Harca(A.sinyalMaliyet)) oyun.SinyalRpc(0);
+        if (DRInput.Basildi(DRTus.Iki) && Harca(A.sinyalMaliyet)) oyun.SinyalRpc(1);
+        if (DRInput.Basildi(DRTus.Uc) && Harca(A.sinyalMaliyet)) oyun.SinyalRpc(2);
     }
 
     // ---- Rehber yol çizimi
@@ -1294,7 +1348,15 @@ public class DRYerel : MonoBehaviour
         kare = default;
         var dunya = DRDunya.Ornek;
         if (dunya == null || kamera == null) return false;
-        var ray = kamera.ScreenPointToRay(DRInput.FarePozisyonu());
+        var fare = DRInput.FarePozisyonu();
+        var c = kamera;
+        if (haritaPencerede)
+        {
+            // Harita sağ üstteki pencerede: sadece pencerenin içine tıklanınca
+            if (rehberKam == null || !rehberKam.enabled || !rehberKam.pixelRect.Contains(fare)) return false;
+            c = rehberKam;
+        }
+        var ray = c.ScreenPointToRay(fare);
         if (!new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float d)) return false;
         kare = dunya.KareBul(ray.GetPoint(d));
         return dunya.ZeminMi(kare);

@@ -208,6 +208,33 @@ MonoBehaviour:
   muzikKosucu: {fileID: 0}
   muzikRehber: {fileID: 0}
   muzikHizlanma: 0.03
+  kirilmaSeviyesi: 3
+  kirilmaSayisi: 2
+  kirilmaSuresi: 3.5
+  kirilmaYalanSayisi: 4
+  ekoSeviyesi: 2
+  ekoGecikme: 4
+  capaHakki: 1
+  capaCezasi: 10
+  enerjiEnFazla: 100
+  enerjiDolum: 9
+  isaretMaliyet: 15
+  yolMaliyet: 30
+  sinyalMaliyet: 8
+  dondurMaliyet: 50
+  dondurSuresi: 2.5
+  dondurBekleme: 10
+  haritaSekilleri: 1
+  sekilSeviyesi: 2
+  sekilBuyutme: 1.3
+  korNoktaSeviyesi: 2
+  karanlikSeviyesi: 3
+  bolgeYaricap: 2
+  kayanDuvarSeviyesi: 4
+  kayanDuvarSayisi: 3
+  kristalSayisi: 3
+  suclamaOdul: 2
+  suclamaCeza: 1
   ekipSes: "AL\u0130"
   ekipKod: KEOS  &  ALPARSLAN
   ekipAsset: EREN

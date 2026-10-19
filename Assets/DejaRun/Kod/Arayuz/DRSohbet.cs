@@ -48,7 +48,7 @@ public class DRSohbet : MonoBehaviour
         gorulen = surum;
         if (satirlar.Count == 0)
         {
-            mesajlar.text = "<color=#7C8696>Arkadaşına hızlı mesaj gönder</color>";
+            mesajlar.text = DRDil.Cevir("<color=#7C8696>Arkadaşına hızlı mesaj gönder</color>");
             return;
         }
         var sb = new System.Text.StringBuilder();
@@ -59,6 +59,6 @@ public class DRSohbet : MonoBehaviour
             string renk = s.ben ? "#FFB020" : "#39E0FF";
             sb.Append($"<color={renk}><b>{ad}</b></color>  {DROyun.SohbetMesajlari[s.mesaj]}\n");
         }
-        mesajlar.text = sb.ToString().TrimEnd('\n');
+        mesajlar.text = DRDil.Cevir(sb.ToString().TrimEnd('\n'));
     }
 }

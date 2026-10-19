@@ -10,6 +10,7 @@ public class DRTusAtama : MonoBehaviour
 {
     public GameObject pencere;
     public TMP_Text[] tusYazi;       // DRAksiyon sırasıyla
+    public Image[] tusIkon;          // tuşun Kenney resmi
     public Image[] satirArka;
     public TMP_Text bilgi;
 
@@ -85,7 +86,13 @@ public class DRTusAtama : MonoBehaviour
         for (int i = 0; i < tusYazi.Length && i < DRTuslar.Sayi; i++)
         {
             if (tusYazi[i] != null)
-                tusYazi[i].text = i == bekleyen ? "<color=#FFB020>TUŞA BAS...</color>" : DRTuslar.Ad((DRAksiyon)i);
+                tusYazi[i].text = DRDil.Cevir(i == bekleyen ? "<color=#FFB020>TUŞA BAS...</color>" : DRTuslar.Ad((DRAksiyon)i));
+            if (tusIkon != null && i < tusIkon.Length && tusIkon[i] != null)
+            {
+                var sp = i == bekleyen ? null : DRTusIkon.Eylem((DRAksiyon)i);
+                tusIkon[i].sprite = sp;
+                tusIkon[i].enabled = sp != null;
+            }
             if (satirArka != null && i < satirArka.Length && satirArka[i] != null)
                 satirArka[i].color = i == bekleyen ? Bekliyor : Normal;
         }

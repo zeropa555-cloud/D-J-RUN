@@ -37,7 +37,7 @@ public class DRProfilPaneli : MonoBehaviour
     {
         string m = DRFoto.Sec();
         if (m == null) return; // vazgeçti
-        if (fotoMesaj != null) fotoMesaj.text = m == "" ? "DEĞİŞTİR" : $"<color=#FF4D47>{m}</color>";
+        if (fotoMesaj != null) fotoMesaj.text = DRDil.Cevir(m == "" ? "DEĞİŞTİR" : $"<color=#FF4D47>{m}</color>");
         if (m == "") DRSes.Cal(DRSesTuru.Topla, 0.8f, 1.3f);
         Yenile();
     }
@@ -45,7 +45,7 @@ public class DRProfilPaneli : MonoBehaviour
     public void FotoKaldir()
     {
         DRFoto.Kaldir();
-        if (fotoMesaj != null) fotoMesaj.text = "FOTOĞRAF EKLE";
+        if (fotoMesaj != null) fotoMesaj.text = DRDil.Cevir("FOTOĞRAF EKLE");
         Yenile();
     }
 
@@ -54,12 +54,12 @@ public class DRProfilPaneli : MonoBehaviour
         if (adInput != null) adInput.SetTextWithoutNotify(DRProfil.Ad);
         bool foto = DRFoto.Benim != null;
         if (fotoKaldirButon != null) fotoKaldirButon.gameObject.SetActive(foto);
-        if (fotoMesaj != null && foto && fotoMesaj.text == "FOTOĞRAF EKLE") fotoMesaj.text = "DEĞİŞTİR";
+        if (fotoMesaj != null && foto && fotoMesaj.text == DRDil.Cevir("FOTOĞRAF EKLE")) fotoMesaj.text = DRDil.Cevir("DEĞİŞTİR");
         int xp = DRProfil.XP;
         int lv = DRProfil.LevelHesapla(xp, out int ilerleme, out int gereken);
         if (levelText != null) levelText.text = lv.ToString();
-        if (rutbeText != null) rutbeText.text = DRProfil.Rutbe(lv);
-        if (xpText != null) xpText.text = gereken > 0 ? $"{ilerleme} / {gereken} XP" : "MAKS LEVEL";
+        if (rutbeText != null) rutbeText.text = DRDil.Cevir(DRProfil.Rutbe(lv));
+        if (xpText != null) xpText.text = DRDil.Cevir(gereken > 0 ? $"{ilerleme} / {gereken} XP" : "MAKS LEVEL");
         if (xpDolgu != null) xpDolgu.anchorMax = new Vector2(DRProfil.Oran(xp), xpDolgu.anchorMax.y);
         if (sonrakiText != null)
         {
@@ -82,7 +82,7 @@ public class DRProfilPaneli : MonoBehaviour
             DRProfil.SureYazisi(DRProfil.Sure),
             DRProfil.EnCokOldugun(),
         };
-        for (int i = 0; i < degerler.Length && i < d.Length; i++) if (degerler[i] != null) degerler[i].text = d[i];
+        for (int i = 0; i < degerler.Length && i < d.Length; i++) if (degerler[i] != null) degerler[i].text = DRDil.Cevir(d[i]);
 
         var b = DRProfil.Basarimlar;
         for (int i = 0; i < b.Length; i++)
@@ -97,10 +97,10 @@ public class DRProfilPaneli : MonoBehaviour
                 rozetArka[i].color = acik ? new Color(1f, 0.69f, 0.13f, 0.16f) : new Color(1f, 1f, 1f, 0.05f);
             if (i < rozetAd.Length && rozetAd[i] != null)
             {
-                rozetAd[i].text = b[i].ad;
+                rozetAd[i].text = DRDil.Cevir(b[i].ad);
                 rozetAd[i].color = acik ? Color.white : new Color(1f, 1f, 1f, 0.45f);
             }
-            if (i < rozetAciklama.Length && rozetAciklama[i] != null) rozetAciklama[i].text = b[i].aciklama;
+            if (i < rozetAciklama.Length && rozetAciklama[i] != null) rozetAciklama[i].text = DRDil.Cevir(b[i].aciklama);
         }
         if (rozetSayac != null) rozetSayac.text = $"{DRProfil.AcikSayisi} / {b.Length}";
     }

@@ -62,6 +62,6 @@ public class DRKozmetikSecim : MonoBehaviour
                 kilit[i].gameObject.SetActive(!acik);
         }
         if (ad != null)
-            ad.text = uyariBitis > 0f && uyariFener == fener ? uyari : dizi[secili].ad;
+            ad.text = DRDil.Cevir(uyariBitis > 0f && uyariFener == fener ? uyari : dizi[secili].ad);
     }
 }

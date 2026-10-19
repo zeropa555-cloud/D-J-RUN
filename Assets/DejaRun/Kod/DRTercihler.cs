@@ -21,6 +21,13 @@ public static class DRTercihler
     }
     const string R_SEVIYE = "dr_rekorSeviye", R_SURE = "dr_rekorSure";
 
+    // Renk körü modu: tuzak renkleri ayırt edilmesi kolay renklere döner, üstlerine şekil konur
+    public static bool RenkKoru
+    {
+        get => PlayerPrefs.GetInt("dr_renkKoru", 0) == 1;
+        set { PlayerPrefs.SetInt("dr_renkKoru", value ? 1 : 0); PlayerPrefs.Save(); }
+    }
+
     public static float GenelSes
     {
         get => PlayerPrefs.GetFloat(GENEL, 1f);

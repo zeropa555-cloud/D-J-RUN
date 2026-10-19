@@ -1,0 +1,710 @@
+TR	EN	ZH	RU	ES	PT	DE	FR	JA	KO
+Sınıf projesi	Class project	课堂项目	Учебный проект	Proyecto de clase	Projeto de turma	Klassenprojekt	Projet de classe	授業プロジェクト	수업 프로젝트
+OYUNCU	PLAYER	玩家	ИГРОК	JUGADOR	JOGADOR	SPIELER	JOUEUR	プレイヤー	플레이어
+Çöken zemin	Collapsing floor	塌陷地板	Обвал пола	Suelo que se hunde	Chão que desaba	Einsturzboden	Sol effondré	崩れる床	무너지는 바닥
+Bıçak	Blade	刀刃	Клинок	Cuchilla	Lâmina	Klinge	Lame	刃	칼날
+Sahte çıkış	Fake exit	假出口	Ложный выход	Salida falsa	Saída falsa	Falscher Ausgang	Fausse sortie	偽の出口	가짜 출구
+Gölge	Shadow	暗影	Тень	Sombra	Sombra	Schatten	Ombre	影	그림자
+İLK KAÇIŞ	FIRST ESCAPE	首次逃脱	ПЕРВЫЙ ПОБЕГ	PRIMERA HUIDA	PRIMEIRA FUGA	ERSTE FLUCHT	PREMIÈRE ÉVASION	初脱出	첫 탈출
+Koşucuyken çıkışa ulaş.	Reach the exit as the runner.	作为跑者到达出口。	Доберись до выхода бегуном.	Llega a la salida como corredor.	Chegue à saída como corredor.	Erreiche als Läufer den Ausgang.	Atteins la sortie en tant que coureur.	ランナーとして出口に到達する。	러너로 출구에 도달하기.
+ŞİMŞEK	LIGHTNING	闪电	МОЛНИЯ	RELÁMPAGO	RELÂMPAGO	BLITZ	ÉCLAIR	稲妻	번개
+{0} saniyeden kısa sürede çık.	Escape in under {0} seconds.	在{0}秒内逃脱。	Выберись быстрее чем за {0} с.	Escapa en menos de {0} segundos.	Escape em menos de {0} segundos.	Entkomme in unter {0} Sekunden.	Échappe-toi en moins de {0} secondes.	{0}秒以内に脱出する。	{0}초 안에 탈출하기.
+KARANLIKTA DOĞDUM	BORN IN DARKNESS	生于黑暗	РОЖДЁН ВО ТЬМЕ	NACIDO EN LA OSCURIDAD	NASCIDO NO ESCURO	IM DUNKELN GEBOREN	NÉ DANS LES TÉNÈBRES	闇に生まれし者	어둠 속에서 태어나다
+Hiç pil toplamadan çık.	Escape without picking up any battery.	不拾取电池逃脱。	Выберись, не подобрав ни одной батареи.	Escapa sin recoger pilas.	Escape sem pegar pilhas.	Entkomme ohne eine Batterie.	Échappe-toi sans ramasser de pile.	電池を拾わずに脱出する。	배터리 없이 탈출하기.
+GÖLGEDEN KAÇAN	SHADOW DODGER	甩开暗影	УШЕДШИЙ ОТ ТЕНИ	ESCAPA SOMBRAS	FUGITIVO DA SOMBRA	SCHATTENFLÜCHTLING	FUYEUR D'OMBRE	影から逃れし者	그림자 회피자
+Gölgenin olduğu bir turda çık.	Escape in a round with a Shadow.	在有暗影的回合逃脱。	Выберись в раунде с Тенью.	Escapa en una ronda con Sombra.	Escape numa rodada com Sombra.	Entkomme in einer Runde mit Schatten.	Échappe-toi dans une manche avec l'Ombre.	影がいるラウンドで脱出する。	그림자가 있는 라운드에서 탈출하기.
+NEFESİNİ TUT	HOLD YOUR BREATH	屏住呼吸	ЗАДЕРЖИ ДЫХАНИЕ	CONTÉN LA RESPIRACIÓN	PRENDA A RESPIRAÇÃO	ATEM ANHALTEN	RETIENS TON SOUFFLE	息を止めろ	숨을 참아
+Gölgeden toplam {0} kez saklan.	Hide from the Shadow {0} times in total.	共躲避暗影{0}次。	Спрячься от Тени {0} раз.	Escóndete de la Sombra {0} veces.	Esconda-se da Sombra {0} vezes.	Verstecke dich insgesamt {0}-mal vor dem Schatten.	Cache-toi de l'Ombre {0} fois au total.	影から合計{0}回隠れる。	그림자에게서 총 {0}번 숨기.
+ÖNSEZİYE GEREK YOK	NO FORESIGHT NEEDED	无需预知	БЕЗ ПРЕДЧУВСТВИЙ	SIN PRESAGIOS	SEM PRESSENTIMENTO	KEINE VORAHNUNG NÖTIG	PAS BESOIN DE PRÉSAGE	予感はいらない	예감은 필요 없어
+Seviye {0}+ turda déjà vu kullanmadan çık.	Escape on level {0}+ without using déjà vu.	在{0}级以上不用déjà vu逃脱。	Выберись на уровне {0}+ без déjà vu.	Escapa en nivel {0}+ sin usar déjà vu.	Escape no nível {0}+ sem usar déjà vu.	Entkomme ab Level {0} ohne Déjà-vu.	Échappe-toi au niveau {0}+ sans déjà vu.	レベル{0}以上でdéjà vuを使わず脱出する。	레벨 {0}+에서 déjà vu 없이 탈출하기.
+DERİNLERE	INTO THE DEPTHS	深入	В ГЛУБИНУ	A LAS PROFUNDIDADES	ÀS PROFUNDEZAS	IN DIE TIEFE	DANS LES PROFONDEURS	深みへ	깊은 곳으로
+{0}. seviyeyi geç.	Clear level {0}.	通过第{0}关。	Пройди уровень {0}.	Supera el nivel {0}.	Passe do nível {0}.	Schaffe Level {0}.	Termine le niveau {0}.	レベル{0}をクリアする。	레벨 {0} 클리어.
+KÂHİN	ORACLE	先知	ПРОРОК	ORÁCULO	ORÁCULO	ORAKEL	ORACLE	預言者	예언자
+Rehberken {0} kez koşucuyu çıkışa ulaştır.	As the guide, get the runner out {0} times.	作为向导带跑者出去{0}次。	Будучи проводником, выведи бегуна {0} раз.	Como guía, saca al corredor {0} veces.	Como guia, leve o corredor à saída {0} vezes.	Bringe als Führer den Läufer {0}-mal hinaus.	En guide, fais sortir le coureur {0} fois.	ガイドとしてランナーを{0}回脱出させる。	가이드로 러너를 {0}번 탈출시키기.
+HARİTACI	CARTOGRAPHER	制图师	КАРТОГРАФ	CARTÓGRAFO	CARTÓGRAFO	KARTOGRAF	CARTOGRAPHE	地図職人	지도 제작자
+Toplam {0} yol çiz.	Draw {0} paths in total.	共画{0}条路线。	Нарисуй {0} путей.	Dibuja {0} caminos en total.	Desenhe {0} caminhos no total.	Zeichne insgesamt {0} Wege.	Trace {0} chemins au total.	合計{0}本の道を描く。	총 {0}개의 길 그리기.
+HAİN AVCISI	TRAITOR HUNTER	叛徒猎手	ОХОТНИК НА ПРЕДАТЕЛЕЙ	CAZATRAIDORES	CAÇA-TRAIDOR	VERRÄTERJÄGER	CHASSEUR DE TRAÎTRES	裏切り者ハンター	배신자 사냥꾼
+Rehber hainken yine de çık.	Escape even with a traitor guide.	即使向导是叛徒也要逃脱。	Выберись, даже если проводник — предатель.	Escapa aunque el guía sea traidor.	Escape mesmo com um guia traidor.	Entkomme trotz Verräter-Führer.	Échappe-toi malgré un guide traître.	ガイドが裏切り者でも脱出する。	가이드가 배신자여도 탈출하기.
+KUSURSUZ HAİN	PERFECT TRAITOR	完美叛徒	ИДЕАЛЬНЫЙ ПРЕДАТЕЛЬ	TRAIDOR PERFECTO	TRAIDOR PERFEITO	PERFEKTER VERRÄTER	TRAÎTRE PARFAIT	完璧な裏切り者	완벽한 배신자
+Hain Rehberken koşucuyu tuzağa düşür.	As a traitor guide, lead the runner into a trap.	作为叛徒向导让跑者中陷阱。	Будучи предателем, заведи бегуна в ловушку.	Como guía traidor, haz caer al corredor en una trampa.	Como guia traidor, leve o corredor a uma armadilha.	Lass als Verräter den Läufer in eine Falle laufen.	En guide traître, piège le coureur.	裏切り者のガイドとしてランナーを罠にかける。	배신자 가이드로 러너를 함정에 빠뜨리기.
+ÖLÜMSÜZ DEĞİLSİN	NOT IMMORTAL	你并非不死	ТЫ НЕ БЕССМЕРТЕН	NO ERES INMORTAL	VOCÊ NÃO É IMORTAL	NICHT UNSTERBLICH	TU N'ES PAS IMMORTEL	不死身じゃない	불사신이 아니야
+Toplam {0} kez öl.	Die {0} times in total.	共死亡{0}次。	Умри {0} раз.	Muere {0} veces en total.	Morra {0} vezes no total.	Stirb insgesamt {0}-mal.	Meurs {0} fois au total.	合計{0}回死ぬ。	총 {0}번 죽기.
+ÇAYLAK	ROOKIE	新手	НОВИЧОК	NOVATO	NOVATO	NEULING	BLEU	新人	신참
+GEZGİN	WANDERER	旅人	СТРАННИК	VIAJERO	ANDARILHO	WANDERER	VOYAGEUR	放浪者	방랑자
+İZCİ	SCOUT	侦察兵	РАЗВЕДЧИК	EXPLORADOR	BATEDOR	SPÄHER	ÉCLAIREUR	斥候	정찰병
+KAŞİF	EXPLORER	探险家	ИССЛЕДОВАТЕЛЬ	DESCUBRIDOR	EXPLORADOR	ENTDECKER	EXPLORATEUR	探検家	탐험가
+YOL BULUCU	PATHFINDER	寻路者	СЛЕДОПЫТ	BUSCASENDAS	DESBRAVADOR	PFADFINDER	PISTEUR	道しるべ	길잡이
+ZAMAN BÜKÜCÜ	TIME BENDER	时间扭曲者	ПОКОРИТЕЛЬ ВРЕМЕНИ	DOBLATIEMPOS	DOBRADOR DO TEMPO	ZEITBIEGER	TORDEUR DE TEMPS	時を曲げる者	시간 왜곡자
+DÉJÀ USTASI	DÉJÀ MASTER	DÉJÀ 大师	МАСТЕР DÉJÀ	MAESTRO DÉJÀ	MESTRE DÉJÀ	DÉJÀ-MEISTER	MAÎTRE DÉJÀ	DÉJÀマスター	DÉJÀ 마스터
+Kaçış +{0}	Escape +{0}	逃脱 +{0}	Побег +{0}	Huida +{0}	Fuga +{0}	Flucht +{0}	Évasion +{0}	脱出 +{0}	탈출 +{0}
+Seviye {0} +{0} ...	Level {0} +{0} ...	关卡 {0} +{0} ...	Уровень {0} +{0} ...	Nivel {0} +{0} ...	Nível {0} +{0} ...	Level {0} +{0} ...	Niveau {0} +{0} ...	レベル {0} +{0} ...	레벨 {0} +{0} ...
+Kaçış	Escape	逃脱	Побег	Huida	Fuga	Flucht	Évasion	脱出	탈출
+Kurtarış	Rescue	救援	Спасение	Rescate	Resgate	Rettung	Sauvetage	救出	구출
+Seviye {0}	Level {0}	关卡 {0}	Уровень {0}	Nivel {0}	Nível {0}	Level {0}	Niveau {0}	レベル {0}	레벨 {0}
+Hız	Speed	速度	Скорость	Velocidad	Velocidade	Tempo	Vitesse	速さ	속도
+Önsezisiz	No foresight	无预知	Без предчувствия	Sin presagio	Sem pressentimento	Ohne Vorahnung	Sans présage	予感なし	예감 없이
+Haine rağmen	Despite traitor	无视叛徒	Вопреки предателю	Pese al traidor	Apesar do traidor	Trotz Verräter	Malgré le traître	裏切りに負けず	배신자에도 불구하고
+Hain zaferi	Traitor win	叛徒胜利	Победа предателя	Victoria traidora	Vitória do traidor	Verräter-Sieg	Victoire du traître	裏切り者の勝利	배신자 승리
+Başarım	Achievement	成就	Достижение	Logro	Conquista	Erfolg	Succès	実績	업적
+{0} sa {0} dk	{0} h {0} min	{0}小时{0}分	{0} ч {0} мин	{0} h {0} min	{0} h {0} min	{0} Std {0} Min	{0} h {0} min	{0}時間{0}分	{0}시간 {0}분
+{0} dk {0} sn	{0} min {0} s	{0}分{0}秒	{0} мин {0} с	{0} min {0} s	{0} min {0} s	{0} Min {0} s	{0} min {0} s	{0}分{0}秒	{0}분 {0}초
+KAYIT DESTEKLENMİYOR	RECORDING NOT SUPPORTED	不支持录制	ЗАПИСЬ НЕ ПОДДЕРЖИВАЕТСЯ	GRABACIÓN NO COMPATIBLE	GRAVAÇÃO NÃO SUPORTADA	AUFNAHME NICHT UNTERSTÜTZT	ENREGISTREMENT NON PRIS EN CHARGE	録画非対応	녹화 미지원
+KAYDEDİLECEK GÖRÜNTÜ YOK	NOTHING TO SAVE YET	暂无可保存画面	НЕЧЕГО СОХРАНЯТЬ	NADA QUE GUARDAR	NADA PARA SALVAR	NOCH NICHTS ZU SPEICHERN	RIEN À ENREGISTRER	保存する映像なし	저장할 화면 없음
+GIF KAYDEDİLİYOR…	SAVING GIF…	正在保存GIF…	СОХРАНЕНИЕ GIF…	GUARDANDO GIF…	SALVANDO GIF…	GIF WIRD GESPEICHERT…	ENREGISTREMENT DU GIF…	GIF保存中…	GIF 저장 중…
+GIF KAYDEDİLDİ	GIF SAVED	GIF已保存	GIF СОХРАНЁН	GIF GUARDADO	GIF SALVO	GIF GESPEICHERT	GIF ENREGISTRÉ	GIF保存完了	GIF 저장됨
+Resimler/DÉJÀ RUN	Pictures/DÉJÀ RUN	图片/DÉJÀ RUN	Изображения/DÉJÀ RUN	Imágenes/DÉJÀ RUN	Imagens/DÉJÀ RUN	Bilder/DÉJÀ RUN	Images/DÉJÀ RUN	ピクチャ/DÉJÀ RUN	사진/DÉJÀ RUN
+GIF KAYDEDİLEMEDİ	GIF COULD NOT BE SAVED	GIF保存失败	НЕ УДАЛОСЬ СОХРАНИТЬ GIF	NO SE PUDO GUARDAR EL GIF	FALHA AO SALVAR GIF	GIF KONNTE NICHT GESPEICHERT WERDEN	ÉCHEC DE L'ENREGISTREMENT DU GIF	GIFを保存できませんでした	GIF 저장 실패
+F9	F9	F9	F9	F9	F9	F9	F9	F9	F9
+son {0} sn	last {0} s	最后{0}秒	последние {0} с	últimos {0} s	últimos {0} s	letzte {0} s	{0} dernières s	最後の{0}秒	마지막 {0}초
+REKOR	RECORD	纪录	РЕКОРД	RÉCORD	RECORDE	REKORD	RECORD	記録	기록
+henüz yok, ilk sen kır!	none yet, be the first!	暂无，快来创造！	пока нет, будь первым!	aún no hay, ¡sé el primero!	ainda não há, seja o primeiro!	noch keiner, sei der Erste!	aucun, sois le premier !	まだなし、最初に記録しよう！	아직 없음, 첫 기록을 세워!
+SEVİYE {0}	LEVEL {0}	关卡 {0}	УРОВЕНЬ {0}	NIVEL {0}	NÍVEL {0}	LEVEL {0}	NIVEAU {0}	レベル {0}	레벨 {0}
+EN HIZLI ÇIKIŞ {0} SN	FASTEST EXIT {0} S	最快逃脱 {0} 秒	ЛУЧШИЙ ВЫХОД {0} С	SALIDA MÁS RÁPIDA {0} S	SAÍDA MAIS RÁPIDA {0} S	SCHNELLSTER AUSGANG {0} S	SORTIE LA PLUS RAPIDE {0} S	最速脱出 {0}秒	최단 탈출 {0}초
+DUVAR KAPANDI!	WALL CLOSED!	墙关上了！	СТЕНА ЗАКРЫЛАСЬ!	¡MURO CERRADO!	PAREDE FECHOU!	WAND GESCHLOSSEN!	MUR FERMÉ !	壁が閉じた！	벽이 닫혔다!
+ÇAPA HAKKIN YOK	NO ANCHOR LEFT	没有锚点了	ЯКОРЕЙ НЕТ	SIN ANCLA	SEM ÂNCORA	KEIN ANKER ÜBRIG	PLUS D'ANCRE	アンカーなし	앵커 없음
+BURAYA ÇAPA BIRAKILMAZ	CAN'T DROP AN ANCHOR HERE	此处不能放锚点	ЗДЕСЬ НЕЛЬЗЯ СТАВИТЬ ЯКОРЬ	AQUÍ NO PUEDES ANCLAR	NÃO DÁ PARA ANCORAR AQUI	HIER KEIN ANKER MÖGLICH	IMPOSSIBLE D'ANCRER ICI	ここにはアンカーを置けない	여기엔 앵커를 둘 수 없음
+ZAMAN ÇAPASI BIRAKILDI	TIME ANCHOR DROPPED	时间锚已放置	ЯКОРЬ ВРЕМЕНИ УСТАНОВЛЕН	ANCLA TEMPORAL COLOCADA	ÂNCORA TEMPORAL COLOCADA	ZEITANKER GESETZT	ANCRE TEMPORELLE POSÉE	タイムアンカー設置	시간 앵커 설치
+ölürsen burada dirilirsin	if you die, you respawn here	死后在此复活	если умрёшь, возродишься здесь	si mueres, reapareces aquí	se morrer, renasce aqui	stirbst du, startest du hier neu	si tu meurs, tu renais ici	死んだらここで復活	죽으면 여기서 부활
+KRİSTAL KALMADI	NO CRYSTALS LEFT	水晶用完了	КРИСТАЛЛОВ НЕТ	SIN CRISTALES	SEM CRISTAIS	KEINE KRISTALLE MEHR	PLUS DE CRISTAUX	クリスタル切れ	크리스탈 없음
+EMİN MİSİN?	ARE YOU SURE?	确定吗？	ТЫ УВЕРЕН?	¿SEGURO?	TEM CERTEZA?	BIST DU SICHER?	TU ES SÛR ?	本当に？	확실해?
+Suçlamak için {0} tuşuna TEKRAR bas	Press {0} AGAIN to accuse	再按{0}进行指控	Нажми {0} ЕЩЁ РАЗ, чтобы обвинить	Pulsa {0} OTRA VEZ para acusar	Aperte {0} DE NOVO para acusar	Drücke {0} ERNEUT zum Beschuldigen	Appuie ENCORE sur {0} pour accuser	{0}をもう一度押して告発	고발하려면 {0}를 다시 누르세요
+Suçlamak için	To accuse, press	指控请按	Чтобы обвинить, нажми	Para acusar, pulsa	Para acusar, aperte	Zum Beschuldigen	Pour accuser, appuie sur	告発するには	고발하려면
+tuşuna TEKRAR bas	AGAIN	再按一次	ЕЩЁ РАЗ	OTRA VEZ	DE NOVO	ERNEUT drücken	ENCORE	をもう一度押す	다시 누르세요
+KARANLIK BÖLGE	DARK ZONE	黑暗区域	ТЁМНАЯ ЗОНА	ZONA OSCURA	ZONA ESCURA	DUNKELZONE	ZONE SOMBRE	暗黒地帯	어둠 지대
+fenerin çalışmıyor!	your lantern is out!	你的提灯失效了！	фонарь не работает!	¡tu farol no funciona!	sua lanterna apagou!	deine Laterne ist aus!	ta lanterne est éteinte !	ランタンが使えない！	랜턴이 꺼졌다!
+ENERJİ YETMİYOR	NOT ENOUGH ENERGY	能量不足	НЕ ХВАТАЕТ ЭНЕРГИИ	ENERGÍA INSUFICIENTE	ENERGIA INSUFICIENTE	ZU WENIG ENERGIE	PAS ASSEZ D'ÉNERGIE	エネルギー不足	에너지 부족
+Sadece TUZAK dondurulabilir	Only TRAPS can be frozen	只能冻结陷阱	Заморозить можно только ЛОВУШКУ	Solo se pueden congelar TRAMPAS	Só ARMADILHAS podem ser congeladas	Nur FALLEN lassen sich einfrieren	Seuls les PIÈGES peuvent être gelés	凍結できるのは罠だけ	함정만 얼릴 수 있음
+DONDURMA HAZIR DEĞİL	FREEZE NOT READY	冻结未就绪	ЗАМОРОЗКА НЕ ГОТОВА	CONGELAR NO LISTO	CONGELAR NÃO PRONTO	EINFRIEREN NICHT BEREIT	GEL PAS PRÊT	凍結準備中	얼리기 준비 안 됨
+({0} sn)	({0} s)	（{0}秒）	({0} с)	({0} s)	({0} s)	({0} s)	({0} s)	（{0}秒）	({0}초)
+Sahte işaret sadece HAİN Rehber'e açık	Fake marks are only for a TRAITOR guide	假标记仅限叛徒向导	Ложная метка — только для ПРЕДАТЕЛЯ	La marca falsa es solo para el guía TRAIDOR	Marca falsa só para o guia TRAIDOR	Falsche Markierung nur für VERRÄTER-Führer	Fausse marque réservée au guide TRAÎTRE	偽マークは裏切り者ガイド専用	가짜 표시는 배신자 가이드 전용
+SAHTE İŞARET KULLANILDI	FAKE MARK USED	假标记已使用	ЛОЖНАЯ МЕТКА ИСПОЛЬЗОВАНА	MARCA FALSA USADA	MARCA FALSA USADA	FALSCHE MARKIERUNG BENUTZT	FAUSSE MARQUE UTILISÉE	偽マーク使用済み	가짜 표시 사용됨
+HARİTA	MAP	地图	КАРТА	MAPA	MAPA	KARTE	CARTE	マップ	지도
+ŞİMDİ	NOW	现在	СЕЙЧАС	AHORA	AGORA	JETZT	MAINTENANT	現在	지금
+değiştir	switch	切换	сменить	cambiar	trocar	wechseln	changer	切替	전환
+büyüt	enlarge	放大	увеличить	ampliar	ampliar	vergrößern	agrandir	拡大	확대
+KOŞUCUNUN GÖZÜ	RUNNER'S EYE	跑者视角	ГЛАЗА БЕГУНА	OJO DEL CORREDOR	OLHO DO CORREDOR	AUGE DES LÄUFERS	ŒIL DU COUREUR	ランナーの目	러너의 눈
+REHBER GÖRÜNÜMÜ	GUIDE VIEW	向导视角	ВИД ПРОВОДНИКА	VISTA DEL GUÍA	VISÃO DO GUIA	FÜHRER-ANSICHT	VUE DU GUIDE	ガイド視点	가이드 시점
+ZAMAN ÇAPASI!	TIME ANCHOR!	时间锚！	ЯКОРЬ ВРЕМЕНИ!	¡ANCLA TEMPORAL!	ÂNCORA TEMPORAL!	ZEITANKER!	ANCRE TEMPORELLE !	タイムアンカー！	시간 앵커!
+Zaman {0} sn ileri atladı	Time jumped {0} s ahead	时间前进了{0}秒	Время прыгнуло на {0} с вперёд	El tiempo saltó {0} s	O tempo pulou {0} s	Zeit sprang {0} s vor	Le temps a sauté de {0} s	時間が{0}秒進んだ	시간이 {0}초 앞당겨짐
+Koşucu ÇAPADA dirildi!	Runner respawned at the ANCHOR!	跑者在锚点复活！	Бегун возродился у ЯКОРЯ!	¡El corredor reapareció en el ANCLA!	Corredor renasceu na ÂNCORA!	Läufer am ANKER wiederbelebt!	Le coureur renaît à l'ANCRE !	ランナーがアンカーで復活！	러너가 앵커에서 부활!
+SUÇLAMA HAKLI!	ACCUSATION CORRECT!	指控正确！	ОБВИНЕНИЕ ВЕРНО!	¡ACUSACIÓN CORRECTA!	ACUSAÇÃO CORRETA!	ANSCHULDIGUNG RICHTIG!	ACCUSATION JUSTE !	告発成功！	고발 성공!
+Rehber HAİNDİ	The guide was a TRAITOR	向导是叛徒	Проводник был ПРЕДАТЕЛЕМ	El guía era TRAIDOR	O guia era TRAIDOR	Der Führer war ein VERRÄTER	Le guide était TRAÎTRE	ガイドは裏切り者だった	가이드는 배신자였다
+(koşucu +{0})	(runner +{0})	（跑者 +{0}）	(бегун +{0})	(corredor +{0})	(corredor +{0})	(Läufer +{0})	(coureur +{0})	（ランナー +{0}）	(러너 +{0})
+SUÇLAMA HAKSIZ!	WRONG ACCUSATION!	指控错误！	ОБВИНЕНИЕ ЛОЖНО!	¡ACUSACIÓN INJUSTA!	ACUSAÇÃO INJUSTA!	FALSCHE ANSCHULDIGUNG!	ACCUSATION INJUSTE !	告発失敗！	고발 실패!
+Rehber dürüsttü	The guide was honest	向导是诚实的	Проводник был честен	El guía era honesto	O guia era honesto	Der Führer war ehrlich	Le guide était honnête	ガイドは正直だった	가이드는 정직했다
+(koşucu −{0}, Rehber +{0})	(runner −{0}, guide +{0})	（跑者 −{0}，向导 +{0}）	(бегун −{0}, проводник +{0})	(corredor −{0}, guía +{0})	(corredor −{0}, guia +{0})	(Läufer −{0}, Führer +{0})	(coureur −{0}, guide +{0})	（ランナー −{0}、ガイド +{0}）	(러너 −{0}, 가이드 +{0})
+TUZAK DONDURULDU	TRAP FROZEN	陷阱已冻结	ЛОВУШКА ЗАМОРОЖЕНА	TRAMPA CONGELADA	ARMADILHA CONGELADA	FALLE EINGEFROREN	PIÈGE GELÉ	罠を凍結	함정 얼림
+{0} sn sonra {0} sn çalışmaz	off for {0} s, starting in {0} s	{0}秒后停止{0}秒	через {0} с отключится на {0} с	en {0} s, parada {0} s	em {0} s, parada por {0} s	in {0} s für {0} s aus	dans {0} s, arrêté {0} s	{0}秒後に{0}秒停止	{0}초 후 {0}초간 정지
+ZAMAN KIRILMASI!	TIME FRACTURE!	时间裂隙！	РАЗЛОМ ВРЕМЕНИ!	¡FRACTURA TEMPORAL!	FRATURA TEMPORAL!	ZEITBRUCH!	FRACTURE TEMPORELLE !	時間の亀裂！	시간 균열!
+Gördüğün gelecek bozuldu	The future you see is corrupted	你看到的未来已被扭曲	Видимое будущее искажено	El futuro que ves está corrupto	O futuro que você vê está corrompido	Die Zukunft, die du siehst, ist verzerrt	Le futur que tu vois est corrompu	見えている未来が乱れた	보이는 미래가 깨졌다
+TEMELLER	BASICS	基础	ОСНОВЫ	LO BÁSICO	O BÁSICO	GRUNDLAGEN	LES BASES	基本	기본
+Koşucu karanlıkta sadece fenerinin aydınlattığını görür, tuzakları	The runner only sees what the lantern lights up, and knows traps	跑者在黑暗中只能看到提灯照亮的地方，靠	Бегун видит лишь то, что освещает фонарь, а ловушки узнаёт	El corredor solo ve lo que ilumina su farol y reconoce las trampas	O corredor só vê o que a lanterna ilumina e reconhece armadilhas	Der Läufer sieht nur, was die Laterne erhellt, und erkennt Fallen	Le coureur ne voit que ce qu'éclaire sa lanterne et reconnaît les pièges	ランナーは暗闇でランタンの照らす範囲だけを見て、罠を	러너는 어둠 속에서 랜턴이 비추는 곳만 보고, 함정을
+tanır.	.	识别陷阱。	.	.	.	.	.	見分ける。	알아챈다.
+Rehber haritayı	The guide sees the map	向导看到	Проводник видит карту	El guía ve el mapa	O guia vê o mapa	Der Führer sieht die Karte	Le guide voit la carte	ガイドはマップを	가이드는 지도를
+{0} sn ileriden	{0} s ahead	{0}秒后的地图	на {0} с вперёд	{0} s adelantado	{0} s à frente	{0} s voraus	avec {0} s d'avance	{0}秒先まで	{0}초 앞서
+görür.	.	。	.	.	.	.	.	見る。	본다.
+ile Rehber gözüne geç,	switches to the guide's eye,	切换到向导视角，	— глаза проводника,	cambia al ojo del guía,	muda para o olho do guia,	wechselt zum Führer-Blick,	passe à l'œil du guide,	でガイドの目に切替、	로 가이드 시점 전환,
+ile ikisini birden gör.	shows both at once.	同时看两者。	— оба сразу.	muestra ambos a la vez.	mostra os dois ao mesmo tempo.	zeigt beides gleichzeitig.	affiche les deux à la fois.	で両方を表示。	로 둘 다 보기.
+ANAHTAR VE KAPILAR	KEY AND DOORS	钥匙与门	КЛЮЧ И ДВЕРИ	LLAVE Y PUERTAS	CHAVE E PORTAS	SCHLÜSSEL UND TÜREN	CLÉ ET PORTES	鍵と扉	열쇠와 문
+Çıkış kilitli	The exit is locked	出口已锁	Выход заперт	La salida está cerrada	A saída está trancada	Der Ausgang ist verschlossen	La sortie est verrouillée	出口は施錠中	출구가 잠겨 있다
+önce altın	first the golden	先拿金色	сначала золотой	primero la llave	primeiro a chave	zuerst den goldenen	d'abord la clé	まず金色の	먼저 황금
+. Koridorlarda zamanlı kapılar açılıp kapanır, Rehber hangisinin ne zaman açılacağını önceden bilir.	. Timed doors open and close in the corridors; the guide knows in advance when each opens.	。走廊里的定时门会开关，向导预先知道哪扇何时打开。	. В коридорах двери открываются по таймеру — проводник заранее знает, когда.	. En los pasillos hay puertas temporizadas; el guía sabe de antemano cuándo se abren.	. Portas temporizadas abrem e fecham; o guia sabe antes quando cada uma abre.	. In den Gängen öffnen und schließen sich Zeittüren; der Führer weiß vorher, wann.	. Des portes minutées s'ouvrent et se ferment ; le guide sait à l'avance quand.	。通路の時限扉は開閉し、ガイドはいつ開くか事前に分かる。	. 복도의 시간제 문이 열리고 닫히며, 가이드는 언제 열릴지 미리 안다.
+SAHTE ÇIKIŞ VE GÖLGE	FAKE EXIT AND SHADOW	假出口与暗影	ЛОЖНЫЙ ВЫХОД И ТЕНЬ	SALIDA FALSA Y SOMBRA	SAÍDA FALSA E SOMBRA	FALSCHER AUSGANG UND SCHATTEN	FAUSSE SORTIE ET OMBRE	偽の出口と影	가짜 출구와 그림자
+Gerçeğinin aynısı bir	There's a	有一个和真出口一模一样的	Есть	Hay una	Existe uma	Es gibt einen	Il y a une	本物そっくりの	진짜와 똑같은
+sahte çıkış	fake exit	假出口	ложный выход	salida falsa	saída falsa	falschen Ausgang	fausse sortie	偽の出口	가짜 출구
+var, sadece Rehber ayırt eder.	identical to the real one; only the guide can tell.	，只有向导能分辨。	— как настоящий, отличит лишь проводник.	idéntica a la real; solo el guía la distingue.	idêntica à real; só o guia distingue.	wie der echte; nur der Führer erkennt ihn.	identique à la vraie ; seul le guide la distingue.	があり、ガイドだけが見分けられる。	가 있고, 가이드만 구별한다.
+{0} sn sonra	after {0} s	{0}秒后	через {0} с	tras {0} s	após {0} s	nach {0} s	après {0} s	{0}秒後	{0}초 후
+gölge	the shadow	暗影	тень	la sombra	a sombra	der Schatten	l'ombre	影が	그림자가
+uyanır ve kovalar	wakes and chases	苏醒并追逐	просыпается и гонится	despierta y persigue	acorda e persegue	erwacht und jagt	se réveille et poursuit	目覚めて追ってくる	깨어나 쫓아온다
+mor perdeli köşede kıpırdamadan saklan.	hide still in a purple-curtained corner.	在紫色帘子的角落静止躲藏。	замри в углу с фиолетовой завесой.	escóndete quieto en un rincón de cortina morada.	esconda-se parado num canto de cortina roxa.	versteck dich still in einer Ecke mit lila Vorhang.	cache-toi immobile dans un coin à rideau violet.	紫のカーテンの隅でじっと隠れろ。	보라색 커튼 구석에 가만히 숨어라.
+YANKI KAPISI	ECHO DOOR	回声门	ДВЕРЬ ЭХА	PUERTA ECO	PORTA ECO	ECHO-TÜR	PORTE ÉCHO	エコー扉	메아리 문
+Kapıyı sadece koşucunun	The door is opened only by the runner's	只有跑者的	Дверь открывает только	La puerta solo la abre el	A porta só é aberta pelo	Die Tür öffnet nur das	La porte ne s'ouvre qu'avec l'	扉を開けるのはランナーの	문은 오직 러너의
+yankısı	echo	回声	эхо бегуна	eco del corredor	eco do corredor	Echo des Läufers	écho du coureur	エコー	메아리
+({0} sn önceki hâli) açar. Mavi plakada birkaç saniye dur, sonra kapıya yürü	(you {0} s ago). Stand on the blue plate a few seconds, then walk to the door	（{0}秒前的你）才能打开。在蓝色压板上停几秒，然后走向门	(ты {0} с назад). Постой на синей плите пару секунд, затем иди к двери	(tú hace {0} s). Quédate unos segundos en la placa azul y ve a la puerta	(você {0} s atrás). Fique na placa azul alguns segundos e vá à porta	(du vor {0} s). Bleib ein paar Sekunden auf der blauen Platte, dann geh zur Tür	(toi il y a {0} s). Reste quelques secondes sur la plaque bleue, puis va à la porte	（{0}秒前の自分）だけ。青いプレートに数秒立ち、扉へ歩け	({0}초 전의 너)만 연다. 파란 판에 몇 초 서 있다가 문으로 가라
+yankın plakaya basınca kapı açılır.	when your echo steps on the plate, the door opens.	回声踩上压板时门就会打开。	когда эхо наступит на плиту, дверь откроется.	cuando tu eco pisa la placa, la puerta se abre.	quando seu eco pisa na placa, a porta abre.	wenn dein Echo die Platte betritt, öffnet sich die Tür.	quand ton écho marche sur la plaque, la porte s'ouvre.	エコーがプレートを踏むと扉が開く。	메아리가 판을 밟으면 문이 열린다.
+KÖR NOKTA VE KARANLIK	BLIND SPOT AND DARKNESS	盲区与黑暗	СЛЕПАЯ ЗОНА И ТЬМА	PUNTO CIEGO Y OSCURIDAD	PONTO CEGO E ESCURIDÃO	TOTER WINKEL UND DUNKELHEIT	ANGLE MORT ET OBSCURITÉ	死角と暗闇	사각지대와 어둠
+Kör nokta	Blind spot	盲区	Слепая зона	Punto ciego	Ponto cego	Toter Winkel	Angle mort	死角	사각지대
+Rehber'in göremediği sisli bölge (F{0} ile bak).	a foggy area the guide can't see (view with F{0}).	向导看不到的迷雾区（按F{0}查看）。	туманная зона, невидимая проводнику (F{0}).	zona con niebla que el guía no ve (mira con F{0}).	área com névoa que o guia não vê (veja com F{0}).	nebliger Bereich, den der Führer nicht sieht (F{0}).	zone brumeuse invisible au guide (voir avec F{0}).	ガイドが見えない霧の領域（F{0}で表示）。	가이드가 볼 수 없는 안개 구역 (F{0}로 보기).
+Karanlık bölge	Dark zone	黑暗区域	Тёмная зона	Zona oscura	Zona escura	Dunkelzone	Zone sombre	暗黒地帯	어둠 지대
+fener söner.	the lantern goes out.	提灯熄灭。	фонарь гаснет.	el farol se apaga.	a lanterna apaga.	die Laterne erlischt.	la lanterne s'éteint.	ランタンが消える。	랜턴이 꺼진다.
+ile ışık kristali bırakıp yolu aydınlat.	drops a light crystal to light the way.	放下光之水晶照亮道路。	— оставь кристалл света и освети путь.	suelta un cristal de luz para iluminar el camino.	solte um cristal de luz para iluminar o caminho.	setzt einen Lichtkristall, um den Weg zu erhellen.	pose un cristal de lumière pour éclairer.	で光のクリスタルを置き道を照らす。	로 빛 크리스탈을 놓아 길을 밝혀라.
+KAYAN DUVARLAR	SLIDING WALLS	滑动墙	ДВИЖУЩИЕСЯ СТЕНЫ	MUROS DESLIZANTES	PAREDES DESLIZANTES	SCHIEBEWÄNDE	MURS COULISSANTS	スライド壁	움직이는 벽
+Mor çizgili duvarlar	Purple-striped walls	紫色条纹墙	Стены в фиолетовую полоску	Los muros de rayas moradas	Paredes com listras roxas	Lila gestreifte Wände	Les murs à rayures violettes	紫の縞模様の壁は	보라색 줄무늬 벽은
+inip kalkar, açılınca kısa yol olur. Rehber {0} sn önceden görür; kapanırken içindeysen yana itilirsin.	rise and fall; open, they're shortcuts. The guide sees it {0} s early; if inside when it closes, you're pushed aside.	会升降，打开时成为捷径。向导提前{0}秒看到；关闭时在里面会被推开。	поднимаются и опускаются, открытые — короткий путь. Проводник видит за {0} с; внутри при закрытии — тебя вытолкнет.	suben y bajan; abiertos son atajos. El guía lo ve {0} s antes; si estás dentro al cerrarse, te empuja.	sobem e descem; abertas viram atalhos. O guia vê {0} s antes; se estiver dentro ao fechar, é empurrado.	heben und senken sich; offen sind sie Abkürzungen. Der Führer sieht es {0} s vorher; drin beim Schließen wirst du weggeschoben.	montent et descendent ; ouverts, ce sont des raccourcis. Le guide le voit {0} s avant ; dedans à la fermeture, tu es poussé.	上下し、開くと近道になる。ガイドは{0}秒前に分かる。閉じる時に中にいると押し出される。	오르내리며 열리면 지름길이 된다. 가이드는 {0}초 먼저 보며, 닫힐 때 안에 있으면 밀려난다.
+ZAMAN KIRILMASI	TIME FRACTURE	时间裂隙	РАЗЛОМ ВРЕМЕНИ	FRACTURA TEMPORAL	FRATURA TEMPORAL	ZEITBRUCH	FRACTURE TEMPORELLE	時間の亀裂	시간 균열
+ile Rehber gözüne geç ve bekle	switch to the guide's eye and wait	切换到向导视角并等待	— глаза проводника, жди	cambia al ojo del guía y espera	mude para o olho do guia e espere	zum Führer-Blick wechseln und warten	passe à l'œil du guide et attends	でガイドの目に切替えて待つ	로 가이드 시점 전환 후 대기
+ekran morarıp titrediğinde	when the screen turns purple and shakes	当屏幕变紫并抖动时	когда экран фиолетовеет и дрожит	cuando la pantalla se vuelve morada y tiembla	quando a tela fica roxa e treme	wenn der Bildschirm lila wird und zittert	quand l'écran devient violet et tremble	画面が紫になり揺れたら	화면이 보라색으로 흔들리면
+zaman kırılır	time fractures	时间破裂	время ломается	el tiempo se fractura	o tempo se fratura	bricht die Zeit	le temps se fracture	時間が割れる	시간이 깨진다
+, bazı tuzaklar yalan söyler.	, some traps lie.	，有些陷阱会说谎。	, некоторые ловушки лгут.	, algunas trampas mienten.	, algumas armadilhas mentem.	, manche Fallen lügen.	, certains pièges mentent.	、一部の罠は嘘をつく。	, 일부 함정은 거짓말을 한다.
+sağ tıkla	right-click	右键	правый клик	clic derecho	clique direito	Rechtsklick	clic droit	右クリック	우클릭
+tuzak dondurabilir, her yardım enerji harcar.	can freeze a trap; every help costs energy.	可冻结陷阱，每次帮助都消耗能量。	— заморозить ловушку; любая помощь тратит энергию.	congela una trampa; cada ayuda gasta energía.	congela uma armadilha; toda ajuda gasta energia.	friert eine Falle ein; jede Hilfe kostet Energie.	gèle un piège ; chaque aide coûte de l'énergie.	で罠を凍結でき、補助はエネルギーを使う。	로 함정을 얼릴 수 있고, 모든 도움은 에너지를 쓴다.
+HEPSİ BİR ARADA	ALL TOGETHER	全部合一	ВСЁ ВМЕСТЕ	TODO JUNTO	TUDO JUNTO	ALLES ZUSAMMEN	TOUT ENSEMBLE	オールインワン	모두 함께
+Bütün mekanikler aynı haritada.	Every mechanic on one map.	所有机制在同一张地图。	Все механики на одной карте.	Todas las mecánicas en un mapa.	Todas as mecânicas num mapa.	Alle Mechaniken auf einer Karte.	Toutes les mécaniques sur une carte.	全メカニクスを一つのマップに。	모든 메커니즘이 한 지도에.
+zaman çapası (ölünce orada dirilirsin, zaman {0} sn atlar),	time anchor (respawn there on death, time jumps {0} s),	时间锚（死后在那里复活，时间跳{0}秒），	якорь времени (возрождение там, время прыгает на {0} с),	ancla temporal (reapareces ahí, el tiempo salta {0} s),	âncora temporal (renasce lá, o tempo pula {0} s),	Zeitanker (dort wiederbeleben, Zeit springt {0} s),	ancre temporelle (tu renais là, le temps saute de {0} s),	タイムアンカー（死ぬとそこで復活、時間が{0}秒進む）、	시간 앵커 (죽으면 거기서 부활, 시간이 {0}초 뜀),
+kristal. İyi şanslar!	crystal. Good luck!	水晶。祝你好运！	кристалл. Удачи!	cristal. ¡Suerte!	cristal. Boa sorte!	Kristall. Viel Glück!	cristal. Bonne chance !	クリスタル。幸運を！	크리스탈. 행운을 빌어!
+TEKRAR	REPLAY	回放	ПОВТОР	REPETICIÓN	REPLAY	WIEDERHOLUNG	REPLAY	リプレイ	리플레이
+SON ANLAR	FINAL MOMENTS	最后时刻	ПОСЛЕДНИЕ МГНОВЕНИЯ	ÚLTIMOS MOMENTOS	ÚLTIMOS MOMENTOS	LETZTE MOMENTE	DERNIERS INSTANTS	最後の瞬間	마지막 순간
+ÖLÜM ANI	MOMENT OF DEATH	死亡瞬间	МОМЕНТ СМЕРТИ	MOMENTO DE LA MUERTE	MOMENTO DA MORTE	TODESMOMENT	INSTANT DE LA MORT	死の瞬間	죽음의 순간
+YAVAŞ ÇEKİM	SLOW MOTION	慢动作	ЗАМЕДЛЕНИЕ	CÁMARA LENTA	CÂMERA LENTA	ZEITLUPE	RALENTI	スローモーション	슬로 모션
+LEVEL ATLADIN!	LEVEL UP!	升级了！	НОВЫЙ УРОВЕНЬ!	¡SUBISTE DE NIVEL!	SUBIU DE NÍVEL!	LEVEL AUFGESTIEGEN!	NIVEAU SUPÉRIEUR !	レベルアップ！	레벨 업!
+LEVEL ATLADIN	LEVEL UP	升级	НОВЫЙ УРОВЕНЬ	SUBISTE DE NIVEL	SUBIU DE NÍVEL	LEVEL AUFGESTIEGEN	NIVEAU SUPÉRIEUR	レベルアップ	레벨 업
+MAKS LEVEL	MAX LEVEL	满级	МАКС. УРОВЕНЬ	NIVEL MÁX.	NÍVEL MÁX.	MAX-LEVEL	NIVEAU MAX	最大レベル	최대 레벨
+{0} KAÇIŞ	{0} ESCAPES	{0} 次逃脱	ПОБЕГОВ: {0}	{0} HUIDAS	{0} FUGAS	{0} FLUCHTEN	{0} ÉVASIONS	脱出 {0}回	탈출 {0}회
+BAŞARIM	ACHIEVEMENT	成就	ДОСТИЖЕНИЕ	LOGRO	CONQUISTA	ERFOLG	SUCCÈS	実績	업적
+DUR!	STOP!	停！	СТОЙ!	¡ALTO!	PARE!	STOPP!	STOP !	止まれ！	멈춰!
+KOŞ!	RUN!	跑！	БЕГИ!	¡CORRE!	CORRA!	LAUF!	COURS !	走れ！	달려!
+BEKLE	WAIT	等待	ЖДИ	ESPERA	ESPERE	WARTE	ATTENDS	待て	기다려
+HAZIR	READY	就绪	ГОТОВ	LISTO	PRONTO	BEREIT	PRÊT	準備OK	준비됨
+SEN	YOU	你	ТЫ	TÚ	VOCÊ	DU	TOI	あなた	나
+ARKADAŞIN	YOUR FRIEND	你的好友	ТВОЙ ДРУГ	TU AMIGO	SEU AMIGO	DEIN FREUND	TON AMI	フレンド	친구
+HAZIRIM	I'M READY	我准备好了	Я ГОТОВ	ESTOY LISTO	ESTOU PRONTO	ICH BIN BEREIT	JE SUIS PRÊT	準備完了	준비 완료
+(iptal)	(cancel)	（取消）	(отмена)	(cancelar)	(cancelar)	(abbrechen)	(annuler)	（取消）	(취소)
+DEVAM	CONTINUE	继续	ПРОДОЛЖИТЬ	CONTINUAR	CONTINUAR	WEITER	CONTINUER	続ける	계속
+ile yürü,	to walk,	行走，	— идти,	para andar,	para andar,	zum Gehen,	pour marcher,	で歩く、	로 걷기,
+ile etrafa bak. Ekrana tıklayınca fare kilitlenir,	to look around. Clicking the screen locks the mouse,	环顾四周。点击屏幕锁定鼠标，	— осматриваться. Клик по экрану захватывает мышь,	para mirar. Al hacer clic, el ratón se bloquea,	para olhar. Clicar na tela trava o mouse,	zum Umsehen. Klick auf den Bildschirm sperrt die Maus,	pour regarder. Cliquer verrouille la souris,	で見回す。画面をクリックでマウス固定、	로 둘러보기. 화면을 클릭하면 마우스가 고정되고,
+menüyü açar.	opens the menu.	打开菜单。	открывает меню.	abre el menú.	abre o menu.	öffnet das Menü.	ouvre le menu.	でメニュー。	로 메뉴 열기.
+Tuzakları	You can't	你看不到	Ловушки	No puedes	Você não pode	Fallen kannst du	Tu ne peux pas	罠は	함정은
+göremezsin	see traps	陷阱	не видно	ver las trampas	ver armadilhas	nicht sehen	voir les pièges	見えない	보이지 않지만
+ama yaklaşınca	but up close you	但靠近时能	но вблизи ты их	pero de cerca las	mas de perto você as	aber nah dran	mais de près tu les	が近づくと	가까이 가면
+DUYARSIN	HEAR THEM	听到	СЛЫШИШЬ	OYES	OUVE	HÖRST DU SIE	ENTENDS	聞こえる	들린다
+. Ateş çıtırdar, bıçak vınlar, kaya gürler.	. Fire crackles, blades whoosh, rocks rumble.	。火焰噼啪，刀刃呼啸，岩石轰鸣。	. Огонь трещит, клинок свистит, камни грохочут.	. El fuego crepita, la cuchilla silba, la roca retumba.	. O fogo estala, a lâmina zune, a rocha ronca.	. Feuer knistert, Klingen sirren, Felsen grollen.	. Le feu crépite, la lame siffle, la roche gronde.	。炎はパチパチ、刃はヒュン、岩はゴロゴロ。	. 불은 타닥, 칼날은 휙, 바위는 우르릉.
+ışık sütunu	light pillar	光柱	столб света	pilar de luz	pilar de luz	Lichtsäule	pilier de lumière	光の柱	빛 기둥
+koyarsa oraya git, yerde	appears, go there; if on the floor	出现就去那里；如果地上	— иди туда; если на полу	aparece, ve allí; si en el suelo	aparecer, vá lá; se no chão	erscheint, geh hin; wenn am Boden	apparaît, vas-y ; si au sol	が立てばそこへ、床に	가 생기면 그리로, 바닥에
+belirirse takip et.	appear, follow them.	出现就跟随。	появились — следуй.	aparecen, síguelas.	aparecerem, siga.	erscheinen, folge ihnen.	apparaissent, suis-les.	が現れたら追え。	가 나타나면 따라가.
+DUR	STOP	停	СТОЙ	ALTO	PARE	STOPP	STOP	止まれ	멈춰
+derse hemen dur!	is called, stop right away!	时立刻停下！	— сразу остановись!	, ¡para enseguida!	, pare na hora!	heißt es, sofort anhalten!	, arrête-toi tout de suite !	と言われたらすぐ止まれ！	라고 하면 바로 멈춰!
+Fenerin pili azalıyor. Yerdeki	Your lantern's battery drains. Pick up the	提灯电量在下降。拾取地上的	Батарея фонаря садится. Собирай	La pila del farol se agota. Recoge las	A pilha da lanterna acaba. Pegue as	Die Laternenbatterie leert sich. Sammle die	La pile de ta lanterne baisse. Ramasse les	ランタンの電池が減る。床の	랜턴 배터리가 닳는다. 바닥의
+yeşil pilleri	green batteries	绿色电池	зелёные батареи	pilas verdes	pilhas verdes	grünen Batterien	piles vertes	緑の電池	초록 배터리
+Sıkışınca	When stuck	卡住时	Застрял —	Si te atascas	Quando travar	Wenn du feststeckst	Si tu bloques	困ったら	막히면
+tuşuna bas	press	按下	нажми	pulsa	aperte	drücke	appuie	キーを押す	키를 눌러
+ile {0} saniye Rehber'in gözünden bak. Turda {0} kez!	to see through the guide's eyes for {0} s. {0} time(s) per round!	用向导视角看{0}秒。每回合{0}次！	— {0} с глазами проводника. {0} раз за раунд!	para ver {0} s con los ojos del guía. ¡{0} vez por ronda!	para ver {0} s pelos olhos do guia. {0} vez por rodada!	für {0} s durch die Augen des Führers. {0}-mal pro Runde!	pour voir {0} s par les yeux du guide. {0} fois par manche !	でガイドの目から{0}秒見る。1ラウンド{0}回！	로 {0}초간 가이드 시점. 라운드당 {0}회!
+Haritayı	You see the map	你看到	Ты видишь карту	Ves el mapa	Você vê o mapa	Du siehst die Karte	Tu vois la carte	マップを	지도를
+{0} saniye İLERİDEN	{0} SECONDS AHEAD	{0}秒后的未来	на {0} СЕКУНД ВПЕРЁД	{0} SEGUNDOS ADELANTADO	{0} SEGUNDOS À FRENTE	{0} SEKUNDEN VORAUS	avec {0} SECONDES D'AVANCE	{0}秒先まで	{0}초 앞서
+görüyorsun. Kızaran kare = {0} sn sonra tehlike.	. A reddening tile = danger in {0} s.	。变红的格子 = {0}秒后危险。	. Краснеющая клетка = опасность через {0} с.	. Casilla que enrojece = peligro en {0} s.	. Casa avermelhando = perigo em {0} s.	. Rot werdende Kachel = Gefahr in {0} s.	. Case qui rougit = danger dans {0} s.	見ている。赤くなるマス＝{0}秒後に危険。	보고 있다. 붉어지는 칸 = {0}초 후 위험.
+tıkla	click	点击	клик	clic	clique	Klick	clic	クリック	클릭
+koşucunun karanlık ekranında	on the runner's dark screen a	跑者的黑暗屏幕上会出现	на тёмном экране бегуна	en la pantalla oscura del corredor	na tela escura do corredor	auf dem dunklen Bildschirm des Läufers	sur l'écran sombre du coureur	ランナーの暗い画面に	러너의 어두운 화면에
+çıkar.	appears.	。	появляется.	aparece.	aparece.	erscheint.	apparaît.	が出る。	가 나타난다.
+basılı tutup sürükle	hold and drag	按住拖动	зажми и тяни	mantén y arrastra	segure e arraste	gedrückt halten und ziehen	maintiens et glisse	押したままドラッグ	누른 채 드래그
+koşucunun yerinde parlayan	glowing at the runner's feet	在跑者脚下发光的	светящиеся под ногами бегуна	brillantes a los pies del corredor	brilhando aos pés do corredor	leuchtend vor dem Läufer	brillants aux pieds du coureur	ランナーの足元に光る	러너 발밑에 빛나는
+OKLARLA YOL	ARROW PATH	箭头路线	ПУТЬ СТРЕЛКАМИ	CAMINO DE FLECHAS	CAMINHO DE SETAS	PFEILWEG	CHEMIN FLÉCHÉ	矢印の道	화살표 길
+çizilir.	is drawn.	被画出。	рисуется.	se dibuja.	é desenhado.	wird gezeichnet.	est tracé.	が描かれる。	가 그려진다.
+KOŞ	RUN	跑	БЕГИ	CORRE	CORRA	LAUF	COURS	走れ	달려
+koşucuya anında sinyal gönder.	send the runner an instant signal.	立刻给跑者发送信号。	мгновенный сигнал бегуну.	envía una señal instantánea al corredor.	envie um sinal instantâneo ao corredor.	sende dem Läufer ein Sofortsignal.	envoie un signal instantané au coureur.	ランナーに即座に合図。	러너에게 즉시 신호 보내기.
+Koşucu tuzakları göremiyor. Konuşarak yönlendir	The runner can't see traps. Guide them by voice	跑者看不见陷阱。用语音指引	Бегун не видит ловушек. Веди голосом	El corredor no ve las trampas. Guíalo hablando	O corredor não vê armadilhas. Guie falando	Der Läufer sieht keine Fallen. Führe ihn per Stimme	Le coureur ne voit pas les pièges. Guide-le à la voix	ランナーは罠が見えない。声で誘導しよう	러너는 함정을 못 본다. 말로 안내해
+"sağa dön, iki kare ilerle, bekle..."	"turn right, two tiles forward, wait..."	"右转，前进两格，等等……"	"направо, две клетки вперёд, жди..."	"gira a la derecha, dos casillas, espera..."	"vire à direita, duas casas, espere..."	"rechts, zwei Felder vor, warte..."	"à droite, deux cases, attends..."	「右へ、2マス進んで、待って…」	"오른쪽, 두 칸 앞으로, 기다려..."
+Sarı nokta koşucunun ŞİMDİKİ yeri. Haritadaki her şey ondan {0} sn ileride!	The yellow dot is the runner's CURRENT spot. Everything on the map is {0} s ahead!	黄点是跑者的当前位置。地图上的一切都领先{0}秒！	Жёлтая точка — ТЕКУЩЕЕ место бегуна. Всё на карте на {0} с впереди!	El punto amarillo es la posición ACTUAL del corredor. ¡Todo el mapa va {0} s adelantado!	O ponto amarelo é a posição ATUAL do corredor. Tudo no mapa está {0} s à frente!	Der gelbe Punkt ist die AKTUELLE Position. Alles auf der Karte ist {0} s voraus!	Le point jaune est la position ACTUELLE du coureur. Tout sur la carte a {0} s d'avance !	黄色い点はランナーの現在地。マップ上は全て{0}秒先！	노란 점은 러너의 현재 위치. 지도의 모든 것은 {0}초 앞서 있다!
+Çıkış	The exit is	出口	Выход	La salida está	A saída está	Der Ausgang ist	La sortie est	出口は	출구는
+KİLİTLİ	LOCKED	已锁	ЗАБЛОКИРОВАНО	BLOQUEADO	BLOQUEADO	GESPERRT	VERROUILLÉ	ロック中	잠김
+! Önce altın	! First find the golden	！先找金色	! Сначала золотой	! Primero la	! Primeiro a	! Zuerst den goldenen	! D'abord la	！まず金の	! 먼저 황금
+ANAHTARI	KEY	钥匙	КЛЮЧ	LLAVE dorada	CHAVE dourada	SCHLÜSSEL	CLÉ dorée	鍵	열쇠
+koşucuyu önce altın	take the runner to the golden	先带跑者去金色	сначала веди бегуна к золотому	lleva primero al corredor a la	leve o corredor primeiro à	bring den Läufer zuerst zum goldenen	mène d'abord le coureur à la	まずランナーを金の	러너를 먼저 황금
+ANAHTARA	KEY	钥匙	КЛЮЧУ	LLAVE dorada	CHAVE dourada	SCHLÜSSEL	CLÉ dorée	鍵へ	열쇠로
+götür.	first.	那里。	.	.	.	.	.	連れて行け。	데려가.
+açılıp kapanan kapılar	doors that open and close	开关的门	открывающиеся двери	puertas que se abren y cierran	portas que abrem e fecham	Türen, die auf- und zugehen	des portes qui s'ouvrent et se ferment	開閉する扉	열리고 닫히는 문
+var. Gürültüsünü duyunca bekle.	ahead. Wait when you hear them.	。听到声音就等待。	впереди. Услышишь — жди.	. Espera al oírlas.	. Espere ao ouvi-las.	. Warte, wenn du sie hörst.	. Attends quand tu les entends.	がある。音が聞こえたら待て。	이 있다. 소리가 들리면 기다려.
+Kapıların karesi	Door tiles:	门格子：	Клетки дверей:	Casillas de puertas:	Casas das portas:	Türfelder:	Cases des portes :	扉のマス：	문 칸:
+yeşil	green	绿色	зелёная	verde	verde	grün	vert	緑	초록
+= açık,	= open,	= 开，	= открыта,	= abierta,	= aberta,	= offen,	= ouverte,	＝開、	= 열림,
+kırmızı	red	红色	красная	rojo	vermelho	rot	rouge	赤	빨강
+= kapalı ({0} sn sonrası).	= closed ({0} s ahead).	= 关（{0}秒后）。	= закрыта (через {0} с).	= cerrada (en {0} s).	= fechada (em {0} s).	= zu (in {0} s).	= fermée (dans {0} s).	＝閉（{0}秒後）。	= 닫힘 ({0}초 후).
+bir de	there's also a	还有一个	есть ещё	además hay una	também há uma	es gibt auch einen	il y a aussi une	さらに	또한
+SAHTE ÇIKIŞ	FAKE EXIT	假出口	ЛОЖНЫЙ ВЫХОД	SALIDA FALSA	SAÍDA FALSA	FALSCHEN AUSGANG	FAUSSE SORTIE	偽の出口	가짜 출구
+var! Hangisi gerçek, Rehber'e sor.	! Ask the guide which one is real.	！问向导哪个是真的。	! Спроси проводника, какой настоящий.	. Pregunta al guía cuál es real.	! Pergunte ao guia qual é real.	! Frag den Führer, welcher echt ist.	! Demande au guide laquelle est vraie.	がある！どれが本物かガイドに聞け。	가 있다! 진짜가 뭔지 가이드에게 물어봐.
+Kırmızı çarpılı	The red-crossed	红叉	Выход с красным крестом —	La salida con cruz roja	A saída com X vermelho	Der rot durchgestrichene	La sortie barrée en rouge	赤い×の	빨간 X 표시
+çıkış SAHTE. Koşucuyu oradan uzak tut!	exit is FAKE. Keep the runner away!	出口是假的。让跑者远离！	ЛОЖНЫЙ. Держи бегуна подальше!	es FALSA. ¡Aleja al corredor!	é FALSA. Mantenha o corredor longe!	Ausgang ist FALSCH. Halte den Läufer fern!	est FAUSSE. Éloigne le coureur !	出口は偽物。ランナーを近づけるな！	출구는 가짜. 러너를 멀리 해!
+GÖLGE	SHADOW	暗影	ТЕНЬ	SOMBRA	SOMBRA	SCHATTEN	OMBRE	影	그림자
+seni kovalıyor! Nefesini duyarsan	is chasing you! If you hear breathing,	在追你！听到呼吸声就	гонится за тобой! Слышишь дыхание —	te persigue. Si oyes su respiración,	está te caçando! Se ouvir a respiração,	jagt dich! Hörst du Atmen,	te poursuit ! Si tu entends son souffle,	が追ってくる！息づかいが聞こえたら	가 쫓아온다! 숨소리가 들리면
+mor perdeli köşeye	in a purple-curtained corner	到紫色帘子的角落	в угол с фиолетовой завесой	en un rincón de cortina morada	num canto de cortina roxa	in eine Ecke mit lila Vorhang	dans un coin à rideau violet	紫のカーテンの隅に	보라색 커튼 구석에
+saklan ve kıpırdama.	hide and stay still.	躲起来别动。	спрячься и замри.	escóndete y no te muevas.	esconda-se e não se mexa.	verstecke dich und bleib still.	cache-toi et ne bouge pas.	隠れて動くな。	숨고 움직이지 마.
+Kırmızı halkalı	The red-ringed	红圈	Тень с красным кольцом	La sombra con anillo rojo	A sombra com anel vermelho	Der rot umrandete	L'ombre cerclée de rouge	赤い輪の	빨간 고리의
+gölge koşucuyu kovalıyor. Onu	shadow chases the runner. Guide them	暗影在追跑者。把他	гонится за бегуном. Направь его	persigue al corredor. Llévalo	persegue o corredor. Leve-o	Schatten jagt den Läufer. Führe ihn	poursuit le coureur. Guide-le	影がランナーを追う。	그림자가 러너를 쫓는다.
+saklanma köşesine yönlendir!	to a hiding corner!	引到藏身角落！	к укрытию!	a un rincón para esconderse!	a um canto de esconderijo!	in eine Versteckecke!	vers un coin cachette !	隠れ場所へ誘導しろ！	숨을 구석으로 안내해!
+plakaya bas, bekle. {0} sn sonra	step on the plate, wait. {0} s later	踩上压板，等待。{0}秒后	встань на плиту, жди. Через {0} с	pisa la placa y espera. {0} s después	pise na placa, espere. {0} s depois	betritt die Platte, warte. {0} s später	marche sur la plaque, attends. {0} s plus tard	プレートを踏んで待て。{0}秒後に	판을 밟고 기다려. {0}초 후
+yankın	your echo	你的回声	твоё эхо	tu eco	seu eco	dein Echo	ton écho	エコー	메아리
+da basınca kapı açılır!	steps on it too and the door opens!	也踩上时门就开了！	тоже наступит — и дверь откроется!	la pisa también y la puerta se abre.	pisa também e a porta abre!	tritt auch drauf und die Tür geht auf!	marche dessus et la porte s'ouvre !	も踏むと扉が開く！	도 밟으면 문이 열린다!
+Mavi plaka	The blue plate	蓝色压板	Синяя плита	La placa azul	A placa azul	Die blaue Platte	La plaque bleue	青いプレートは	파란 판은
+kapıyı açar ama sadece koşucunun	opens the door, but only when the runner's	能开门，但只有跑者的	открывает дверь, но только когда	abre la puerta, pero solo cuando el	abre a porta, mas só quando o	öffnet die Tür, aber nur wenn das	ouvre la porte, mais seulement quand l'	扉を開くが、ランナーの	문을 열지만 러너의
+({0} sn gerisi) basınca.	({0} s behind) steps on it.	（落后{0}秒）踩上时。	(отстающее на {0} с) наступит.	(con {0} s de retraso) la pisa.	({0} s atrás) pisa nela.	({0} s zurück) drauftritt.	({0} s de retard) marche dessus.	（{0}秒遅れ）が踏んだ時だけ。	({0}초 뒤)가 밟을 때만.
+Rehber'in göremediği bir	There's a	有一个向导看不到的	Есть	Hay un	Há um	Es gibt einen	Il y a un	ガイドが見えない	가이드가 못 보는
+KÖR NOKTA	BLIND SPOT	盲区	СЛЕПАЯ ЗОНА	PUNTO CIEGO	PONTO CEGO	TOTEN WINKEL	ANGLE MORT	死角	사각지대
+var. Orada sen anlat	the guide can't see. There, you tell them	。在那里由你描述	невидимая проводнику. Там рассказывай ты	que el guía no ve. Ahí cuentas tú	que o guia não vê. Lá, você conta	, den der Führer nicht sieht. Dort erzählst du	que le guide ne voit pas. Là, c'est toi qui racontes	がある。そこでは君が伝えて	가 있다. 거기선 네가 말해
+hangi tuzak sesini duyuyorsun?	which trap do you hear?	你听到了什么陷阱声？	какую ловушку ты слышишь?	¿qué trampa oyes?	que armadilha você ouve?	welche Falle hörst du?	quel piège entends-tu ?	どの罠の音が聞こえる？	어떤 함정 소리가 들려?
+Mor sisli bölge	Purple fog zone	紫色迷雾区	Фиолетовый туман	Zona de niebla morada	Zona de névoa roxa	Lila Nebelzone	Zone de brume violette	紫の霧の領域	보라색 안개 구역
+= KÖR NOKTA. İçini göremezsin, koşucunun duyduklarına güven!	= BLIND SPOT. You can't see inside — trust what the runner hears!	= 盲区。你看不到里面，相信跑者听到的！	= СЛЕПАЯ ЗОНА. Внутри не видно — верь слуху бегуна!	= PUNTO CIEGO. No ves dentro, ¡confía en lo que oye el corredor!	= PONTO CEGO. Não dá para ver dentro, confie no que o corredor ouve!	= TOTER WINKEL. Du siehst nicht hinein — vertrau dem Gehör des Läufers!	= ANGLE MORT. Tu ne vois pas dedans, fie-toi à ce qu'entend le coureur !	＝死角。中は見えない、ランナーの耳を信じろ！	= 사각지대. 안이 안 보이니 러너가 듣는 걸 믿어!
+de fenerin söner.	your lantern goes out.	里提灯会熄灭。	фонарь гаснет.	tu farol se apaga.	sua lanterna apaga.	geht deine Laterne aus.	ta lanterne s'éteint.	ではランタンが消える。	에서는 랜턴이 꺼진다.
+ile ışık kristali bırak, Rehber'in oklarına güven.	drops a light crystal; trust the guide's arrows.	放下光之水晶，相信向导的箭头。	— кристалл света; верь стрелкам проводника.	suelta un cristal de luz; confía en las flechas del guía.	solte um cristal de luz; confie nas setas do guia.	setzt einen Lichtkristall; vertrau den Pfeilen des Führers.	pose un cristal de lumière ; fie-toi aux flèches du guide.	で光のクリスタルを置き、ガイドの矢印を信じろ。	로 빛 크리스탈을 놓고, 가이드의 화살표를 믿어.
+Kesik mor çerçeve	Dashed purple frame	紫色虚线框	Пунктирная фиолетовая рамка	Marco morado discontinuo	Moldura roxa tracejada	Gestrichelter lila Rahmen	Cadre violet pointillé	紫の破線枠	보라색 점선 테두리
+= KARANLIK BÖLGE. Koşucu orada hiçbir şey görmez, adım adım yönlendir.	= DARK ZONE. The runner sees nothing there, guide step by step.	= 黑暗区域。跑者在那里什么都看不见，一步步指引。	= ТЁМНАЯ ЗОНА. Бегун там ничего не видит — веди шаг за шагом.	= ZONA OSCURA. El corredor no ve nada, guíalo paso a paso.	= ZONA ESCURA. O corredor não vê nada, guie passo a passo.	= DUNKELZONE. Der Läufer sieht dort nichts, führe Schritt für Schritt.	= ZONE SOMBRE. Le coureur n'y voit rien, guide-le pas à pas.	＝暗黒地帯。ランナーは何も見えない、一歩ずつ誘導。	= 어둠 지대. 러너는 아무것도 못 보니 한 걸음씩 안내해.
+Rehber'in gördüğü gelecek arada bir	The future the guide sees sometimes	向导看到的未来偶尔会	Будущее, которое видит проводник, иногда	El futuro que ve el guía a veces se	O futuro que o guia vê às vezes	Die Zukunft des Führers	Le futur vu par le guide parfois	ガイドが見る未来は時々	가이드가 보는 미래는 가끔
+KIRILIYOR	FRACTURES	破裂	ЛОМАЕТСЯ	FRACTURA	SE PARTE	BRICHT manchmal	SE FRACTURE	割れる	깨진다
+. O anlarda Rehber'e kör güvenme!	. Don't trust the guide blindly then!	。那时不要盲信向导！	. Тогда не верь проводнику слепо!	. ¡Entonces no confíes ciegamente en el guía!	. Nesses momentos não confie cegamente no guia!	. Dann vertrau dem Führer nicht blind!	. À ces moments, ne fais pas confiance aveuglément !	。その時はガイドを盲信するな！	. 그때는 가이드를 맹신하지 마!
+Ekran titreyip morarırsa	If the screen shakes and turns purple	如果屏幕抖动变紫	Если экран дрожит и фиолетовеет	Si la pantalla tiembla y se vuelve morada	Se a tela tremer e ficar roxa	Wenn der Bildschirm zittert und lila wird	Si l'écran tremble et devient violet	画面が揺れて紫になったら	화면이 흔들리고 보라색이 되면
+bazı tuzaklar yalan söylüyor, bekle!	some traps are lying, wait!	有些陷阱在说谎，等一下！	некоторые ловушки лгут, жди!	algunas trampas mienten, ¡espera!	algumas armadilhas mentem, espere!	manche Fallen lügen, warte!	certains pièges mentent, attends !	罠が嘘をついている、待て！	일부 함정이 거짓말 중, 기다려!
+inip kalkar. Açılınca kısa yol olur, kapanırken içinde kalma!	rise and fall. Open, it's a shortcut — don't get caught inside!	会升降。打开时是捷径，关闭时别留在里面！	поднимаются и опускаются. Открытые — короткий путь, не застрянь внутри!	suben y bajan. Abiertos son atajos, ¡no te quedes dentro!	sobem e descem. Abertas são atalhos, não fique dentro!	heben und senken sich. Offen eine Abkürzung — bleib nicht drin!	montent et descendent. Ouverts, raccourci — ne reste pas dedans !	上下する。開けば近道、閉じる時は中にいるな！	오르내린다. 열리면 지름길, 닫힐 때 안에 있지 마!
+inip kalkar, sen {0} sn önceden görürsün. Kısa yolu zamanla!	rise and fall; you see it {0} s early. Time the shortcut!	会升降，你提前{0}秒看到。把握捷径时机！	поднимаются и опускаются, ты видишь за {0} с. Рассчитай время!	suben y bajan; lo ves {0} s antes. ¡Calcula el atajo!	sobem e descem; você vê {0} s antes. Cronometre o atalho!	heben und senken sich; du siehst es {0} s vorher. Timing!	montent et descendent ; tu le vois {0} s avant. Synchronise le raccourci !	上下し、{0}秒前に分かる。近道のタイミングを計れ！	오르내리며 {0}초 먼저 보인다. 지름길 타이밍을 맞춰!
+ZAMAN ÇAPASI bırak, ölürsen orada dirilirsin (zaman ileri atlar).	drop a TIME ANCHOR; if you die you respawn there (time jumps ahead).	放下时间锚，死后在那里复活（时间前跳）。	— ЯКОРЬ ВРЕМЕНИ: умрёшь — возродишься там (время прыгнет).	suelta un ANCLA TEMPORAL; si mueres reapareces ahí (el tiempo salta).	solte uma ÂNCORA TEMPORAL; se morrer renasce lá (o tempo pula).	setze einen ZEITANKER; stirbst du, startest du dort (Zeit springt).	pose une ANCRE TEMPORELLE ; si tu meurs tu renais là (le temps saute).	でタイムアンカー設置、死ぬとそこで復活（時間が進む）。	로 시간 앵커 설치, 죽으면 거기서 부활 (시간이 뜀).
+ışık kristali.	light crystal.	光之水晶。	кристалл света.	cristal de luz.	cristal de luz.	Lichtkristall.	cristal de lumière.	光のクリスタル。	빛 크리스탈.
+Her yardım	Every help costs	每次帮助消耗	Любая помощь тратит	Cada ayuda gasta	Toda ajuda gasta	Jede Hilfe kostet	Chaque aide coûte	補助には	모든 도움은
+ENERJİ	ENERGY	能量	ЭНЕРГИЮ	ENERGÍA	ENERGIA	ENERGIE	ÉNERGIE	エネルギー	에너지
+SAĞ TIK	RIGHT-CLICK	右键	ПРАВЫЙ КЛИК	CLIC DERECHO	CLIQUE DIREITO	RECHTSKLICK	CLIC DROIT	右クリック	우클릭
+bir tuzağı gördüğün andan itibaren DONDURUR.	FREEZES a trap from the moment you see.	从你看到的时刻起冻结陷阱。	ЗАМОРАЖИВАЕТ ловушку с видимого момента.	CONGELA una trampa desde el momento que ves.	CONGELA uma armadilha a partir do momento visto.	FRIERT eine Falle ab dem gesehenen Moment EIN.	GÈLE un piège dès le moment que tu vois.	見ている時点から罠を凍結する。	보이는 순간부터 함정을 얼린다.
+Rehber'den şüphelenirsen	If you suspect the guide,	如果你怀疑向导，	Подозреваешь проводника —	Si sospechas del guía,	Se suspeitar do guia,	Misstraust du dem Führer,	Si tu soupçonnes le guide,	ガイドを疑ったら	가이드가 의심되면
+ile SUÇLA. Haklıysan +{0}, haksızsan −{0}!	to ACCUSE. Right: +{0}, wrong: −{0}!	进行指控。对了+{0}，错了−{0}！	— ОБВИНИ. Прав: +{0}, неправ: −{0}!	para ACUSAR. Si aciertas +{0}, si no −{0}.	para ACUSAR. Certo: +{0}, errado: −{0}!	zum BESCHULDIGEN. Richtig +{0}, falsch −{0}!	pour ACCUSER. Juste : +{0}, faux : −{0} !	で告発。正解+{0}、外れ−{0}！	로 고발. 맞으면 +{0}, 틀리면 −{0}!
+ile bir kez SAHTE işaret koyabilirsin. Dikkat	to place a FAKE mark once. Careful:	可放置一次假标记。注意	— один раз ЛОЖНАЯ метка. Внимание:	para poner una marca FALSA una vez. Ojo:	para colocar uma marca FALSA uma vez. Atenção:	für einmal eine FALSCHE Markierung. Achtung:	pour poser une FAUSSE marque une fois. Attention :	で一度だけ偽マーク。注意	로 한 번 가짜 표시. 주의
+biraz farklı titrer.	it flickers a bit differently.	它闪烁略有不同。	она мерцает чуть иначе.	parpadea un poco distinto.	ela pisca um pouco diferente.	sie flackert etwas anders.	elle scintille un peu différemment.	少し違う揺れ方をする。	조금 다르게 깜빡인다.
+Rehber'in önsezisi kısaldı, artık daha az ileriyi görüyor. Daha dikkatli koş!	The guide's foresight got shorter — they see less ahead now. Run more carefully!	向导的预知变短了，看到的未来更少。小心跑！	Предчувствие проводника сократилось. Беги осторожнее!	La previsión del guía se acortó, ve menos adelante. ¡Corre con más cuidado!	O pressentimento do guia encurtou. Corra com mais cuidado!	Die Vorahnung des Führers ist kürzer. Lauf vorsichtiger!	La prémonition du guide a raccourci. Cours plus prudemment !	ガイドの予知が短くなった。もっと慎重に走れ！	가이드의 예감이 짧아졌다. 더 조심히 달려!
+Önsezin kısaldı	Your foresight got shorter	你的预知变短了	Предчувствие сократилось	Tu previsión se acortó	Seu pressentimento encurtou	Deine Vorahnung ist kürzer	Ta prémonition a raccourci	予知が短くなった	예감이 짧아졌다
+artık	now you see	现在你只能看到	теперь ты видишь	ahora ves	agora você vê	jetzt siehst du	tu vois maintenant	今は	이제
+ileriyi görüyorsun.	ahead.	后的未来。	вперёд.	adelante.	à frente.	voraus.	d'avance.	先を見ている。	앞을 본다.
+İPUCU {0}/{0}	TIP {0}/{0}	提示 {0}/{0}	СОВЕТ {0}/{0}	CONSEJO {0}/{0}	DICA {0}/{0}	TIPP {0}/{0}	ASTUCE {0}/{0}	ヒント {0}/{0}	팁 {0}/{0}
+FENER PİLİ	LANTERN BATTERY	提灯电量	БАТАРЕЯ ФОНАРЯ	PILA DEL FAROL	PILHA DA LANTERNA	LATERNENBATTERIE	PILE DE LANTERNE	ランタン電池	랜턴 배터리
+ANAHTAR	KEY	钥匙	КЛЮЧ	LLAVE	CHAVE	SCHLÜSSEL	CLÉ	鍵	열쇠
+ALINDI	TAKEN	已获得	ВЗЯТ	OBTENIDA	PEGA	ERHALTEN	PRISE	入手	획득
+YOK	NONE	无	НЕТ	NO	NÃO	NEIN	AUCUNE	なし	없음
+{0} HAK	{0} LEFT	剩{0}次	ОСТАЛОСЬ {0}	QUEDAN {0}	RESTAM {0}	{0} ÜBRIG	{0} RESTANT(S)	残り{0}	{0}회 남음
+KULLANILDI	USED	已使用	ИСПОЛЬЗОВАН	USADO	USADO	BENUTZT	UTILISÉ	使用済み	사용됨
+ZAMAN ÇAPASI	TIME ANCHOR	时间锚	ЯКОРЬ ВРЕМЕНИ	ANCLA TEMPORAL	ÂNCORA TEMPORAL	ZEITANKER	ANCRE TEMPORELLE	タイムアンカー	시간 앵커
+BIRAKILDI	PLACED	已放置	УСТАНОВЛЕН	COLOCADA	COLOCADA	GESETZT	POSÉE	設置済み	설치됨
+IŞIK KRİSTALİ	LIGHT CRYSTAL	光之水晶	КРИСТАЛЛ СВЕТА	CRISTAL DE LUZ	CRISTAL DE LUZ	LICHTKRISTALL	CRISTAL DE LUMIÈRE	光のクリスタル	빛 크리스탈
+{0} KALDI	{0} LEFT	剩{0}	ОСТАЛОСЬ {0}	QUEDAN {0}	RESTAM {0}	{0} ÜBRIG	{0} RESTANT(S)	残り{0}	{0}개 남음
+SUÇLA	ACCUSE	指控	ОБВИНИТЬ	ACUSAR	ACUSAR	BESCHULDIGEN	ACCUSER	告発	고발
+HAKLIYDIN	YOU WERE RIGHT	你是对的	ТЫ БЫЛ ПРАВ	TENÍAS RAZÓN	VOCÊ ACERTOU	DU HATTEST RECHT	TU AVAIS RAISON	正解だった	네가 옳았다
+HAKSIZDIN	YOU WERE WRONG	你错了	ТЫ ОШИБСЯ	TE EQUIVOCASTE	VOCÊ ERROU	DU LAGST FALSCH	TU AVAIS TORT	外れだった	네가 틀렸다
+fener çalışmıyor	lantern out	提灯失效	фонарь не работает	farol apagado	lanterna apagada	Laterne aus	lanterne éteinte	ランタン不可	랜턴 꺼짐
+İŞARET	MARK	标记	МЕТКА	MARCA	MARCA	MARKIERUNG	MARQUE	マーク	표시
+{0} ENERJİ	{0} ENERGY	{0} 能量	{0} ЭНЕРГИИ	{0} ENERGÍA	{0} ENERGIA	{0} ENERGIE	{0} ÉNERGIE	エネルギー {0}	에너지 {0}
+ENERJİ {0}	ENERGY {0}	能量 {0}	ЭНЕРГИЯ {0}	ENERGÍA {0}	ENERGIA {0}	ENERGIE {0}	ÉNERGIE {0}	エネルギー {0}	에너지 {0}
+YOL ÇİZ	DRAW PATH	画路线	НАРИСОВАТЬ ПУТЬ	DIBUJAR CAMINO	DESENHAR CAMINHO	WEG ZEICHNEN	TRACER CHEMIN	道を描く	길 그리기
+(sürükle)	(drag)	（拖动）	(тяни)	(arrastrar)	(arrastar)	(ziehen)	(glisser)	（ドラッグ）	(드래그)
+TUZAK DONDUR	FREEZE TRAP	冻结陷阱	ЗАМОРОЗИТЬ ЛОВУШКУ	CONGELAR TRAMPA	CONGELAR ARMADILHA	FALLE EINFRIEREN	GELER PIÈGE	罠を凍結	함정 얼리기
+SAHTE İŞARET	FAKE MARK	假标记	ЛОЖНАЯ МЕТКА	MARCA FALSA	MARCA FALSA	FALSCHE MARKIERUNG	FAUSSE MARQUE	偽マーク	가짜 표시
+bazı tuzaklar yalan söylüyor	some traps are lying	有些陷阱在说谎	некоторые ловушки лгут	algunas trampas mienten	algumas armadilhas mentem	manche Fallen lügen	certains pièges mentent	罠が嘘をついている	일부 함정이 거짓말 중
+işaret {0}	mark {0}	标记 {0}	метка {0}	marca {0}	marca {0}	Markierung {0}	marque {0}	マーク {0}	표시 {0}
+yol {0}	path {0}	路线 {0}	путь {0}	camino {0}	caminho {0}	Weg {0}	chemin {0}	道 {0}	길 {0}
+sinyal {0}	signal {0}	信号 {0}	сигнал {0}	señal {0}	sinal {0}	Signal {0}	signal {0}	合図 {0}	신호 {0}
+dondur {0}	freeze {0}	冻结 {0}	заморозка {0}	congelar {0}	congelar {0}	einfrieren {0}	geler {0}	凍結 {0}	얼리기 {0}
+Rehberin bu tur hain olabilir. Güvenecek misin?	Your guide might be a traitor this round. Will you trust them?	你的向导本回合可能是叛徒。你会信任吗？	Проводник в этом раунде может быть предателем. Доверишься?	Tu guía podría ser traidor esta ronda. ¿Confiarás?	Seu guia pode ser traidor nesta rodada. Vai confiar?	Dein Führer könnte diese Runde Verräter sein. Vertraust du ihm?	Ton guide est peut-être traître cette manche. Lui feras-tu confiance ?	今回ガイドは裏切り者かも。信じる？	이번 라운드 가이드는 배신자일 수도. 믿을 거야?
+GİZLİ GÖREV	SECRET MISSION	秘密任务	ТАЙНОЕ ЗАДАНИЕ	MISIÓN SECRETA	MISSÃO SECRETA	GEHEIMAUFTRAG	MISSION SECRÈTE	秘密任務	비밀 임무
+HAİNSİN!	YOU'RE THE TRAITOR!	你是叛徒！	ТЫ ПРЕДАТЕЛЬ!	¡ERES EL TRAIDOR!	VOCÊ É O TRAIDOR!	DU BIST DER VERRÄTER!	TU ES LE TRAÎTRE !	あなたは裏切り者！	넌 배신자다!
+Koşucuyu fark ettirmeden bir tuzağa düşür.	Lead the runner into a trap without being noticed.	不被察觉地让跑者中陷阱。	Незаметно заведи бегуна в ловушку.	Haz caer al corredor en una trampa sin que lo note.	Leve o corredor a uma armadilha sem ser notado.	Lass den Läufer unbemerkt in eine Falle laufen.	Mène le coureur dans un piège sans te faire remarquer.	気付かれずにランナーを罠にかけろ。	들키지 않게 러너를 함정에 빠뜨려.
+GÖREV	MISSION	任务	ЗАДАНИЕ	MISIÓN	MISSÃO	AUFTRAG	MISSION	任務	임무
+DÜRÜSTSÜN.	YOU'RE HONEST.	你是诚实的。	ТЫ ЧЕСТЕН.	ERES HONESTO.	VOCÊ É HONESTO.	DU BIST EHRLICH.	TU ES HONNÊTE.	あなたは正直者。	넌 정직하다.
+Koşucuyu çıkışa ulaştır, sen de +{0} al.	Get the runner to the exit and earn +{0}.	带跑者到出口，你也得+{0}。	Доведи бегуна до выхода и получи +{0}.	Lleva al corredor a la salida y gana +{0}.	Leve o corredor à saída e ganhe +{0}.	Bring den Läufer zum Ausgang und erhalte +{0}.	Mène le coureur à la sortie et gagne +{0}.	ランナーを出口へ導けば+{0}。	러너를 출구로 데려가면 +{0}.
+SUÇLAMA	ACCUSATION	指控	ОБВИНЕНИЕ	ACUSACIÓN	ACUSAÇÃO	ANSCHULDIGUNG	ACCUSATION	告発	고발
+HAKLI	CORRECT	正确	ВЕРНО	CORRECTA	CORRETA	RICHTIG	JUSTE	正解	정답
+HAKSIZ	WRONG	错误	НЕВЕРНО	INCORRECTA	ERRADA	FALSCH	FAUSSE	外れ	오답
+NetworkManager bulunamadı! Üst menüden	NetworkManager not found! From the top menu run	未找到NetworkManager！请从顶部菜单运行	NetworkManager не найден! В верхнем меню выбери	¡No se encontró NetworkManager! En el menú superior usa	NetworkManager não encontrado! No menu superior use	NetworkManager nicht gefunden! Im oberen Menü	NetworkManager introuvable ! Dans le menu du haut, lance	NetworkManagerが見つかりません！上部メニューから	NetworkManager를 찾을 수 없음! 상단 메뉴에서
+Online oda kuruluyor...	Creating online room...	正在创建在线房间...	Создаём онлайн-комнату...	Creando sala online...	Criando sala online...	Online-Raum wird erstellt...	Création du salon en ligne...	オンラインルーム作成中...	온라인 방 만드는 중...
+Oda kurulamadı	Couldn't create room	无法创建房间	Не удалось создать комнату	No se pudo crear la sala	Não foi possível criar a sala	Raum konnte nicht erstellt werden	Impossible de créer le salon	ルームを作成できません	방을 만들 수 없음
+Önce arkadaşının oda kodunu yaz.	Enter your friend's room code first.	请先输入好友的房间码。	Сначала введи код комнаты друга.	Primero escribe el código de sala de tu amigo.	Primeiro digite o código da sala do amigo.	Gib zuerst den Raumcode deines Freundes ein.	Saisis d'abord le code de salon de ton ami.	まずフレンドのルームコードを入力。	먼저 친구의 방 코드를 입력해.
+{s} odasına bağlanılıyor...	Joining room {s}...	正在加入房间 {s}...	Подключение к комнате {s}...	Uniéndose a la sala {s}...	Entrando na sala {s}...	Verbinde mit Raum {s}...	Connexion au salon {s}...	ルーム {s} に接続中...	{s} 방에 접속 중...
+Odaya girilemedi. Kod doğru mu?	Couldn't join. Is the code correct?	无法加入。房间码对吗？	Не удалось войти. Код верный?	No se pudo entrar. ¿El código es correcto?	Não deu para entrar. O código está certo?	Beitritt fehlgeschlagen. Stimmt der Code?	Impossible de rejoindre. Le code est-il bon ?	参加できません。コードは正しい？	입장 실패. 코드가 맞아?
+Oyun kurulamadı. {0} portunu başka bir program kullanıyor olabilir.	Couldn't host. Another program may be using port {0}.	无法创建游戏。端口{0}可能被其他程序占用。	Не удалось создать игру. Порт {0} может быть занят.	No se pudo crear la partida. Otro programa puede usar el puerto {0}.	Não foi possível hospedar. Outro programa pode usar a porta {0}.	Hosten fehlgeschlagen. Port {0} wird evtl. benutzt.	Impossible d'héberger. Le port {0} est peut-être utilisé.	ホストできません。ポート{0}が使用中かも。	호스트 실패. {0} 포트를 다른 프로그램이 쓰는 중일 수 있음.
+{s} adresine bağlanılıyor...	Connecting to {s}...	正在连接 {s}...	Подключение к {s}...	Conectando a {s}...	Conectando a {s}...	Verbinde mit {s}...	Connexion à {s}...	{s} に接続中...	{s}에 연결 중...
+Bağlantı başlatılamadı.	Couldn't start connection.	无法开始连接。	Не удалось начать подключение.	No se pudo iniciar la conexión.	Não foi possível iniciar a conexão.	Verbindung konnte nicht gestartet werden.	Impossible de lancer la connexion.	接続を開始できません。	연결을 시작할 수 없음.
+Nasıl oynanır	How to play	玩法	Как играть	Cómo jugar	Como jogar	Spielanleitung	Comment jouer	遊び方	플레이 방법
+ARKADAKİ HARİTA	MAP BEHIND	背景地图	КАРТА НА ФОНЕ	MAPA DE FONDO	MAPA AO FUNDO	KARTE IM HINTERGRUND	CARTE EN FOND	背景のマップ	배경 지도
+Menüye dönülüyor...	Returning to menu...	正在返回菜单...	Возврат в меню...	Volviendo al menú...	Voltando ao menu...	Zurück zum Menü...	Retour au menu...	メニューに戻ります...	메뉴로 돌아가는 중...
+Bağlanılıyor...	Connecting...	连接中...	Подключение...	Conectando...	Conectando...	Verbinde...	Connexion...	接続中...	연결 중...
+OYUNCULAR	PLAYERS	玩家	ИГРОКИ	JUGADORES	JOGADORES	SPIELER	JOUEURS	プレイヤー	플레이어
+arkadaşın bekleniyor...	waiting for your friend...	等待好友...	ждём друга...	esperando a tu amigo...	esperando seu amigo...	warte auf deinen Freund...	en attente de ton ami...	フレンド待ち...	친구 기다리는 중...
+ODA KODU	ROOM CODE	房间码	КОД КОМНАТЫ	CÓDIGO DE SALA	CÓDIGO DA SALA	RAUMCODE	CODE DU SALON	ルームコード	방 코드
+Arkadaşın bu kodu yazıp KATIL'a bassın	Your friend types this code and presses JOIN	好友输入此码并点击加入	Друг вводит код и жмёт ВОЙТИ	Tu amigo escribe este código y pulsa UNIRSE	Seu amigo digita este código e aperta ENTRAR	Dein Freund gibt den Code ein und drückt BEITRETEN	Ton ami tape ce code et appuie sur REJOINDRE	フレンドがこのコードを入力して参加を押す	친구가 이 코드를 입력하고 참가를 누르면 돼
+IP ADRESİN	YOUR IP ADDRESS	你的IP地址	ТВОЙ IP-АДРЕС	TU DIRECCIÓN IP	SEU ENDEREÇO IP	DEINE IP-ADRESSE	TON ADRESSE IP	あなたのIP	내 IP 주소
+Arkadaşın bu adresi yazıp KATIL'a bassın (aynı ağ)	Your friend types this address and presses JOIN (same network)	好友输入此地址并点击加入（同一网络）	Друг вводит адрес и жмёт ВОЙТИ (одна сеть)	Tu amigo escribe esta dirección y pulsa UNIRSE (misma red)	Seu amigo digita este endereço e aperta ENTRAR (mesma rede)	Dein Freund gibt die Adresse ein und drückt BEITRETEN (gleiches Netz)	Ton ami tape cette adresse et appuie sur REJOINDRE (même réseau)	フレンドがこのアドレスを入力して参加（同じネットワーク）	친구가 이 주소를 입력하고 참가 (같은 네트워크)
+Host'a bağlandın!	Connected to host!	已连接到主机！	Подключено к хосту!	¡Conectado al anfitrión!	Conectado ao host!	Mit Host verbunden!	Connecté à l'hôte !	ホストに接続！	호스트에 연결됨!
+EĞİTİM	TUTORIAL	教程	ОБУЧЕНИЕ	TUTORIAL	TUTORIAL	TUTORIAL	TUTORIEL	チュートリアル	튜토리얼
+tek kişilik, adım adım oyunu öğreten bölüm.	solo, a step-by-step level that teaches the game.	单人，逐步教学关卡。	в одиночку, пошаговое обучение игре.	en solitario, un nivel que enseña paso a paso.	solo, uma fase que ensina passo a passo.	solo, ein Level, das das Spiel Schritt für Schritt erklärt.	solo, un niveau qui enseigne pas à pas.	ソロ、手順を追ってゲームを学ぶステージ。	1인용, 단계별로 게임을 배우는 스테이지.
+GÜNLÜK MEYDAN OKUMA	DAILY CHALLENGE	每日挑战	ЕЖЕДНЕВНОЕ ИСПЫТАНИЕ	DESAFÍO DIARIO	DESAFIO DIÁRIO	TÄGLICHE HERAUSFORDERUNG	DÉFI QUOTIDIEN	デイリーチャレンジ	일일 챌린지
+bugün herkese aynı harita. {s}	same map for everyone today. {s}	今天所有人同一张地图。{s}	сегодня у всех одна карта. {s}	hoy el mismo mapa para todos. {s}	hoje o mesmo mapa para todos. {s}	heute dieselbe Karte für alle. {s}	même carte pour tous aujourd'hui. {s}	今日は全員同じマップ。{s}	오늘은 모두 같은 지도. {s}
+bugün herkese aynı harita.	same map for everyone today.	今天所有人同一张地图。	сегодня у всех одна карта.	hoy el mismo mapa para todos.	hoje o mesmo mapa para todos.	heute dieselbe Karte für alle.	même carte pour tous aujourd'hui.	今日は全員同じマップ。	오늘은 모두 같은 지도.
+SUNUM MODU	PRESENTATION MODE	演示模式	РЕЖИМ ПРЕЗЕНТАЦИИ	MODO PRESENTACIÓN	MODO APRESENTAÇÃO	PRÄSENTATIONSMODUS	MODE PRÉSENTATION	プレゼンモード	발표 모드
+hocaya göstermek için.	for showing to the teacher.	用于给老师演示。	для показа преподавателю.	para mostrar al profesor.	para mostrar ao professor.	zum Vorführen für die Lehrkraft.	pour montrer au professeur.	先生に見せる用。	선생님께 보여주기용.
+Tek kişiyle	Starts with	单人即可	Начинается	Empieza con	Começa com	Startet mit	Démarre à	一人で	1인으로
+başlar, süre ve can yok, {0} bölüm. Katılan ikinci kişi (hoca)	one player, no timer or lives, {0} chapters. A second player (teacher)	开始，无时间和生命限制，共{0}章。第二位加入者（老师）	с одним игроком, без таймера и жизней, {0} глав. Второй (преподаватель)	un jugador, sin tiempo ni vidas, {0} capítulos. El segundo (profesor)	um jogador, sem tempo nem vidas, {0} capítulos. O segundo (professor)	einem Spieler, ohne Zeit und Leben, {0} Kapitel. Ein zweiter (Lehrkraft)	un joueur, sans chrono ni vies, {0} chapitres. Le second (professeur)	開始、時間と残機なし、{0}章。2人目（先生）は	시작, 시간·목숨 없음, {0}개 장. 두 번째 참가자(선생님)는
+serbest kamerayla	with a free camera	用自由镜头	со свободной камерой	con cámara libre	com câmera livre	mit freier Kamera	avec une caméra libre	フリーカメラで	자유 카메라로
+ölümsüz	immortal	不死	бессмертие	inmortal	imortal	unsterblich	immortel	不死	무적
+ikili görüntü	dual view	双视图	двойной вид	vista doble	visão dupla	Doppelansicht	double vue	二画面	이중 화면
+bölüm	chapter	章节	глава	capítulo	capítulo	Kapitel	chapitre	章	장
+baştan	restart	重来	заново	reiniciar	reiniciar	neu starten	recommencer	最初から	처음부터
+rol değiştir	swap roles	交换角色	смена ролей	cambiar rol	trocar papel	Rollen tauschen	changer de rôle	役割交代	역할 교체
+İkiniz bir takımsınız. Rehber haritayı {0} saniye İLERİDEN görür, koşucu karanlıkta koşar.	You're a team. The guide sees the map {0} SECONDS AHEAD; the runner runs in the dark.	你们是一队。向导看到{0}秒后的地图，跑者在黑暗中奔跑。	Вы — команда. Проводник видит карту на {0} С ВПЕРЁД, бегун бежит во тьме.	Sois un equipo. El guía ve el mapa {0} SEGUNDOS ADELANTADO; el corredor corre a oscuras.	Vocês são um time. O guia vê o mapa {0} SEGUNDOS À FRENTE; o corredor corre no escuro.	Ihr seid ein Team. Der Führer sieht die Karte {0} SEKUNDEN VORAUS, der Läufer rennt im Dunkeln.	Vous êtes une équipe. Le guide voit la carte avec {0} SECONDES D'AVANCE ; le coureur court dans le noir.	二人はチーム。ガイドは{0}秒先のマップを見て、ランナーは暗闇を走る。	둘은 한 팀. 가이드는 {0}초 앞선 지도를 보고, 러너는 어둠 속을 달린다.
+Çıkışa ulaşınca seviye atlarsınız ve roller değişir. {0} canınız var.	Reach the exit to level up and swap roles. You have {0} lives.	到达出口即升级并交换角色。你们有{0}条命。	Дойдёте до выхода — новый уровень и смена ролей. У вас {0} жизни.	Al llegar a la salida subís de nivel y cambiáis roles. Tenéis {0} vidas.	Ao chegar à saída, sobem de nível e trocam papéis. Vocês têm {0} vidas.	Am Ausgang steigt ihr auf und tauscht Rollen. Ihr habt {0} Leben.	À la sortie, vous montez de niveau et échangez les rôles. Vous avez {0} vies.	出口でレベルアップし役割交代。残機は{0}。	출구에 도달하면 레벨 업, 역할 교체. 목숨은 {0}개.
+{0} tur, puanla. Bazı turlarda Rehber'e gizlice	{0} rounds, with points. In some rounds the guide secretly gets the	{0}回合，计分。某些回合向导会秘密获得	{0} раундов, на очки. Иногда проводнику тайно дают	{0} rondas con puntos. En algunas, el guía recibe en secreto la	{0} rodadas, com pontos. Em algumas, o guia recebe em segredo a	{0} Runden mit Punkten. Manchmal bekommt der Führer heimlich den	{0} manches, aux points. Parfois le guide reçoit en secret la	{0}ラウンド、得点制。時々ガイドに秘密で	{0}라운드, 점수제. 일부 라운드에서 가이드는 몰래
+HAİN	TRAITOR	叛徒	ПРЕДАТЕЛЬ	TRAIDOR	TRAIDOR	VERRÄTER	TRAÎTRE	裏切り者	배신자
+görevi verilir	mission	任务	задание	misión	missão	Auftrag	mission	任務が与えられる	임무를 받는다
+koşucuyu tuzağa düşürmek!	trap the runner!	让跑者中陷阱！	заманить бегуна в ловушку!	¡hacer caer al corredor!	levar o corredor à armadilha!	den Läufer in die Falle locken!	piéger le coureur !	ランナーを罠にかけること！	러너를 함정에 빠뜨리기!
+Koşucu çıkarsa +{0}, dürüst Rehber +{0}. Hain Rehber koşucuyu öldürürse +{0}. Koşucu	Runner escapes +{0}, honest guide +{0}. Traitor kills the runner +{0}. Runner:	跑者逃脱+{0}，诚实向导+{0}。叛徒害死跑者+{0}。跑者	Бегун вышел +{0}, честный проводник +{0}. Предатель убил бегуна +{0}. Бегун,	Si el corredor sale +{0}, guía honesto +{0}. Si el traidor lo mata +{0}. Corredor:	Corredor escapa +{0}, guia honesto +{0}. Traidor mata o corredor +{0}. Corredor:	Läufer entkommt +{0}, ehrlicher Führer +{0}. Verräter tötet Läufer +{0}. Läufer:	Coureur sorti +{0}, guide honnête +{0}. Traître qui tue le coureur +{0}. Coureur :	ランナー脱出+{0}、正直なガイド+{0}。裏切り者がランナーを倒せば+{0}。ランナーよ	러너 탈출 +{0}, 정직한 가이드 +{0}. 배신자가 러너를 죽이면 +{0}. 러너,
+rehberine güvenecek misin?	will you trust your guide?	你会信任向导吗？	доверишься проводнику?	¿confiarás en tu guía?	vai confiar no seu guia?	vertraust du deinem Führer?	feras-tu confiance à ton guide ?	ガイドを信じる？	가이드를 믿을 거야?
+KARAKTER	CHARACTER	角色	ПЕРСОНАЖ	PERSONAJE	PERSONAGEM	CHARAKTER	PERSONNAGE	キャラクター	캐릭터
+ARKADAŞ	FRIEND	好友	ДРУГ	AMIGO	AMIGO	FREUND	AMI	フレンド	친구
+İLK KOŞUCU	FIRST RUNNER	首位跑者	ПЕРВЫЙ БЕГУН	PRIMER CORREDOR	PRIMEIRO CORREDOR	ERSTER LÄUFER	PREMIER COUREUR	最初のランナー	첫 러너
+HAZIRSIN	YOU'RE READY	你已准备	ТЫ ГОТОВ	ESTÁS LISTO	VOCÊ ESTÁ PRONTO	DU BIST BEREIT	TU ES PRÊT	準備完了	준비 완료
+Tek kişiyle başlar. BAŞLAT'a bas.	Starts solo. Press START.	单人开始。点击开始。	Начинается в одиночку. Жми СТАРТ.	Empieza en solitario. Pulsa EMPEZAR.	Começa solo. Aperte INICIAR.	Startet solo. Drücke STARTEN.	Démarre en solo. Appuie sur LANCER.	ソロで開始。スタートを押して。	혼자 시작. 시작을 눌러.
+Host başlatacak...	The host will start...	主机将开始...	Хост начнёт...	El anfitrión empezará...	O host vai iniciar...	Der Host startet...	L'hôte va lancer...	ホストが開始します...	호스트가 시작할 거야...
+Sunum modu tek kişiyle de başlar. BAŞLAT'a bas.	Presentation mode can start solo. Press START.	演示模式单人也能开始。点击开始。	Режим презентации можно начать одному. Жми СТАРТ.	El modo presentación también empieza en solitario. Pulsa EMPEZAR.	O modo apresentação também começa solo. Aperte INICIAR.	Der Präsentationsmodus startet auch solo. Drücke STARTEN.	Le mode présentation démarre aussi en solo. Appuie sur LANCER.	プレゼンモードは一人でも開始可。スタートを押して。	발표 모드는 혼자서도 시작돼. 시작을 눌러.
+Sen İZLEYİCİSİN	You're the SPECTATOR	你是观众	Ты ЗРИТЕЛЬ	Eres el ESPECTADOR	Você é o ESPECTADOR	Du bist ZUSCHAUER	Tu es SPECTATEUR	あなたは観戦者	넌 관전자
+serbest kamerayla gezeceksin. Host başlatacak...	you'll roam with a free camera. The host will start...	你将用自由镜头游览。主机将开始...	будешь летать свободной камерой. Хост начнёт...	recorrerás con cámara libre. El anfitrión empezará...	vai explorar com câmera livre. O host vai iniciar...	du bewegst dich mit freier Kamera. Der Host startet...	tu te déplaceras en caméra libre. L'hôte va lancer...	フリーカメラで見て回れます。ホストが開始します...	자유 카메라로 돌아다닌다. 호스트가 시작할 거야...
+Başlatmak için {0} oyuncu gerekli.	{0} players needed to start.	需要{0}名玩家才能开始。	Для старта нужно {0} игрока.	Se necesitan {0} jugadores para empezar.	São necessários {0} jogadores para iniciar.	Zum Starten werden {0} Spieler benötigt.	Il faut {0} joueurs pour lancer.	開始には{0}人必要。	시작하려면 {0}명이 필요해.
+Arkadaşın hazır!	Your friend is ready!	好友已准备！	Друг готов!	¡Tu amigo está listo!	Seu amigo está pronto!	Dein Freund ist bereit!	Ton ami est prêt !	フレンド準備OK！	친구 준비 완료!
+BAŞLAT'a basabilirsin.	You can press START.	你可以点击开始。	Можно жать СТАРТ.	Puedes pulsar EMPEZAR.	Pode apertar INICIAR.	Du kannst STARTEN drücken.	Tu peux appuyer sur LANCER.	スタートを押せます。	시작을 눌러도 돼.
+Arkadaşının HAZIRIM'a basması bekleniyor...	Waiting for your friend to press I'M READY...	等待好友点击我准备好了...	Ждём, пока друг нажмёт Я ГОТОВ...	Esperando a que tu amigo pulse ESTOY LISTO...	Esperando seu amigo apertar ESTOU PRONTO...	Warte, bis dein Freund ICH BIN BEREIT drückt...	En attente que ton ami appuie sur JE SUIS PRÊT...	フレンドの準備完了待ち...	친구가 준비 완료를 누르길 기다리는 중...
+Hazırsın! Host'un başlatması bekleniyor...	You're ready! Waiting for the host to start...	你已准备！等待主机开始...	Ты готов! Ждём старта хоста...	¡Listo! Esperando a que el anfitrión empiece...	Pronto! Esperando o host iniciar...	Bereit! Warte auf den Host...	Prêt ! En attente de l'hôte...	準備完了！ホストの開始待ち...	준비 완료! 호스트 시작 대기 중...
+Hazır olunca HAZIRIM'a bas.	Press I'M READY when you're ready.	准备好后点击我准备好了。	Когда будешь готов, жми Я ГОТОВ.	Pulsa ESTOY LISTO cuando lo estés.	Aperte ESTOU PRONTO quando estiver.	Drücke ICH BIN BEREIT, wenn du so weit bist.	Appuie sur JE SUIS PRÊT quand tu l'es.	準備ができたら準備完了を押して。	준비되면 준비 완료를 눌러.
+İZLEYİCİ	SPECTATOR	观众	ЗРИТЕЛЬ	ESPECTADOR	ESPECTADOR	ZUSCHAUER	SPECTATEUR	観戦者	관전자
+KOŞUCU	RUNNER	跑者	БЕГУН	CORREDOR	CORREDOR	LÄUFER	COUREUR	ランナー	러너
+REHBER	GUIDE	向导	ПРОВОДНИК	GUÍA	GUIA	FÜHRER	GUIDE	ガイド	가이드
+REHBER + KOŞUCU	GUIDE + RUNNER	向导 + 跑者	ПРОВОДНИК + БЕГУН	GUÍA + CORREDOR	GUIA + CORREDOR	FÜHRER + LÄUFER	GUIDE + COUREUR	ガイド＋ランナー	가이드 + 러너
+Serbest kamerayla labirentte dolaş. Sağdaki haritada tuzaklar ŞİMDİKİ hâliyle görünür.	Roam the maze with a free camera. The right map shows traps as they are NOW.	用自由镜头游览迷宫。右侧地图显示陷阱的当前状态。	Летай по лабиринту. Карта справа показывает ловушки СЕЙЧАС.	Recorre el laberinto con cámara libre. El mapa derecho muestra las trampas AHORA.	Explore o labirinto com câmera livre. O mapa à direita mostra as armadilhas AGORA.	Erkunde das Labyrinth mit freier Kamera. Die Karte rechts zeigt Fallen JETZT.	Explore le labyrinthe en caméra libre. La carte de droite montre les pièges MAINTENANT.	フリーカメラで迷宮を巡ろう。右のマップは罠の現在の状態。	자유 카메라로 미로를 돌아봐. 오른쪽 지도는 함정의 현재 상태.
+Sadece fenerinin aydınlattığını görüyorsun. Tuzaklar sana görünmez!	You only see what your lantern lights. Traps are invisible to you!	你只能看到提灯照亮的地方。陷阱对你不可见！	Ты видишь лишь то, что освещает фонарь. Ловушки невидимы!	Solo ves lo que ilumina tu farol. ¡Las trampas son invisibles!	Você só vê o que a lanterna ilumina. As armadilhas são invisíveis!	Du siehst nur, was die Laterne erhellt. Fallen sind unsichtbar!	Tu ne vois que ce qu'éclaire ta lanterne. Les pièges sont invisibles !	ランタンの光しか見えない。罠は見えない！	랜턴이 비추는 것만 보인다. 함정은 보이지 않아!
+Koşucunun GÖZÜNDEN bakıyorsun. Sağdaki harita {0} sn İLERİDEN, tuzakları ona haber ver!	You're looking through the RUNNER'S EYES. The right map is {0} s AHEAD — warn them about traps!	你正通过跑者的眼睛观看。右侧地图领先{0}秒，提醒他陷阱！	Ты смотришь ГЛАЗАМИ бегуна. Карта справа на {0} с ВПЕРЕДИ — предупреждай!	Miras con los OJOS del corredor. El mapa derecho va {0} s ADELANTADO, ¡avísale!	Você vê pelos OLHOS do corredor. O mapa à direita está {0} s À FRENTE, avise!	Du schaust durch die AUGEN des Läufers. Die Karte rechts ist {0} s VORAUS — warne ihn!	Tu regardes par les YEUX du coureur. La carte de droite a {0} s D'AVANCE, préviens-le !	ランナーの目で見ている。右のマップは{0}秒先、罠を知らせて！	러너의 눈으로 보고 있다. 오른쪽 지도는 {0}초 앞, 함정을 알려줘!
+Haritayı {0} saniye İLERİDEN görüyorsun. Karakter koşucunun ŞİMDİKİ yeri.	You see the map {0} SECONDS AHEAD. The character is the runner's CURRENT spot.	你看到{0}秒后的地图。角色是跑者的当前位置。	Ты видишь карту на {0} С ВПЕРЁД. Персонаж — ТЕКУЩЕЕ место бегуна.	Ves el mapa {0} SEGUNDOS ADELANTADO. El personaje es la posición ACTUAL del corredor.	Você vê o mapa {0} SEGUNDOS À FRENTE. O personagem é a posição ATUAL do corredor.	Du siehst die Karte {0} SEKUNDEN VORAUS. Die Figur ist die AKTUELLE Position.	Tu vois la carte avec {0} SECONDES D'AVANCE. Le personnage est la position ACTUELLE.	マップを{0}秒先で見ている。キャラはランナーの現在地。	지도를 {0}초 앞서 보고 있다. 캐릭터는 러너의 현재 위치.
++{0} SANİYE SONRASI	+{0} SECONDS AHEAD	+{0}秒后	+{0} СЕКУНД ВПЕРЁД	+{0} SEGUNDOS DESPUÉS	+{0} SEGUNDOS DEPOIS	+{0} SEKUNDEN SPÄTER	+{0} SECONDES PLUS TARD	+{0}秒後	+{0}초 후
+GÜNLÜK	DAILY	每日	ЕЖЕДНЕВНО	DIARIO	DIÁRIO	TÄGLICH	QUOTIDIEN	デイリー	일일
+rekor {0} sn	best {0} s	最佳 {0} 秒	рекорд {0} с	récord {0} s	recorde {0} s	Rekord {0} s	record {0} s	記録 {0}秒	기록 {0}초
+SUNUM	PRESENTATION	演示	ПРЕЗЕНТАЦИЯ	PRESENTACIÓN	APRESENTAÇÃO	PRÄSENTATION	PRÉSENTATION	プレゼン	발표
+Bölüm {0}/{0}	Chapter {0}/{0}	第{0}/{0}章	Глава {0}/{0}	Capítulo {0}/{0}	Capítulo {0}/{0}	Kapitel {0}/{0}	Chapitre {0}/{0}	第{0}/{0}章	{0}/{0}장
+BÖLÜM {0}/{0}	CHAPTER {0}/{0}	第{0}/{0}章	ГЛАВА {0}/{0}	CAPÍTULO {0}/{0}	CAPÍTULO {0}/{0}	KAPITEL {0}/{0}	CHAPITRE {0}/{0}	第{0}/{0}章	{0}/{0}장
+Tur {0}/{0}	Round {0}/{0}	回合 {0}/{0}	Раунд {0}/{0}	Ronda {0}/{0}	Rodada {0}/{0}	Runde {0}/{0}	Manche {0}/{0}	ラウンド {0}/{0}	라운드 {0}/{0}
+ÖNSEZİ KISALDI	FORESIGHT SHORTENED	预知缩短	ПРЕДЧУВСТВИЕ КОРОЧЕ	PREVISIÓN ACORTADA	PRESSENTIMENTO ENCURTOU	VORAHNUNG VERKÜRZT	PRÉMONITION RÉDUITE	予知が短縮	예감 단축
+BAŞLA!	GO!	开始！	ВПЕРЁД!	¡YA!	VAI!	LOS!	PARTEZ !	スタート！	시작!
+{s} DURDURUYOR	{s} IS PAUSING	{s} 暂停中	{s} СТАВИТ ПАУЗУ	{s} PAUSA	{s} PAUSANDO	{s} PAUSIERT	{s} MET EN PAUSE	{s} が一時停止中	{s} 일시정지 중
+DEVAM EDİLİYOR	RESUMING	即将继续	ПРОДОЛЖАЕМ	REANUDANDO	RETOMANDO	GEHT WEITER	REPRISE	再開中	재개 중
+SAĞ TIK basılı	hold RIGHT-CLICK	按住右键	зажми ПРАВУЮ кнопку	mantén CLIC DERECHO	segure CLIQUE DIREITO	RECHTSKLICK halten	maintiens CLIC DROIT	右クリック長押し	우클릭 유지
+yukarı	up	上升	вверх	arriba	cima	hoch	haut	上	위
+aşağı	down	下降	вниз	abajo	baixo	runter	bas	下	아래
+hızlı	fast	加速	быстро	rápido	rápido	schnell	rapide	高速	빠르게
+ışıklar	lights	灯光	свет	luces	luzes	Licht	lumières	ライト	조명
+koşucuya git	go to runner	前往跑者	к бегуну	ir al corredor	ir ao corredor	zum Läufer	aller au coureur	ランナーへ	러너로 이동
+haritayı büyüt	enlarge map	放大地图	увеличить карту	ampliar mapa	ampliar mapa	Karte vergrößern	agrandir la carte	マップ拡大	지도 확대
+Bak (tıkla, ESC bırakır)	Look (click, ESC releases)	环顾（点击，ESC释放）	Обзор (клик, ESC отпускает)	Mirar (clic, ESC suelta)	Olhar (clique, ESC solta)	Umsehen (Klick, ESC löst)	Regarder (clic, ESC libère)	見る（クリック、ESCで解除）	보기 (클릭, ESC로 해제)
+Tuzakları göremezsin ama DUYARSIN!	You can't see traps, but you HEAR them!	你看不见陷阱，但能听到！	Ловушек не видно, но их СЛЫШНО!	No ves las trampas, ¡pero las OYES!	Você não vê armadilhas, mas as OUVE!	Du siehst keine Fallen, aber du HÖRST sie!	Tu ne vois pas les pièges, mais tu les ENTENDS !	罠は見えないが、聞こえる！	함정은 안 보이지만 들린다!
+Ok tuşları	Arrow keys	方向键	Стрелки	Flechas	Setas	Pfeiltasten	Flèches	矢印キー	방향키
+Haritada tıkla	Click on map	在地图上点击	Клик по карте	Clic en el mapa	Clique no mapa	Auf Karte klicken	Clic sur la carte	マップをクリック	지도 클릭
+Sürükle	Drag	拖动	Тяни	Arrastrar	Arrastar	Ziehen	Glisser	ドラッグ	드래그
+YOL	PATH	路线	ПУТЬ	CAMINO	CAMINHO	WEG	CHEMIN	道	길
+DONDUR	FREEZE	冻结	ЗАМОРОЗИТЬ	CONGELAR	CONGELAR	EINFRIEREN	GELER	凍結	얼리기
+görünüm	view	视角	вид	vista	visão	Ansicht	vue	視点	시점
+OYUN BİTTİ	GAME OVER	游戏结束	ИГРА ОКОНЧЕНА	FIN DEL JUEGO	FIM DE JOGO	SPIEL VORBEI	PARTIE TERMINÉE	ゲーム終了	게임 종료
+TUR BİTTİ	ROUND OVER	回合结束	РАУНД ОКОНЧЕН	FIN DE RONDA	FIM DA RODADA	RUNDE VORBEI	MANCHE TERMINÉE	ラウンド終了	라운드 종료
+KAÇTI	ESCAPED	逃脱	СБЕЖАЛ	ESCAPÓ	ESCAPOU	ENTKOMMEN	ÉCHAPPÉ	脱出	탈출
+ÖLDÜ	DIED	死亡	ПОГИБ	MURIÓ	MORREU	GESTORBEN	MORT	死亡	사망
+SÜRE DOLDU	TIME'S UP	时间到	ВРЕМЯ ВЫШЛО	SE ACABÓ EL TIEMPO	TEMPO ESGOTADO	ZEIT ABGELAUFEN	TEMPS ÉCOULÉ	時間切れ	시간 종료
+kullanıldı	used	已使用	использовано	usado	usado	benutzt	utilisé	使用	사용함
+kullanılmadı	not used	未使用	не использовано	sin usar	não usado	nicht benutzt	non utilisé	未使用	사용 안 함
+YENİ GÜNLÜK REKOR!	NEW DAILY RECORD!	新的每日纪录！	НОВЫЙ РЕКОРД ДНЯ!	¡NUEVO RÉCORD DIARIO!	NOVO RECORDE DIÁRIO!	NEUER TAGESREKORD!	NOUVEAU RECORD DU JOUR !	デイリー新記録！	일일 신기록!
+YENİ REKOR!	NEW RECORD!	新纪录！	НОВЫЙ РЕКОРД!	¡NUEVO RÉCORD!	NOVO RECORDE!	NEUER REKORD!	NOUVEAU RECORD !	新記録！	신기록!
+LOBİYE DÖN	BACK TO LOBBY	返回大厅	В ЛОББИ	VOLVER AL LOBBY	VOLTAR AO LOBBY	ZUR LOBBY	RETOUR AU SALON	ロビーへ戻る	로비로
+HOST BEKLENİYOR	WAITING FOR HOST	等待主机	ЖДЁМ ХОСТА	ESPERANDO AL ANFITRIÓN	ESPERANDO O HOST	WARTE AUF HOST	EN ATTENTE DE L'HÔTE	ホスト待ち	호스트 대기 중
+Bağlanılamadı. Adres	Couldn't connect. Is the address	无法连接。地址	Не удалось подключиться. Адрес	No se pudo conectar. ¿La dirección	Não foi possível conectar. O endereço	Verbindung fehlgeschlagen. Ist die Adresse	Connexion impossible. L'adresse	接続できません。アドレス	연결 실패. 주소
+kod doğru mu, aynı ağda mısınız?	code correct, are you on the same network?	或房间码正确吗？在同一网络吗？	или код верны, вы в одной сети?	o código es correcto y estáis en la misma red?	ou código está certo, estão na mesma rede?	bzw. der Code richtig, seid ihr im selben Netz?	ou le code est-il bon, êtes-vous sur le même réseau ?	やコードは正しい？同じネットワーク？	나 코드가 맞아? 같은 네트워크야?
+Host ile bağlantı koptu.	Lost connection to host.	与主机断开连接。	Соединение с хостом потеряно.	Se perdió la conexión con el anfitrión.	Conexão com o host perdida.	Verbindung zum Host verloren.	Connexion à l'hôte perdue.	ホストとの接続が切れた。	호스트와 연결이 끊김.
+çöken zemine düştü	fell through a collapsing floor	掉进了塌陷地板	провалился в обвал	cayó por el suelo que se hunde	caiu no chão que desaba	ist durch den Boden gestürzt	est tombé dans le sol effondré	崩れる床に落ちた	무너지는 바닥에 떨어짐
+alevlerde yandı	burned in the flames	被火焰烧死	сгорел в пламени	ardió en las llamas	queimou nas chamas	ist verbrannt	a brûlé dans les flammes	炎に焼かれた	불길에 탐
+kayanın altında kaldı	was crushed by a rock	被岩石压住	раздавлен камнем	fue aplastado por una roca	foi esmagado por uma rocha	wurde von einem Felsen zerquetscht	a été écrasé par un rocher	岩の下敷きになった	바위에 깔림
+dikenlere saplandı	was impaled on spikes	被尖刺刺中	напоролся на шипы	se clavó en los pinchos	foi empalado por espinhos	wurde aufgespießt	s'est empalé sur des pics	トゲに刺さった	가시에 찔림
+bıçağa yakalandı	was caught by the blade	被刀刃击中	попал под клинок	fue alcanzado por la cuchilla	foi pego pela lâmina	wurde von der Klinge erwischt	a été pris par la lame	刃に捕まった	칼날에 맞음
+SAHTE çıkışa girdi	entered the FAKE exit	走进了假出口	вошёл в ЛОЖНЫЙ выход	entró en la salida FALSA	entrou na saída FALSA	nahm den FALSCHEN Ausgang	est entré dans la FAUSSE sortie	偽の出口に入った	가짜 출구로 들어감
+GÖLGEYE yakalandı	was caught by the SHADOW	被暗影抓住	пойман ТЕНЬЮ	fue atrapado por la SOMBRA	foi pego pela SOMBRA	wurde vom SCHATTEN gefasst	a été attrapé par l'OMBRE	影に捕まった	그림자에게 잡힘
+SELAM!	HI!	嗨！	ПРИВЕТ!	¡HOLA!	OI!	HALLO!	SALUT !	やあ！	안녕!
+BİR DAKİKA	ONE MINUTE	稍等	МИНУТКУ	UN MINUTO	UM MINUTO	EINE MINUTE	UNE MINUTE	ちょっと待って	잠깐만
+HADİ BAŞLAYALIM!	LET'S GO!	开始吧！	ПОЕХАЛИ!	¡VAMOS!	VAMOS LÁ!	LOS GEHT'S!	C'EST PARTI !	始めよう！	시작하자!
+İYİ ŞANSLAR	GOOD LUCK	祝好运	УДАЧИ	BUENA SUERTE	BOA SORTE	VIEL GLÜCK	BONNE CHANCE	幸運を	행운을 빌어
+Rehber bu tur HAİNDİ!	The guide was a TRAITOR this round!	本回合向导是叛徒！	В этом раунде проводник был ПРЕДАТЕЛЕМ!	¡El guía era TRAIDOR esta ronda!	O guia era TRAIDOR nesta rodada!	Der Führer war diese Runde ein VERRÄTER!	Le guide était TRAÎTRE cette manche !	今回ガイドは裏切り者だった！	이번 라운드 가이드는 배신자였다!
+Rehber bu tur dürüsttü.	The guide was honest this round.	本回合向导是诚实的。	В этом раунде проводник был честен.	El guía fue honesto esta ronda.	O guia foi honesto nesta rodada.	Der Führer war diese Runde ehrlich.	Le guide était honnête cette manche.	今回ガイドは正直だった。	이번 라운드 가이드는 정직했다.
+Son tur bitti!	Final round over!	最后一回合结束！	Последний раунд окончен!	¡Terminó la última ronda!	Última rodada encerrada!	Letzte Runde vorbei!	Dernière manche terminée !	最終ラウンド終了！	마지막 라운드 종료!
+Tur {0}/{0}. Roller değişiyor...	Round {0}/{0}. Swapping roles...	回合 {0}/{0}。交换角色...	Раунд {0}/{0}. Смена ролей...	Ronda {0}/{0}. Cambiando roles...	Rodada {0}/{0}. Trocando papéis...	Runde {0}/{0}. Rollentausch...	Manche {0}/{0}. Échange des rôles...	ラウンド {0}/{0}。役割交代...	라운드 {0}/{0}. 역할 교체 중...
+BERABERE!	DRAW!	平局！	НИЧЬЯ!	¡EMPATE!	EMPATE!	UNENTSCHIEDEN!	ÉGALITÉ !	引き分け！	무승부!
+{s} KAZANDI!	{s} WINS!	{s} 获胜！	{s} ПОБЕДИЛ!	¡{s} GANA!	{s} VENCEU!	{s} GEWINNT!	{s} GAGNE !	{s} の勝ち！	{s} 승리!
+EĞİTİM TAMAMLANDI!	TUTORIAL COMPLETE!	教程完成！	ОБУЧЕНИЕ ПРОЙДЕНО!	¡TUTORIAL COMPLETADO!	TUTORIAL CONCLUÍDO!	TUTORIAL ABGESCHLOSSEN!	TUTORIEL TERMINÉ !	チュートリアル完了！	튜토리얼 완료!
+GÜNLÜK MEYDAN OKUMA TAMAM! Yarın yeni harita.	DAILY CHALLENGE DONE! New map tomorrow.	每日挑战完成！明天换新地图。	ИСПЫТАНИЕ ДНЯ ПРОЙДЕНО! Завтра новая карта.	¡DESAFÍO DIARIO HECHO! Mañana, mapa nuevo.	DESAFIO DIÁRIO CONCLUÍDO! Amanhã, mapa novo.	TAGESAUFGABE GESCHAFFT! Morgen neue Karte.	DÉFI DU JOUR RÉUSSI ! Nouvelle carte demain.	デイリーチャレンジ達成！明日は新マップ。	일일 챌린지 완료! 내일 새 지도.
+GÜNLÜK MEYDAN OKUMA TAMAM!	DAILY CHALLENGE DONE!	每日挑战完成！	ИСПЫТАНИЕ ДНЯ ПРОЙДЕНО!	¡DESAFÍO DIARIO HECHO!	DESAFIO DIÁRIO CONCLUÍDO!	TAGESAUFGABE GESCHAFFT!	DÉFI DU JOUR RÉUSSI !	デイリーチャレンジ達成！	일일 챌린지 완료!
+Yarın yeni harita.	New map tomorrow.	明天换新地图。	Завтра новая карта.	Mañana, mapa nuevo.	Amanhã, mapa novo.	Morgen neue Karte.	Nouvelle carte demain.	明日は新マップ。	내일 새 지도.
+{0} seviye geçtiniz!	You cleared {0} levels!	你们通过了{0}关！	Вы прошли {0} уровней!	¡Superasteis {0} niveles!	Vocês passaram {0} níveis!	Ihr habt {0} Level geschafft!	Vous avez passé {0} niveaux !	{0}レベルクリア！	{0}레벨 클리어!
+Canınız bitti!	Out of lives!	生命耗尽！	Жизни кончились!	¡Sin vidas!	Acabaram as vidas!	Keine Leben mehr!	Plus de vies !	残機ゼロ！	목숨이 다 떨어졌다!
+Kalan can	Lives left	剩余生命	Осталось жизней	Vidas restantes	Vidas restantes	Verbleibende Leben	Vies restantes	残機	남은 목숨
+{0}. Roller değişiyor...	{0}. Swapping roles...	{0}。交换角色...	{0}. Смена ролей...	{0}. Cambiando roles...	{0}. Trocando papéis...	{0}. Rollentausch...	{0}. Échange des rôles...	{0}。役割交代...	{0}. 역할 교체 중...
+Süre doldu!	Time's up!	时间到！	Время вышло!	¡Se acabó el tiempo!	Tempo esgotado!	Zeit abgelaufen!	Temps écoulé !	時間切れ！	시간 종료!
+Aynı harita, tekrar dene!	Same map, try again!	同一张地图，再试一次！	Та же карта, попробуй ещё!	Mismo mapa, ¡inténtalo de nuevo!	Mesmo mapa, tente de novo!	Gleiche Karte, versuch's nochmal!	Même carte, réessaie !	同じマップ、もう一度！	같은 지도, 다시 도전!
+Artık bir arkadaşınla gerçek oyuna hazırsın.	Now you're ready for the real game with a friend.	现在你已准备好和朋友玩真正的游戏。	Теперь ты готов к настоящей игре с другом.	Ya estás listo para jugar de verdad con un amigo.	Agora você está pronto para o jogo real com um amigo.	Jetzt bist du bereit für das echte Spiel mit einem Freund.	Tu es prêt pour la vraie partie avec un ami.	これでフレンドと本番に挑める。	이제 친구와 진짜 게임할 준비 완료.
+Süren	Your time	你的用时	Твоё время	Tu tiempo	Seu tempo	Deine Zeit	Ton temps	タイム	기록
+BÖLÜM TAMAMLANDI!	CHAPTER COMPLETE!	章节完成！	ГЛАВА ПРОЙДЕНА!	¡CAPÍTULO COMPLETADO!	CAPÍTULO CONCLUÍDO!	KAPITEL ABGESCHLOSSEN!	CHAPITRE TERMINÉ !	章クリア！	장 완료!
+Sıradaki	Next	下一章	Далее	Siguiente	Próximo	Als Nächstes	Suivant	次は	다음
+ÇIKIŞA ULAŞILDI!	EXIT REACHED!	到达出口！	ВЫХОД ДОСТИГНУТ!	¡SALIDA ALCANZADA!	SAÍDA ALCANÇADA!	AUSGANG ERREICHT!	SORTIE ATTEINTE !	出口到達！	출구 도달!
+ÇIKIŞA ULAŞTINIZ!	YOU REACHED THE EXIT!	你们到达了出口！	ВЫ ДОШЛИ ДО ВЫХОДА!	¡LLEGASTEIS A LA SALIDA!	VOCÊS CHEGARAM À SAÍDA!	IHR HABT DEN AUSGANG ERREICHT!	VOUS AVEZ ATTEINT LA SORTIE !	出口に到達！	출구에 도달했다!
+Seviye {0} geçildi. Roller değişiyor...	Level {0} cleared. Swapping roles...	第{0}关通过。交换角色...	Уровень {0} пройден. Смена ролей...	Nivel {0} superado. Cambiando roles...	Nível {0} concluído. Trocando papéis...	Level {0} geschafft. Rollentausch...	Niveau {0} réussi. Échange des rôles...	レベル{0}クリア。役割交代...	레벨 {0} 클리어. 역할 교체 중...
+Koşucu	The runner	跑者	Бегун	El corredor	O corredor	Der Läufer	Le coureur	ランナーは	러너가
+Sorun değil, tekrar dene!	No problem, try again!	没关系，再试一次！	Ничего, попробуй ещё!	No pasa nada, ¡inténtalo otra vez!	Sem problema, tente de novo!	Kein Problem, versuch's nochmal!	Pas grave, réessaie !	大丈夫、もう一度！	괜찮아, 다시 해 봐!
+Bölüm baştan başlıyor...	Chapter restarting...	章节重新开始...	Глава начинается заново...	El capítulo se reinicia...	Capítulo reiniciando...	Kapitel startet neu...	Le chapitre recommence...	章を最初から...	장을 처음부터...
+MİSAFİR	GUEST	访客	ГОСТЬ	INVITADO	CONVIDADO	GAST	INVITÉ	ゲスト	게스트
+hazır değilim	not ready	未准备	не готов	no listo	não pronto	nicht bereit	pas prêt	準備中	준비 안 됨
+Arkadaşın oyundan ayrıldı.	Your friend left the game.	好友离开了游戏。	Друг вышел из игры.	Tu amigo salió de la partida.	Seu amigo saiu do jogo.	Dein Freund hat das Spiel verlassen.	Ton ami a quitté la partie.	フレンドが退出した。	친구가 게임을 나갔다.
+SAKLANDIN	YOU'RE HIDDEN	你藏起来了	ТЫ СПРЯТАЛСЯ	ESTÁS ESCONDIDO	VOCÊ SE ESCONDEU	DU BIST VERSTECKT	TU ES CACHÉ	隠れた	숨었다
+kıpırdama...	don't move...	别动...	не двигайся...	no te muevas...	não se mexa...	beweg dich nicht...	ne bouge pas...	動くな...	움직이지 마...
+ÖLÜMSÜZ	IMMORTAL	不死	БЕССМЕРТИЕ	INMORTAL	IMORTAL	UNSTERBLICH	IMMORTEL	不死	무적
+burada ölürdün!	you'd have died here!	你本会死在这里！	здесь ты бы погиб!	¡aquí habrías muerto!	você teria morrido aqui!	hier wärst du gestorben!	tu serais mort ici !	ここで死んでいた！	여기서 죽었을 거야!
+KİLİTLİ!	LOCKED!	已锁！	ЗАПЕРТО!	¡CERRADA!	TRANCADA!	VERSCHLOSSEN!	VERROUILLÉ !	施錠中！	잠김!
+Önce ANAHTARI bul	Find the KEY first	先找到钥匙	Сначала найди КЛЮЧ	Primero encuentra la LLAVE	Primeiro ache a CHAVE	Finde zuerst den SCHLÜSSEL	Trouve d'abord la CLÉ	まず鍵を探せ	먼저 열쇠를 찾아
+PİL DOLDU	BATTERY FULL	电池已满	БАТАРЕЯ ЗАРЯЖЕНА	PILA LLENA	PILHA CHEIA	BATTERIE VOLL	PILE PLEINE	電池満タン	배터리 충전됨
+ANAHTAR ALINDI!	KEY OBTAINED!	获得钥匙！	КЛЮЧ ПОЛУЧЕН!	¡LLAVE OBTENIDA!	CHAVE OBTIDA!	SCHLÜSSEL ERHALTEN!	CLÉ OBTENUE !	鍵を入手！	열쇠 획득!
+Şimdi ÇIKIŞA	Now to the EXIT	现在去出口	Теперь к ВЫХОДУ	Ahora a la SALIDA	Agora para a SAÍDA	Jetzt zum AUSGANG	Maintenant vers la SORTIE	次は出口へ	이제 출구로
+henüz bitirmedin	not finished yet	尚未完成	ещё не пройдено	aún sin terminar	ainda não terminou	noch nicht geschafft	pas encore terminé	未クリア	아직 미완료
+{0} gün seri	{0}-day streak	连续{0}天	серия {0} дн.	racha de {0} días	sequência de {0} dias	{0}-Tage-Serie	série de {0} jours	{0}日連続	{0}일 연속
+{0} deneme	{0} tries	{0}次尝试	попыток: {0}	{0} intentos	{0} tentativas	{0} Versuche	{0} essais	{0}回挑戦	{0}회 시도
+DAİRE	CIRCLE	圆形	КРУГ	CÍRCULO	CÍRCULO	KREIS	CERCLE	円	원
+HALKA	RING	环形	КОЛЬЦО	ANILLO	ANEL	RING	ANNEAU	リング	고리
+ARTI	CROSS	十字	КРЕСТ	CRUZ	CRUZ	KREUZ	CROIX	十字	십자
+ELMAS	DIAMOND	菱形	РОМБ	ROMBO	DIAMANTE	RAUTE	LOSANGE	ひし形	다이아몬드
+MAĞARA	CAVE	洞穴	ПЕЩЕРА	CUEVA	CAVERNA	HÖHLE	GROTTE	洞窟	동굴
+KARE	SQUARE	方形	КВАДРАТ	CUADRADO	QUADRADO	QUADRAT	CARRÉ	正方形	사각형
+SICAK ALEV	WARM FLAME	暖焰	ТЁПЛОЕ ПЛАМЯ	LLAMA CÁLIDA	CHAMA QUENTE	WARME FLAMME	FLAMME CHAUDE	暖かな炎	따뜻한 불꽃
+AY IŞIĞI	MOONLIGHT	月光	ЛУННЫЙ СВЕТ	LUZ DE LUNA	LUAR	MONDLICHT	CLAIR DE LUNE	月光	달빛
+ZÜMRÜT	EMERALD	翡翠	ИЗУМРУД	ESMERALDA	ESMERALDA	SMARAGD	ÉMERAUDE	エメラルド	에메랄드
+KIZIL	CRIMSON	绯红	БАГРОВЫЙ	CARMESÍ	CARMESIM	KARMESIN	POURPRE	深紅	진홍
+MOR SİS	PURPLE MIST	紫雾	ФИОЛЕТОВЫЙ ТУМАН	NIEBLA MORADA	NÉVOA ROXA	LILA NEBEL	BRUME VIOLETTE	紫の霧	보라 안개
+ALTIN	GOLD	金色	ЗОЛОТО	ORO	OURO	GOLD	OR	ゴールド	금색
+CAMGÖBEĞİ	CYAN	青色	БИРЮЗОВЫЙ	CIAN	CIANO	CYAN	CYAN	シアン	청록
+KEHRİBAR	AMBER	琥珀	ЯНТАРЬ	ÁMBAR	ÂMBAR	BERNSTEIN	AMBRE	琥珀	호박색
+NEON YEŞİL	NEON GREEN	霓虹绿	НЕОНОВЫЙ ЗЕЛЁНЫЙ	VERDE NEÓN	VERDE NEON	NEONGRÜN	VERT NÉON	ネオングリーン	네온 그린
+PEMBE	PINK	粉色	РОЗОВЫЙ	ROSA	ROSA	PINK	ROSE	ピンク	분홍
+MOR	PURPLE	紫色	ФИОЛЕТОВЫЙ	MORADO	ROXO	LILA	VIOLET	紫	보라
+BEYAZ	WHITE	白色	БЕЛЫЙ	BLANCO	BRANCO	WEISS	BLANC	白	흰색
+Yeni fener rengi	New lantern color	新提灯颜色	Новый цвет фонаря	Nuevo color de farol	Nova cor de lanterna	Neue Laternenfarbe	Nouvelle couleur de lanterne	新しいランタン色	새 랜턴 색
+Yeni işaret rengi	New mark color	新标记颜色	Новый цвет метки	Nuevo color de marca	Nova cor de marca	Neue Markierungsfarbe	Nouvelle couleur de marque	新しいマーク色	새 표시 색
+YÜRÜ	WALK	行走	ИДИ	CAMINA	ANDE	GEHEN	MARCHE	歩く	걷기
+ile yürü. Karanlıkta sadece fenerinin aydınlattığı kadarını görürsün.	to walk. In the dark you only see as far as your lantern lights.	行走。黑暗中你只能看到提灯照亮的范围。	— иди. Во тьме видно лишь то, что освещает фонарь.	para caminar. En la oscuridad solo ves lo que alumbra tu farol.	para andar. No escuro você só vê o que a lanterna ilumina.	zum Gehen. Im Dunkeln siehst du nur, so weit die Laterne leuchtet.	pour marcher. Dans le noir, tu ne vois que ce qu'éclaire ta lanterne.	で歩く。暗闇ではランタンの照らす範囲だけ見える。	로 걷기. 어둠 속에선 랜턴이 비추는 만큼만 보인다.
+ETRAFA BAK	LOOK AROUND	环顾四周	ОСМОТРИСЬ	MIRA ALREDEDOR	OLHE EM VOLTA	SIEH DICH UM	REGARDE AUTOUR	見回す	둘러보기
+Ekrana tıkla, sonra	Click the screen, then	点击屏幕，然后	Кликни по экрану, затем	Haz clic en la pantalla y luego	Clique na tela, depois	Klicke auf den Bildschirm, dann	Clique sur l'écran, puis	画面をクリックして	화면을 클릭하고
+etrafına bak. (ESC fareyi bırakır.)	look around. (ESC releases the mouse.)	环顾四周。（ESC释放鼠标。）	осмотрись. (ESC отпускает мышь.)	mira alrededor. (ESC suelta el ratón.)	olhe em volta. (ESC solta o mouse.)	sieh dich um. (ESC gibt die Maus frei.)	regarde autour. (ESC libère la souris.)	で見回す。（ESCでマウス解除）	로 둘러봐. (ESC로 마우스 해제)
+PİLİ TOPLA	GRAB THE BATTERY	拾取电池	ВОЗЬМИ БАТАРЕЮ	COGE LA PILA	PEGUE A PILHA	BATTERIE AUFHEBEN	PRENDS LA PILE	電池を拾う	배터리 줍기
+Fenerin pili azalıyor! Yerdeki	Your lantern is running low! Find the	提灯电量不足！找到地上的	Фонарь садится! Найди на полу	¡El farol se agota! Busca la	A lanterna está acabando! Ache a	Deine Laterne wird schwach! Finde die	Ta lanterne faiblit ! Trouve la	ランタンが弱っている！床の	랜턴이 약해지고 있어! 바닥의
+yeşil pili	green battery	绿色电池	зелёную батарею	pila verde	pilha verde	grüne Batterie	pile verte	緑の電池	초록 배터리
+bul ve üstünden geç.	and walk over it.	并走过去。	и пройди по ней.	y pasa por encima.	e passe por cima.	und lauf drüber.	et marche dessus.	を見つけて上を通れ。	를 찾아 위로 지나가.
+TUZAKTAN GEÇ	PASS THE TRAP	穿过陷阱	ПРОЙДИ ЛОВУШКУ	PASA LA TRAMPA	PASSE PELA ARMADILHA	FALLE PASSIEREN	PASSE LE PIÈGE	罠を抜ける	함정 통과
+duyarsın	you hear	你能听到	слышишь	oyes	você ouve	hörst du	tu entends	聞こえる	들린다
+. Sesi dinle, durduğu an üstünden geç.	. Listen, and cross the moment it stops.	。仔细听，声音停下时穿过。	. Слушай и проходи, когда звук стихнет.	. Escucha y cruza cuando se detenga.	. Escute e passe quando parar.	. Hör hin und geh drüber, sobald sie stoppt.	. Écoute, et passe dès qu'il s'arrête.	。音を聞き、止まった瞬間に通れ。	. 소리를 듣고 멈추는 순간 지나가.
+{0} saniyeliğine Rehber'in gözünden, haritayı yukarıdan gör.	See the map from above through the guide's eyes for {0} s.	用向导视角从上方看地图{0}秒。	На {0} с увидь карту сверху глазами проводника.	Ve el mapa desde arriba con los ojos del guía durante {0} s.	Veja o mapa de cima pelos olhos do guia por {0} s.	Sieh die Karte {0} s lang von oben mit den Augen des Führers.	Vois la carte d'en haut avec les yeux du guide pendant {0} s.	{0}秒間、ガイドの目でマップを上から見る。	{0}초 동안 가이드의 눈으로 지도를 위에서 본다.
+ile yere ışık kristali bırak. Karanlıkta geçtiğin yolu aydınlatır.	to drop a light crystal. It lights the path you've walked.	在地上放光之水晶，照亮你走过的路。	— кристалл света на пол. Освещает пройденный путь.	para soltar un cristal de luz. Ilumina el camino recorrido.	para soltar um cristal de luz. Ilumina o caminho percorrido.	für einen Lichtkristall. Er erhellt deinen Weg.	pour poser un cristal de lumière. Il éclaire ton chemin.	で光のクリスタルを置く。通った道を照らす。	로 빛 크리스탈을 놓아. 지나온 길을 밝힌다.
+ile zaman çapası bırak. Ölürsen burada dirilirsin (zaman ileri atlar).	to drop a time anchor. If you die, you respawn here (time jumps ahead).	放下时间锚。死后在此复活（时间前跳）。	— якорь времени. Умрёшь — возродишься здесь (время прыгнет).	para soltar un ancla temporal. Si mueres, reapareces aquí (el tiempo salta).	para soltar uma âncora temporal. Se morrer, renasce aqui (o tempo pula).	für einen Zeitanker. Stirbst du, startest du hier (Zeit springt).	pour poser une ancre temporelle. Si tu meurs, tu renais ici (le temps saute).	でタイムアンカー設置。死ぬとここで復活（時間が進む）。	로 시간 앵커 설치. 죽으면 여기서 부활 (시간이 뜀).
+REHBERİN GÖZÜ	GUIDE'S EYE	向导之眼	ГЛАЗ ПРОВОДНИКА	OJO DEL GUÍA	OLHO DO GUIA	AUGE DES FÜHRERS	ŒIL DU GUIDE	ガイドの目	가이드의 눈
+Sağ üstteki harita	The map at the top right	右上角的地图	Карта справа вверху	El mapa de arriba a la derecha	O mapa no canto superior direito	Die Karte oben rechts	La carte en haut à droite	右上のマップは	오른쪽 위 지도는
+Rehber'in ekranı	is the guide's screen	是向导的画面	— экран проводника	es la pantalla del guía	é a tela do guia	ist der Bildschirm des Führers	est l'écran du guide	ガイドの画面	가이드의 화면
+tuzaklar {0} sn ÖNCEDEN kızarır. Gerçek oyunda bunu arkadaşın görür ve sana söyler.	traps turn red {0} s EARLY. In the real game your friend sees this and tells you.	陷阱提前{0}秒变红。正式游戏中朋友会看到并告诉你。	ловушки краснеют за {0} с. В игре это видит друг и говорит тебе.	las trampas enrojecen {0} s ANTES. En el juego real tu amigo lo ve y te avisa.	as armadilhas ficam vermelhas {0} s ANTES. No jogo real seu amigo vê e avisa.	Fallen werden {0} s VORHER rot. Im echten Spiel sieht das dein Freund und sagt es dir.	les pièges rougissent {0} s AVANT. En vrai, ton ami le voit et te le dit.	罠は{0}秒前に赤くなる。本番ではフレンドが見て教えてくれる。	함정은 {0}초 먼저 붉어진다. 실제 게임에선 친구가 보고 알려준다.
+ÇIKIŞ	EXIT	出口	ВЫХОД	SALIDA	SAÍDA	AUSGANG	SORTIE	出口	출구
+Yeşil parlayan	Reach the green glowing	到达绿色发光的	Доберись до зелёного	Llega a la salida	Chegue à saída	Erreiche den grün leuchtenden	Atteins la sortie	緑に光る	초록빛으로 빛나는
+çıkışa	exit	出口	выхода	verde brillante	verde brilhante	Ausgang	verte lumineuse	出口に	출구에
+ulaş ve eğitimi bitir!	and finish the tutorial!	完成教程！	и заверши обучение!	y termina el tutorial!	e termine o tutorial!	und beende das Tutorial!	et termine le tutoriel !	到達して完了！	도달해 튜토리얼을 끝내!
+ADIM {0}/{0}	STEP {0}/{0}	步骤 {0}/{0}	ШАГ {0}/{0}	PASO {0}/{0}	PASSO {0}/{0}	SCHRITT {0}/{0}	ÉTAPE {0}/{0}	ステップ {0}/{0}	단계 {0}/{0}
+ÇÖKEN ZEMİN	COLLAPSING FLOOR	塌陷地板	ОБВАЛ ПОЛА	SUELO QUE SE HUNDE	CHÃO QUE DESABA	EINSTURZBODEN	SOL EFFONDRÉ	崩れる床	무너지는 바닥
+ALEV	FLAME	火焰	ПЛАМЯ	LLAMA	CHAMA	FLAMME	FLAMME	炎	불꽃
+DÜŞEN KAYA	FALLING ROCK	落石	ПАДАЮЩИЙ КАМЕНЬ	ROCA QUE CAE	ROCHA CAINDO	FALLENDER FELS	ROCHER QUI TOMBE	落石	낙석
+DİKEN	SPIKES	尖刺	ШИПЫ	PINCHOS	ESPINHOS	STACHELN	PICS	トゲ	가시
+SALLANAN BIÇAK	SWINGING BLADE	摆刀	МАЯТНИК-КЛИНОК	CUCHILLA PENDULAR	LÂMINA PENDULAR	PENDELKLINGE	LAME OSCILLANTE	振り子の刃	흔들리는 칼날
+ŞU AN ÇALIŞIYOR	ACTIVE NOW	正在触发	РАБОТАЕТ СЕЙЧАС	ACTIVA AHORA	ATIVA AGORA	JETZT AKTIV	ACTIF MAINTENANT	作動中	작동 중
+{0} SN SONRA ÇALIŞIR	ACTIVE IN {0} S	{0}秒后触发	СРАБОТАЕТ ЧЕРЕЗ {0} С	ACTIVA EN {0} S	ATIVA EM {0} S	AKTIV IN {0} S	ACTIF DANS {0} S	{0}秒後に作動	{0}초 후 작동
+DONMUŞ TUZAK	FROZEN TRAP	冻结的陷阱	ЗАМОРОЖЕННАЯ ЛОВУШКА	TRAMPA CONGELADA	ARMADILHA CONGELADA	EINGEFRORENE FALLE	PIÈGE GELÉ	凍結した罠	얼린 함정
+PİL	BATTERY	电池	БАТАРЕЯ	PILA	PILHA	BATTERIE	PILE	電池	배터리
+KAPI AÇIK	DOOR OPEN	门开	ДВЕРЬ ОТКРЫТА	PUERTA ABIERTA	PORTA ABERTA	TÜR OFFEN	PORTE OUVERTE	扉 開	문 열림
+SAKLANMA KÖŞESİ	HIDING CORNER	藏身角落	УКРЫТИЕ	RINCÓN ESCONDITE	CANTO ESCONDERIJO	VERSTECKECKE	COIN CACHETTE	隠れ場所	숨는 구석
+YANKI PLAKASI	ECHO PLATE	回声压板	ПЛИТА ЭХА	PLACA ECO	PLACA ECO	ECHO-PLATTE	PLAQUE ÉCHO	エコープレート	메아리 판
+KAYAN DUVAR	SLIDING WALL	滑动墙	ДВИЖУЩАЯСЯ СТЕНА	MURO DESLIZANTE	PAREDE DESLIZANTE	SCHIEBEWAND	MUR COULISSANT	スライド壁	움직이는 벽
+AÇIK	ON	开	ВКЛ	SÍ	LIGADO	AN	OUI	オン	켜짐
+KAPALI	OFF	关	ВЫКЛ	NO	DESLIGADO	AUS	NON	オフ	꺼짐
+(build'de)	(in build)	（构建版生效）	(в сборке)	(en la build)	(na build)	(im Build)	(dans le build)	（ビルド時）	(빌드에서)
+(yeni haritada)	(on next map)	（下张地图生效）	(на новой карте)	(en el próximo mapa)	(no próximo mapa)	(ab nächster Karte)	(sur la prochaine carte)	（次のマップから）	(다음 지도부터)
+En hızlı çıkış	Fastest exit	最快逃脱	Лучший выход	Salida más rápida	Saída mais rápida	Schnellster Ausgang	Sortie la plus rapide	最速脱出	최단 탈출
+Henüz rekor yok	No record yet	暂无纪录	Рекордов пока нет	Aún no hay récord	Ainda sem recorde	Noch kein Rekord	Pas encore de record	記録なし	기록 없음
+LV {0}'de açılır	unlocks at LV {0}	LV {0} 解锁	откроется на LV {0}	se desbloquea en LV {0}	desbloqueia no LV {0}	ab LV {0}	débloqué au LV {0}	LV {0}で解放	LV {0}에 해금
+FOTOĞRAF EKLE	ADD PHOTO	添加照片	ДОБАВИТЬ ФОТО	AÑADIR FOTO	ADICIONAR FOTO	FOTO HINZUFÜGEN	AJOUTER UNE PHOTO	写真を追加	사진 추가
+DEĞİŞTİR	CHANGE	更换	ИЗМЕНИТЬ	CAMBIAR	TROCAR	ÄNDERN	CHANGER	変更	변경
+SONRAKİ RÜTBE	NEXT RANK	下一军衔	СЛЕДУЮЩИЙ РАНГ	SIGUIENTE RANGO	PRÓXIMA PATENTE	NÄCHSTER RANG	RANG SUIVANT	次の称号	다음 계급
+EN YÜKSEK RÜTBE	HIGHEST RANK	最高军衔	ВЫСШИЙ РАНГ	RANGO MÁXIMO	PATENTE MÁXIMA	HÖCHSTER RANG	RANG MAXIMAL	最高称号	최고 계급
+Arkadaşına hızlı mesaj gönder	Send your friend a quick message	给好友发送快捷消息	Быстрое сообщение другу	Envía un mensaje rápido a tu amigo	Envie uma mensagem rápida ao amigo	Schnellnachricht an deinen Freund	Envoie un message rapide à ton ami	フレンドにクイックメッセージ	친구에게 빠른 메시지
+Gölgelerin içinden sessizce geçer. Karanlık onun evi.	Slips silently through shadows. Darkness is home.	在阴影中无声穿行。黑暗是她的家。	Бесшумно скользит в тенях. Тьма — её дом.	Pasa en silencio entre las sombras. La oscuridad es su hogar.	Passa em silêncio pelas sombras. O escuro é seu lar.	Gleitet lautlos durch Schatten. Die Dunkelheit ist ihr Zuhause.	Glisse sans bruit dans les ombres. L'obscurité est sa maison.	影の中を静かに抜ける。闇こそ住処。	그림자 사이를 조용히 지난다. 어둠이 집이다.
+Ağır zırh, ağır adım. Ama asla geri çekilmez.	Heavy armor, heavy steps. But never retreats.	重甲，重步。但从不后退。	Тяжёлая броня, тяжёлый шаг. Но никогда не отступает.	Armadura pesada, paso pesado. Pero nunca retrocede.	Armadura pesada, passo pesado. Mas nunca recua.	Schwere Rüstung, schwere Schritte. Weicht aber nie zurück.	Armure lourde, pas lourds. Mais ne recule jamais.	重い鎧、重い足取り。だが決して退かない。	무거운 갑옷, 무거운 걸음. 하지만 절대 물러서지 않는다.
+Labirentin sırlarını okur... çoğu zaman.	Reads the maze's secrets... most of the time.	能读懂迷宫的秘密……大多数时候。	Читает тайны лабиринта... обычно.	Lee los secretos del laberinto... casi siempre.	Lê os segredos do labirinto... quase sempre.	Liest die Geheimnisse des Labyrinths... meistens.	Lit les secrets du labyrinthe... la plupart du temps.	迷宮の秘密を読む…たいていは。	미로의 비밀을 읽는다... 대체로.
+Keskin gözler, hafif ayaklar. Fenerine güvenir.	Sharp eyes, light feet. Trusts the lantern.	锐眼轻足。信赖提灯。	Зоркий глаз, лёгкая поступь. Верит фонарю.	Ojos agudos, pies ligeros. Confía en su farol.	Olhos afiados, pés leves. Confia na lanterna.	Scharfe Augen, leichte Füße. Vertraut der Laterne.	Œil vif, pied léger. Se fie à sa lanterne.	鋭い目、軽い足。ランタンを信じる。	날카로운 눈, 가벼운 발. 랜턴을 믿는다.
+Nefesini tutmayı en iyi o bilir. Gölge bile duymaz.	Best at holding breath. Not even the Shadow hears.	最擅长屏息。连暗影都听不到。	Лучше всех задерживает дыхание. Даже Тень не слышит.	Nadie contiene mejor la respiración. Ni la Sombra lo oye.	Ninguém prende a respiração melhor. Nem a Sombra ouve.	Kann am besten den Atem anhalten. Nicht mal der Schatten hört es.	Le meilleur pour retenir son souffle. Même l'Ombre n'entend rien.	息を止める達人。影すら気付かない。	숨 참기의 달인. 그림자조차 못 듣는다.
+Karanlıkta bile umudu taşır. Ve fazladan pil.	Carries hope even in the dark. And spare batteries.	在黑暗中也带着希望。还有备用电池。	Несёт надежду даже во тьме. И запасные батареи.	Lleva esperanza incluso a oscuras. Y pilas de repuesto.	Leva esperança até no escuro. E pilhas extras.	Trägt Hoffnung selbst im Dunkeln. Und Ersatzbatterien.	Porte l'espoir même dans le noir. Et des piles de rechange.	闇の中でも希望を運ぶ。予備の電池も。	어둠 속에서도 희망을 품는다. 여분 배터리도.
+olunca açılır	to unlock	解锁	— откроется	para desbloquear	para desbloquear	zum Freischalten	pour débloquer	で解放	에 해금
+şu an LV {0}	now LV {0}	当前 LV {0}	сейчас LV {0}	ahora LV {0}	agora LV {0}	aktuell LV {0}	actuellement LV {0}	現在 LV {0}	현재 LV {0}
+Labirentin yeni koşucusu.	The maze's newest runner.	迷宫的新跑者。	Новый бегун лабиринта.	El nuevo corredor del laberinto.	O novo corredor do labirinto.	Der neue Läufer des Labyrinths.	Le nouveau coureur du labyrinthe.	迷宮の新たなランナー。	미로의 새 러너.
+SEÇİLİ	SELECTED	已选	ВЫБРАН	SELECCIONADO	SELECIONADO	AUSGEWÄHLT	SÉLECTIONNÉ	選択中	선택됨
+BUNU SEÇ	SELECT	选择	ВЫБРАТЬ	ELEGIR	ESCOLHER	AUSWÄHLEN	CHOISIR	これにする	선택
+SUNUM PANELİ	PRESENTATION PANEL	演示面板	ПАНЕЛЬ ПРЕЗЕНТАЦИИ	PANEL DE PRESENTACIÓN	PAINEL DE APRESENTAÇÃO	PRÄSENTATIONSPANEL	PANNEAU PRÉSENTATION	プレゼンパネル	발표 패널
+GİZLE	HIDE	隐藏	СКРЫТЬ	OCULTAR	OCULTAR	AUSBLENDEN	MASQUER	隠す	숨기기
+sadece koşucu	runner only	仅跑者	только бегун	solo corredor	só corredor	nur Läufer	coureur seul	ランナーのみ	러너만
+YENİ HARİTA	NEW MAP	新地图	НОВАЯ КАРТА	MAPA NUEVO	MAPA NOVO	NEUE KARTE	NOUVELLE CARTE	新マップ	새 지도
+BAŞARIM AÇILDI	ACHIEVEMENT UNLOCKED	成就解锁	ДОСТИЖЕНИЕ ОТКРЫТО	LOGRO DESBLOQUEADO	CONQUISTA DESBLOQUEADA	ERFOLG FREIGESCHALTET	SUCCÈS DÉBLOQUÉ	実績解除	업적 달성
+Yeni karakter açıldı	New character unlocked	新角色解锁	Новый персонаж открыт	Nuevo personaje desbloqueado	Novo personagem desbloqueado	Neuer Charakter freigeschaltet	Nouveau personnage débloqué	新キャラ解放	새 캐릭터 해금
+Yeni rütbe	New rank	新军衔	Новый ранг	Nuevo rango	Nova patente	Neuer Rang	Nouveau rang	新称号	새 계급
+Sonraki rütbe LV {0}	Next rank LV {0}	下一军衔 LV {0}	Следующий ранг LV {0}	Siguiente rango LV {0}	Próxima patente LV {0}	Nächster Rang LV {0}	Rang suivant LV {0}	次の称号 LV {0}	다음 계급 LV {0}
+TUŞA BAS...	PRESS A KEY...	请按键...	НАЖМИ КЛАВИШУ...	PULSA UNA TECLA...	APERTE UMA TECLA...	TASTE DRÜCKEN...	APPUIE SUR UNE TOUCHE...	キーを押して...	키를 누르세요...
+için yeni tuşa bas	— press a new key	：按下新按键	— нажми новую клавишу	: pulsa una tecla nueva	: aperte uma nova tecla	: neue Taste drücken	: appuie sur une nouvelle touche	の新しいキーを押す	: 새 키를 누르세요
+vazgeç	cancel	取消	отмена	cancelar	cancelar	abbrechen	annuler	やめる	취소
+Değiştirmek istediğin tuşa tıkla. Aynı tuş başka yerdeyse ikisi yer değiştirir. Ok tuşları hep çalışır.	Click the key you want to change. If it's used elsewhere, the two swap. Arrow keys always work.	点击要更改的按键。若已被占用则互换。方向键始终可用。	Кликни по клавише, которую хочешь сменить. Если занята — поменяются местами. Стрелки работают всегда.	Haz clic en la tecla a cambiar. Si ya se usa, se intercambian. Las flechas siempre funcionan.	Clique na tecla que quer mudar. Se já estiver em uso, elas trocam. Setas sempre funcionam.	Klicke auf die Taste zum Ändern. Ist sie belegt, werden beide getauscht. Pfeiltasten gehen immer.	Clique sur la touche à changer. Si elle est déjà prise, elles s'échangent. Les flèches marchent toujours.	変更したいキーをクリック。重複時は入れ替え。矢印キーは常に有効。	바꿀 키를 클릭. 이미 쓰는 키면 서로 바뀐다. 방향키는 항상 작동.
+GELİŞTİRİCİ	DEVELOPER	开发者	РАЗРАБОТЧИК	DESARROLLADOR	DESENVOLVEDOR	ENTWICKLER	DÉVELOPPEUR	開発者	개발자
+PANELİ GİZLE	HIDE PANEL	隐藏面板	СКРЫТЬ ПАНЕЛЬ	OCULTAR PANEL	OCULTAR PAINEL	PANEL AUSBLENDEN	MASQUER LE PANNEAU	パネルを隠す	패널 숨기기
+ÖLÜMSÜZLÜK	IMMORTALITY	不死	БЕССМЕРТИЕ	INMORTALIDAD	IMORTALIDADE	UNSTERBLICHKEIT	IMMORTALITÉ	不死	무적
+İKİLİ GÖRÜNTÜ	DUAL VIEW	双视图	ДВОЙНОЙ ВИД	VISTA DOBLE	VISÃO DUPLA	DOPPELANSICHT	DOUBLE VUE	二画面	이중 화면
+SONRAKİ BÖLÜM	NEXT CHAPTER	下一章	СЛЕД. ГЛАВА	SIGUIENTE CAPÍTULO	PRÓXIMO CAPÍTULO	NÄCHSTES KAPITEL	CHAPITRE SUIVANT	次の章	다음 장
+BAŞTAN BAŞLAT	RESTART	重新开始	ЗАНОВО	REINICIAR	REINICIAR	NEU STARTEN	RECOMMENCER	最初から	처음부터
+ÖNCEKİ BÖLÜM	PREVIOUS CHAPTER	上一章	ПРЕД. ГЛАВА	CAPÍTULO ANTERIOR	CAPÍTULO ANTERIOR	VORHERIGES KAPITEL	CHAPITRE PRÉCÉDENT	前の章	이전 장
+ROL DEĞİŞTİR	SWAP ROLES	交换角色	СМЕНИТЬ РОЛЬ	CAMBIAR ROL	TROCAR PAPEL	ROLLE TAUSCHEN	CHANGER DE RÔLE	役割交代	역할 교체
+HARİTA RENKLERİ	MAP COLORS	地图颜色	ЦВЕТА КАРТЫ	COLORES DEL MAPA	CORES DO MAPA	KARTENFARBEN	COULEURS DE LA CARTE	マップの色	지도 색상
+karanlıkta koşar	runs in the dark	在黑暗中奔跑	бежит во тьме	corre a oscuras	corre no escuro	rennt im Dunkeln	court dans le noir	暗闇を走る	어둠 속을 달린다
+geleceği görür	sees the future	预见未来	видит будущее	ve el futuro	vê o futuro	sieht die Zukunft	voit le futur	未来を見る	미래를 본다
+ODA KODUYLA	WITH ROOM CODE	使用房间码	ПО КОДУ КОМНАТЫ	CON CÓDIGO DE SALA	COM CÓDIGO DA SALA	MIT RAUMCODE	AVEC CODE DE SALON	ルームコードで	방 코드로
+ODA KUR	CREATE ROOM	创建房间	СОЗДАТЬ КОМНАТУ	CREAR SALA	CRIAR SALA	RAUM ERSTELLEN	CRÉER UN SALON	ルーム作成	방 만들기
+KATIL	JOIN	加入	ВОЙТИ	UNIRSE	ENTRAR	BEITRETEN	REJOINDRE	参加	참가
+AYNI AĞ	SAME NETWORK	同一网络	ОДНА СЕТЬ	MISMA RED	MESMA REDE	GLEICHES NETZ	MÊME RÉSEAU	同じネットワーク	같은 네트워크
+IP adresi	IP address	IP地址	IP-адрес	Dirección IP	Endereço IP	IP-Adresse	Adresse IP	IPアドレス	IP 주소
+OYUN	GAME	游戏	ИГРА	JUEGO	JOGO	SPIEL	JEU	ゲーム	게임
+NASIL OYNANIR	HOW TO PLAY	玩法	КАК ИГРАТЬ	CÓMO JUGAR	COMO JOGAR	SPIELANLEITUNG	COMMENT JOUER	遊び方	플레이 방법
+EKİP	CREDITS	制作团队	КОМАНДА	CRÉDITOS	CRÉDITOS	TEAM	ÉQUIPE	クレジット	제작진
+AYARLAR	SETTINGS	设置	НАСТРОЙКИ	AJUSTES	CONFIGURAÇÕES	EINSTELLUNGEN	PARAMÈTRES	設定	설정
+TEK KİŞİLİK	SINGLE PLAYER	单人	ОДИНОЧНАЯ ИГРА	UN JUGADOR	UM JOGADOR	EINZELSPIELER	SOLO	シングル	싱글 플레이
+GERİ	BACK	返回	НАЗАД	ATRÁS	VOLTAR	ZURÜCK	RETOUR	戻る	뒤로
+SINIF PROJESİ	CLASS PROJECT	课堂项目	УЧЕБНЫЙ ПРОЕКТ	PROYECTO DE CLASE	PROJETO DE TURMA	KLASSENPROJEKT	PROJET DE CLASSE	授業プロジェクト	수업 프로젝트
+SES	SOUND	音效	ЗВУК	SONIDO	SOM	SOUND	SON	サウンド	사운드
+KODLAMA	PROGRAMMING	编程	ПРОГРАММИРОВАНИЕ	PROGRAMACIÓN	PROGRAMAÇÃO	PROGRAMMIERUNG	PROGRAMMATION	プログラム	프로그래밍
+ASSETLER	ASSETS	素材	АССЕТЫ	RECURSOS	ASSETS	ASSETS	RESSOURCES	アセット	에셋
+KULLANILAN ASSETLER	ASSETS USED	使用的素材	ИСПОЛЬЗОВАННЫЕ АССЕТЫ	RECURSOS USADOS	ASSETS USADOS	VERWENDETE ASSETS	RESSOURCES UTILISÉES	使用アセット	사용한 에셋
+RPG karakterleri	RPG characters	RPG角色	RPG-персонажи	personajes RPG	personagens RPG	RPG-Charaktere	personnages RPG	RPGキャラクター	RPG 캐릭터
+zindan meşalesi	dungeon torch	地牢火把	факел подземелья	antorcha de mazmorra	tocha de masmorra	Kerkerfackel	torche de donjon	ダンジョンの松明	던전 횃불
+Oynadığınız için teşekkürler!	Thanks for playing!	感谢游玩！	Спасибо за игру!	¡Gracias por jugar!	Obrigado por jogar!	Danke fürs Spielen!	Merci d'avoir joué !	プレイありがとう！	플레이해 줘서 고마워!
+TERCİHLER	PREFERENCES	偏好设置	ПАРАМЕТРЫ	PREFERENCIAS	PREFERÊNCIAS	OPTIONEN	PRÉFÉRENCES	環境設定	환경 설정
+BU BİLGİSAYAR	THIS COMPUTER	本机	ЭТОТ КОМПЬЮТЕР	ESTE EQUIPO	ESTE COMPUTADOR	DIESER COMPUTER	CET ORDINATEUR	このPC	이 컴퓨터
+GENEL SES	MASTER VOLUME	主音量	ОБЩАЯ ГРОМКОСТЬ	VOLUMEN GENERAL	VOLUME GERAL	GESAMTLAUTSTÄRKE	VOLUME GÉNÉRAL	マスター音量	전체 볼륨
+MÜZİK	MUSIC	音乐	МУЗЫКА	MÚSICA	MÚSICA	MUSIK	MUSIQUE	音楽	음악
+ARAYÜZ SESLERİ	UI SOUNDS	界面音效	ЗВУКИ ИНТЕРФЕЙСА	SONIDOS DE INTERFAZ	SONS DA INTERFACE	UI-SOUNDS	SONS D'INTERFACE	UI効果音	UI 사운드
+KONTROL	CONTROLS	操作	УПРАВЛЕНИЕ	CONTROLES	CONTROLES	STEUERUNG	CONTRÔLES	操作	조작
+FARE HASSASİYETİ	MOUSE SENSITIVITY	鼠标灵敏度	ЧУВСТВИТЕЛЬНОСТЬ МЫШИ	SENSIBILIDAD DEL RATÓN	SENSIBILIDADE DO MOUSE	MAUSEMPFINDLICHKEIT	SENSIBILITÉ SOURIS	マウス感度	마우스 감도
+GÖRÜNTÜ	DISPLAY	显示	ЭКРАН	PANTALLA	TELA	ANZEIGE	AFFICHAGE	表示	화면
+TAM EKRAN	FULLSCREEN	全屏	ПОЛНЫЙ ЭКРАН	PANTALLA COMPLETA	TELA CHEIA	VOLLBILD	PLEIN ÉCRAN	フルスクリーン	전체 화면
+EĞİTİM İPUÇLARI	TUTORIAL TIPS	教学提示	ПОДСКАЗКИ	CONSEJOS	DICAS	TIPPS	ASTUCES	チュートリアルヒント	튜토리얼 팁
+ERİŞİLEBİLİRLİK	ACCESSIBILITY	无障碍	ДОСТУПНОСТЬ	ACCESIBILIDAD	ACESSIBILIDADE	BARRIEREFREIHEIT	ACCESSIBILITÉ	アクセシビリティ	접근성
+DİL	LANGUAGE	语言	ЯЗЫК	IDIOMA	IDIOMA	SPRACHE	LANGUE	言語	언어
+DİL / LANGUAGE	LANGUAGE	语言 / LANGUAGE	ЯЗЫК / LANGUAGE	IDIOMA / LANGUAGE	IDIOMA / LANGUAGE	SPRACHE / LANGUAGE	LANGUE / LANGUAGE	言語 / LANGUAGE	언어 / LANGUAGE
+RENK KÖRÜ MODU	COLORBLIND MODE	色盲模式	РЕЖИМ ДЛЯ ДАЛЬТОНИКОВ	MODO DALTÓNICO	MODO DALTÔNICO	FARBENBLIND-MODUS	MODE DALTONIEN	色覚サポート	색맹 모드
+TUŞLARI DEĞİŞTİR	REBIND KEYS	更改按键	ПЕРЕНАЗНАЧИТЬ	CAMBIAR TECLAS	MUDAR TECLAS	TASTEN ÄNDERN	CHANGER LES TOUCHES	キー設定	키 변경
+TUŞLAR	KEYS	按键	КЛАВИШИ	TECLAS	TECLAS	TASTEN	TOUCHES	キー	키
+VARSAYILAN	DEFAULT	默认	ПО УМОЛЧАНИЮ	PREDETERMINADO	PADRÃO	STANDARD	PAR DÉFAUT	初期設定	기본값
+TAMAM	OK	确定	ОК	ACEPTAR	OK	OK	OK	OK	확인
+İKİ OYUNCUDA DA DURDU	PAUSED FOR BOTH PLAYERS	双方均已暂停	ПАУЗА У ОБОИХ	PAUSA PARA AMBOS	PAUSADO PARA AMBOS	FÜR BEIDE PAUSIERT	EN PAUSE POUR LES DEUX	両者一時停止	두 플레이어 모두 일시정지
+DURAKLATILDI	PAUSED	已暂停	ПАУЗА	EN PAUSA	PAUSADO	PAUSIERT	EN PAUSE	一時停止	일시정지
+Oyun iki oyuncuda da durdu. İkiniz de DEVAM'a basınca {0} saniye sonra kaldığınız yerden sürer.	The game is paused for both. When you both press CONTINUE, it resumes after {0} s.	双方游戏均已暂停。两人都点击继续后，{0}秒后从原处继续。	Игра на паузе у обоих. Когда оба нажмёте ПРОДОЛЖИТЬ, через {0} с игра продолжится.	El juego está en pausa para ambos. Cuando los dos pulséis CONTINUAR, sigue tras {0} s.	O jogo pausou para ambos. Quando os dois apertarem CONTINUAR, volta após {0} s.	Das Spiel ist für beide pausiert. Drückt ihr beide WEITER, geht es nach {0} s weiter.	Le jeu est en pause pour les deux. Quand vous appuyez tous deux sur CONTINUER, il reprend après {0} s.	両者で一時停止中。二人とも続けるを押すと{0}秒後に再開。	두 명 모두 일시정지. 둘 다 계속을 누르면 {0}초 후 재개.
+ANA MENÜ	MAIN MENU	主菜单	ГЛАВНОЕ МЕНЮ	MENÚ PRINCIPAL	MENU PRINCIPAL	HAUPTMENÜ	MENU PRINCIPAL	メインメニュー	메인 메뉴
+PROFİL	PROFILE	个人资料	ПРОФИЛЬ	PERFIL	PERFIL	PROFIL	PROFIL	プロフィール	프로필
+fotoğrafa tıkla	click the photo	点击照片	нажми на фото	haz clic en la foto	clique na foto	Foto anklicken	clique sur la photo	写真をクリック	사진 클릭
+KALDIR	REMOVE	移除	УДАЛИТЬ	QUITAR	REMOVER	ENTFERNEN	RETIRER	削除	삭제
+OYUNCU ADI	PLAYER NAME	玩家名称	ИМЯ ИГРОКА	NOMBRE	NOME DO JOGADOR	SPIELERNAME	NOM DU JOUEUR	プレイヤー名	플레이어 이름
+ADINI YAZ	ENTER YOUR NAME	输入名称	ВВЕДИ ИМЯ	ESCRIBE TU NOMBRE	DIGITE SEU NOME	NAMEN EINGEBEN	ENTRE TON NOM	名前を入力	이름 입력
+LEVEL	LEVEL	等级	УРОВЕНЬ	NIVEL	NÍVEL	LEVEL	NIVEAU	レベル	레벨
+RÜTBE	RANK	军衔	РАНГ	RANGO	PATENTE	RANG	RANG	称号	계급
+İSTATİSTİKLER	STATISTICS	统计	СТАТИСТИКА	ESTADÍSTICAS	ESTATÍSTICAS	STATISTIKEN	STATISTIQUES	統計	통계
+TUR	ROUNDS	回合	РАУНДЫ	RONDAS	RODADAS	RUNDEN	MANCHES	ラウンド	라운드
+KAÇIŞ	ESCAPES	逃脱	ПОБЕГИ	HUIDAS	FUGAS	FLUCHTEN	ÉVASIONS	脱出	탈출
+ÖLÜM	DEATHS	死亡	СМЕРТИ	MUERTES	MORTES	TODE	MORTS	死亡	사망
+EN YÜKSEK SEVİYE	HIGHEST LEVEL	最高关卡	ЛУЧШИЙ УРОВЕНЬ	NIVEL MÁS ALTO	NÍVEL MAIS ALTO	HÖCHSTES LEVEL	NIVEAU MAX	最高レベル	최고 레벨
+EN HIZLI ÇIKIŞ	FASTEST EXIT	最快逃脱	ЛУЧШИЙ ВЫХОД	SALIDA MÁS RÁPIDA	SAÍDA MAIS RÁPIDA	SCHNELLSTER AUSGANG	SORTIE LA PLUS RAPIDE	最速脱出	최단 탈출
+OYUN SÜRESİ	PLAYTIME	游戏时长	ВРЕМЯ В ИГРЕ	TIEMPO JUGADO	TEMPO DE JOGO	SPIELZEIT	TEMPS DE JEU	プレイ時間	플레이 시간
+EN ÇOK ÖLDÜREN	DEADLIEST	最致命	САМОЕ СМЕРТОНОСНОЕ	MÁS LETAL	MAIS LETAL	TÖDLICHSTE FALLE	LE PLUS MORTEL	最多の死因	최다 사망 원인
+BAŞARIMLAR	ACHIEVEMENTS	成就	ДОСТИЖЕНИЯ	LOGROS	CONQUISTAS	ERFOLGE	SUCCÈS	実績	업적
+SIFIRLA	RESET	重置	СБРОС	RESTABLECER	REDEFINIR	ZURÜCKSETZEN	RÉINITIALISER	リセット	초기화
+LOBİ	LOBBY	大厅	ЛОББИ	LOBBY	LOBBY	LOBBY	SALON	ロビー	로비
+KARAKTERİNİ SEÇ	CHOOSE YOUR CHARACTER	选择角色	ВЫБЕРИ ПЕРСОНАЖА	ELIGE PERSONAJE	ESCOLHA SEU PERSONAGEM	WÄHLE DEINEN CHARAKTER	CHOISIS TON PERSONNAGE	キャラクター選択	캐릭터 선택
+KARAKTERLER	CHARACTERS	角色	ПЕРСОНАЖИ	PERSONAJES	PERSONAGENS	CHARAKTERE	PERSONNAGES	キャラクター	캐릭터
+Tüm karakterler aynı hızda koşar	All characters run at the same speed	所有角色速度相同	Все персонажи бегают одинаково	Todos corren a la misma velocidad	Todos correm na mesma velocidade	Alle Charaktere laufen gleich schnell	Tous les personnages courent à la même vitesse	全キャラ同じ速さ	모든 캐릭터 속도 동일
+fareyle sürükleyip döndürebilirsin	drag with the mouse to rotate	用鼠标拖动旋转	крути мышью	arrastra con el ratón para girar	arraste com o mouse para girar	mit der Maus ziehen zum Drehen	glisse à la souris pour tourner	マウスでドラッグして回転	마우스로 드래그해 회전
+GÖRÜNÜM	APPEARANCE	外观	ВНЕШНИЙ ВИД	APARIENCIA	APARÊNCIA	AUSSEHEN	APPARENCE	外観	외형
+FENER IŞIĞI	LANTERN LIGHT	提灯光	СВЕТ ФОНАРЯ	LUZ DEL FAROL	LUZ DA LANTERNA	LATERNENLICHT	LUMIÈRE DE LANTERNE	ランタンの光	랜턴 빛
+koşucuyken	as runner	跑者时	бегуном	como corredor	como corredor	als Läufer	en coureur	ランナー時	러너일 때
+İŞARET & YOL	MARK & PATH	标记与路线	МЕТКА И ПУТЬ	MARCA Y CAMINO	MARCA E CAMINHO	MARKIERUNG & WEG	MARQUE & CHEMIN	マーク＆道	표시 & 길
+Level atladıkça yeni renkler açılır.	New colors unlock as you level up.	升级会解锁新颜色。	С уровнями открываются новые цвета.	Subiendo de nivel desbloqueas colores.	Novas cores desbloqueiam ao subir de nível.	Mit jedem Level werden neue Farben frei.	De nouvelles couleurs se débloquent en montant de niveau.	レベルアップで新色解放。	레벨이 오르면 새 색이 열린다.
+ODA	ROOM	房间	КОМНАТА	SALA	SALA	RAUM	SALON	ルーム	방
+OYUN MODU	GAME MODE	游戏模式	РЕЖИМ ИГРЫ	MODO DE JUEGO	MODO DE JOGO	SPIELMODUS	MODE DE JEU	ゲームモード	게임 모드
+İŞ BİRLİĞİ	CO-OP	合作	КООПЕРАТИВ	COOPERATIVO	COOPERATIVO	KOOP	COOPÉRATION	協力	협동
+BAŞLAT	START	开始	СТАРТ	EMPEZAR	INICIAR	STARTEN	LANCER	スタート	시작
+HIZLI SOHBET	QUICK CHAT	快捷聊天	БЫСТРЫЙ ЧАТ	CHAT RÁPIDO	CHAT RÁPIDO	SCHNELLCHAT	CHAT RAPIDE	クイックチャット	빠른 채팅
+AYRIL	LEAVE	离开	ВЫЙТИ	SALIR	SAIR	VERLASSEN	QUITTER	退出	나가기
+GIF KAYDET	SAVE GIF	保存GIF	СОХРАНИТЬ GIF	GUARDAR GIF	SALVAR GIF	GIF SPEICHERN	ENREGISTRER GIF	GIF保存	GIF 저장
+TUR ÖZETİ	ROUND SUMMARY	回合总结	ИТОГИ РАУНДА	RESUMEN DE RONDA	RESUMO DA RODADA	RUNDENÜBERSICHT	RÉSUMÉ DE MANCHE	ラウンド概要	라운드 요약
+SONUÇ	RESULT	结果	ИТОГ	RESULTADO	RESULTADO	ERGEBNIS	RÉSULTAT	結果	결과
+SÜRE	TIME	用时	ВРЕМЯ	TIEMPO	TEMPO	ZEIT	TEMPS	時間	시간
+TUZAK YANINDAN GEÇİŞ	NEAR MISSES	擦肩而过	ПРОХОДЫ У ЛОВУШЕК	TRAMPAS ESQUIVADAS	ARMADILHAS EVITADAS	KNAPP VORBEI	PIÈGES FRÔLÉS	罠すれすれ	아슬아슬 통과
+TOPLANAN PİL	BATTERIES	电池收集	БАТАРЕИ	PILAS	PILHAS	BATTERIEN	PILES	電池	배터리
+SİNYAL	SIGNAL	信号	СИГНАЛ	SEÑAL	SINAL	SIGNAL	SIGNAL	合図	신호
+SAKLANMA	HIDING	躲藏	УКРЫТИЯ	ESCONDITES	ESCONDERIJOS	VERSTECKEN	CACHETTES	隠れ	숨기
+BAĞLANILIYOR	CONNECTING	连接中	ПОДКЛЮЧЕНИЕ	CONECTANDO	CONECTANDO	VERBINDE	CONNEXION	接続中	연결 중
+karanlık labirentte sadece fenerinin aydınlattığını görür; tuzakları ancak dibine gelince görür ama	sees only what the lantern lights in the dark maze; spots traps only up close, but	在黑暗迷宫中只看到提灯照亮处；只有靠近才看到陷阱，但能	в тёмном лабиринте видит лишь свет фонаря; ловушки замечает только вплотную, но	en el laberinto oscuro solo ve lo que alumbra su farol; ve las trampas solo de cerca, pero	no labirinto escuro só vê o que a lanterna ilumina; vê armadilhas só de perto, mas	sieht im dunklen Labyrinth nur das Laternenlicht; Fallen erst ganz nah, aber	ne voit dans le labyrinthe que ce qu'éclaire sa lanterne ; voit les pièges de près seulement, mais	暗い迷宮でランタンの光だけを見る。罠は間近でしか見えないが	어두운 미로에서 랜턴 빛만 본다; 함정은 바로 앞에서야 보이지만
+sesini duyar	hears their sound	听到声音	слышит их звук	oye su sonido	ouve o som	hört ihr Geräusch	entend leur son	音は聞こえる	소리를 듣는다
+Pilleri topla, gerekirse	Collect batteries; if needed use	收集电池，必要时用	Собирай батареи, при нужде	Recoge pilas; si hace falta usa	Pegue pilhas; se precisar use	Sammle Batterien; notfalls	Ramasse des piles ; si besoin	電池を拾い、必要なら	배터리를 모으고, 필요하면
+ile bir kez	once	一次	один раз	una vez	uma vez	einmal	une fois	で一度	로 한 번
+bütün haritayı yukarıdan ama	sees the whole map from above but	从上方看整张地图，但是	видит всю карту сверху, но	ve todo el mapa desde arriba pero	vê o mapa todo de cima, mas	sieht die ganze Karte von oben, aber	voit toute la carte d'en haut mais	マップ全体を上から、しかも	지도 전체를 위에서, 그것도
+{0} SANİYE İLERİDEN	{0} SECONDS AHEAD	{0}秒后的	на {0} СЕКУНД ВПЕРЁД	{0} SEGUNDOS ADELANTADO	{0} SEGUNDOS À FRENTE	{0} SEKUNDEN VORAUS	avec {0} SECONDES D'AVANCE	{0}秒先を	{0}초 앞서
+görür. Tıkla	. Click	。点击	. Клик	. Clic	. Clique	. Klick	. Clic	見る。クリック	본다. 클릭
+işaret	mark	标记	метка	marca	marca	Markierung	marque	マーク	표시
+, sürükle	, drag	，拖动	, тяни	, arrastra	, arraste	, ziehen	, glisse	、ドラッグ	, 드래그
+. Her yardım	. Every help costs	。每次帮助消耗	. Любая помощь тратит	. Cada ayuda gasta	. Toda ajuda gasta	. Jede Hilfe kostet	. Chaque aide coûte	。補助は	. 모든 도움은
+harcar, enerji kendiliğinden dolar.	; energy refills on its own.	，能量会自动恢复。	, энергия восполняется сама.	; la energía se recarga sola.	; a energia recarrega sozinha.	; Energie füllt sich selbst auf.	; l'énergie se recharge seule.	を消費し、自然回復する。	를 쓰며 저절로 찬다.
+ZAMAN	TIME	时间	ВРЕМЯ	TIEMPO	TEMPO	ZEIT	TEMPS	時間	시간
+koşucu	runner	跑者	бегун	corredor	corredor	Läufer	coureur	ランナー	러너
+bırakır, ölürse orada dirilir ama zaman {0} sn ileri atlar.	drops one; on death respawns there but time jumps {0} s.	放下，死后在那里复活，但时间前跳{0}秒。	ставит; умерев, возрождается там, но время прыгает на {0} с.	lo deja; al morir reaparece ahí, pero el tiempo salta {0} s.	coloca; ao morrer renasce lá, mas o tempo pula {0} s.	setzt ihn; stirbt er, startet er dort, aber die Zeit springt {0} s.	la pose ; s'il meurt il renaît là, mais le temps saute de {0} s.	を置く。死ぬとそこで復活するが時間が{0}秒進む。	를 놓는다; 죽으면 거기서 부활하지만 시간이 {0}초 뛴다.
+Sağ tık	Right-click	右键	Правый клик	Clic derecho	Clique direito	Rechtsklick	Clic droit	右クリック	우클릭
+Rehber gördüğü andan itibaren bir tuzağı	: the guide, from the moment seen,	：向导从所见时刻起	: проводник с видимого момента	: el guía, desde el momento visto,	: o guia, a partir do momento visto,	: Der Führer friert eine Falle ab dem gesehenen Moment	: le guide, dès le moment vu,	：ガイドは見ている時点から罠を	: 가이드는 보이는 순간부터 함정을
+DONDURUR	FREEZES a trap	冻结陷阱	ЗАМОРАЖИВАЕТ ловушку	CONGELA una trampa	CONGELA uma armadilha	EIN	GÈLE un piège	凍結する	얼린다
+Yankı kapısı	The echo door	回声门	Дверь эха	La puerta eco	A porta eco	Die Echo-Tür	La porte écho	エコー扉は	메아리 문은
+sadece koşucunun birkaç saniye önceki	opens only when the runner's echo from a few seconds ago	只有跑者几秒前的	открывается, лишь когда эхо бегуна	se abre solo cuando el eco del corredor	só abre quando o eco do corredor	öffnet sich nur, wenn das Echo des Läufers	ne s'ouvre que lorsque l'écho du coureur	ランナーの数秒前の	러너의 몇 초 전
+plakaya basınca açılır.	steps on the plate.	踩上压板时打开。	наступит на плиту.	pisa la placa.	pisa na placa.	die Platte betritt.	marche sur la plaque.	がプレートを踏むと開く。	가 판을 밟으면 열린다.
+Arada bir Rehber'in gördüğü gelecek	Now and then the future the guide sees	向导看到的未来偶尔会	Иногда будущее, видимое проводнику,	A veces el futuro que ve el guía	De vez em quando o futuro que o guia vê	Ab und zu	Parfois le futur vu par le guide	時々ガイドの見る未来が	가끔 가이드가 보는 미래가
+KIRILIR	FRACTURES	破裂	ЛОМАЕТСЯ	SE FRACTURA	SE PARTE	BRICHT die Zukunft des Führers	SE FRACTURE	割れ	깨지고
+ve bazı tuzaklar yalan söyler.	and some traps lie.	，有些陷阱会说谎。	и некоторые ловушки лгут.	y algunas trampas mienten.	e algumas armadilhas mentem.	und manche Fallen lügen.	et certains pièges mentent.	、一部の罠は嘘をつく。	일부 함정은 거짓말을 한다.
+Anahtar, sahte çıkış, zamanlı kapılar, kovalayan	Key, fake exit, timed doors, a chasing	钥匙、假出口、定时门、追逐的	Ключ, ложный выход, двери по таймеру, преследующая	Llave, salida falsa, puertas temporizadas, una	Chave, saída falsa, portas temporizadas, uma	Schlüssel, falscher Ausgang, Zeittüren, ein jagender	Clé, fausse sortie, portes minutées, une	鍵、偽の出口、時限扉、追ってくる	열쇠, 가짜 출구, 시간제 문, 쫓아오는
+(mor köşelere saklan),	(hide in purple corners),	（躲进紫色角落），	(прячься в фиолетовых углах),	(escóndete en rincones morados),	(esconda-se nos cantos roxos),	(in lila Ecken verstecken),	(cache-toi dans les coins violets),	（紫の隅に隠れろ）、	(보라색 구석에 숨어),
+inip kalkan	rising and falling	升降的	поднимающиеся	que suben y bajan	que sobem e descem	sich hebende	qui montent et descendent	上下する	오르내리는
+mor duvarlar	purple walls	紫色墙	фиолетовые стены	muros morados	paredes roxas	lila Wände	murs violets	紫の壁	보라색 벽
+, Rehber'in göremediği	, the guide's unseen	，向导看不到的	, невидимая проводнику	, el invisible para el guía	, o invisível ao guia	, der für den Führer unsichtbare	, l'invisible pour le guide	、ガイドが見えない	, 가이드가 못 보는
+kör nokta	blind spot	盲区	слепая зона	punto ciego	ponto cego	tote Winkel	angle mort	死角	사각지대
+, fenerin söndüğü	, the lantern-killing	，提灯熄灭的	, гасящая фонарь	, la que apaga el farol	, a que apaga a lanterna	, die laternenlöschende	, la zone qui éteint la lanterne	、ランタンが消える	, 랜턴이 꺼지는
+karanlık bölge	dark zone	黑暗区域	тёмная зона	zona oscura	zona escura	Dunkelzone	zone sombre	暗黒地帯	어둠 지대
+ışık kristali	light crystal	光之水晶	кристалл света	cristal de luz	cristal de luz	Lichtkristall	cristal de lumière	光のクリスタル	빛 크리스탈
+bırakabilirsin.	can be dropped.	可放置。	можно поставить.	se puede soltar.	pode ser colocado.	kann gesetzt werden.	peut être posé.	を置ける。	을 놓을 수 있다.
+{0} can, her çıkışta seviye atlanır, roller değişir; önsezi kısalır	{0} lives, each exit levels up and swaps roles; foresight shrinks	{0}条命，每次逃脱升级并交换角色；预知缩短	{0} жизни, каждый выход — новый уровень и смена ролей; предчувствие сокращается	{0} vidas, cada salida sube de nivel y cambia roles; la previsión se acorta	{0} vidas, cada saída sobe de nível e troca papéis; o pressentimento encurta	{0} Leben, jeder Ausgang = Levelaufstieg und Rollentausch; Vorahnung schrumpft	{0} vies, chaque sortie fait monter de niveau et échanger les rôles ; la prémonition raccourcit	残機{0}、脱出ごとにレベルアップと役割交代。予知は短くなる	목숨 {0}개, 탈출할 때마다 레벨 업·역할 교체; 예감이 짧아진다
+Rehber bazı turlarda gizlice haindir ve bir kez	In some rounds the guide is secretly a traitor and can once use	某些回合向导秘密是叛徒，可用	Иногда проводник тайно предатель и один раз может	En algunas rondas el guía es traidor en secreto y una vez puede usar	Em algumas rodadas o guia é traidor em segredo e pode usar uma vez	Manchmal ist der Führer heimlich Verräter und kann einmal mit	Parfois le guide est secrètement traître et peut une fois avec	一部のラウンドでガイドは密かに裏切り者で、一度だけ	일부 라운드에서 가이드는 몰래 배신자이며 한 번
+ile sahte işaret koyabilir.	to place a fake mark.	放置一次假标记。	поставить ложную метку.	para poner una marca falsa.	para colocar uma marca falsa.	eine falsche Markierung setzen.	poser une fausse marque.	で偽マークを置ける。	로 가짜 표시를 놓을 수 있다.
+Koşucu şüphelenirse	If the runner is suspicious,	跑者怀疑时，	Если бегун подозревает,	Si el corredor sospecha,	Se o corredor suspeitar,	Ist der Läufer misstrauisch,	Si le coureur a un doute,	ランナーが疑ったら	러너가 의심하면
+'ye iki kez basıp SUÇLAR	press twice to ACCUSE	连按两次进行指控	нажми дважды — ОБВИНЕНИЕ	pulsa dos veces para ACUSAR	aperte duas vezes para ACUSAR	zweimal drücken zum BESCHULDIGEN	appuie deux fois pour ACCUSER	を2回押して告発	를 두 번 눌러 고발
+haklıysa +{0}, haksızsa −{0}.	right +{0}, wrong −{0}.	对了+{0}，错了−{0}。	прав +{0}, неправ −{0}.	acierto +{0}, error −{0}.	certo +{0}, errado −{0}.	richtig +{0}, falsch −{0}.	juste +{0}, faux −{0}.	正解+{0}、外れ−{0}。	맞으면 +{0}, 틀리면 −{0}.
+ODA KUR → kodu arkadaşına ver, o KATIL der.	CREATE ROOM → give the code to your friend, they JOIN.	创建房间 → 把房间码给好友，好友点加入。	СОЗДАТЬ КОМНАТУ → дай код другу, он жмёт ВОЙТИ.	CREAR SALA → da el código a tu amigo y que pulse UNIRSE.	CRIAR SALA → passe o código ao amigo, ele aperta ENTRAR.	RAUM ERSTELLEN → Code an Freund geben, er drückt BEITRETEN.	CRÉER UN SALON → donne le code à ton ami, il appuie sur REJOINDRE.	ルーム作成 → コードをフレンドに渡し参加してもらう。	방 만들기 → 친구에게 코드를 주면 참가.
+HOST → IP'yi arkadaşına ver.	HOST → give your IP to your friend.	主机 → 把IP给好友。	ХОСТ → дай IP другу.	HOST → da tu IP a tu amigo.	HOST → passe seu IP ao amigo.	HOST → gib deinem Freund die IP.	HÔTE → donne ton IP à ton ami.	ホスト → IPをフレンドに渡す。	호스트 → 친구에게 IP를 알려줘.
+ikiniz için de duraklat.	pause for both of you.	为双方暂停。	пауза для обоих.	pausa para los dos.	pausa para os dois.	für euch beide pausieren.	pause pour vous deux.	二人とも一時停止。	둘 다 일시정지.
+HAREKET	MOVE	移动	ДВИЖЕНИЕ	MOVER	MOVER	BEWEGEN	DÉPLACER	移動	이동
+BAK	LOOK	视角	ОБЗОР	MIRAR	OLHAR	UMSEHEN	REGARDER	視点	보기
+KİLİTLE	LOCK	锁定	ЗАХВАТ	BLOQUEAR	TRAVAR	SPERREN	VERROUILLER	ロック	고정
+BIRAK	DROP	放置	ПОСТАВИТЬ	SOLTAR	SOLTAR	SETZEN	POSER	置く	놓기
+ÇAPASI	ANCHOR	锚	ЯКОРЬ	ANCLA	ÂNCORA	ANKER	ANCRE	アンカー	앵커
+IŞIK	LIGHT	光之	СВЕТ	LUZ	LUZ	LICHT	LUMIÈRE	光の	빛
+KRİSTALİ	CRYSTAL	水晶	КРИСТАЛЛ	CRISTAL	CRISTAL	KRISTALL	CRISTAL	クリスタル	크리스탈
+(hain modu)	(traitor mode)	（叛徒模式）	(режим предателя)	(modo traidor)	(modo traidor)	(Verräter-Modus)	(mode traître)	（裏切りモード）	(배신자 모드)
+(rehber)	(guide)	（向导）	(проводник)	(guía)	(guia)	(Führer)	(guide)	（ガイド）	(가이드)
+SAHTE	FAKE	假	ЛОЖНАЯ	FALSA	FALSA	FALSCH	FAUSSE	偽	가짜
+İLERİYİ GÖRÜR	SEES AHEAD	预见未来	ВИДИТ ВПЕРЁД	VE EL FUTURO	VÊ À FRENTE	SIEHT VORAUS	VOIT L'AVENIR	先を見る	앞을 본다
+KARANLIKTA	IN THE DARK	黑暗中	ВО ТЬМЕ	A OSCURAS	NO ESCURO	IM DUNKELN	DANS LE NOIR	暗闇で	어둠 속에서
+{0} sn	{0} s	{0}秒	{0} с	{0} s	{0} s	{0} s	{0} s	{0}秒	{0}초
++{0} SN	+{0} S	+{0}秒	+{0} С	+{0} S	+{0} S	+{0} S	+{0} S	+{0}秒	+{0}초
+{0} SN	{0} S	{0}秒	{0} С	{0} S	{0} S	{0} S	{0} S	{0}秒	{0}초
+{0} → {0} → {0} SN.	{0} → {0} → {0} S.	{0} → {0} → {0} 秒。	{0} → {0} → {0} С.	{0} → {0} → {0} S.	{0} → {0} → {0} S.	{0} → {0} → {0} S.	{0} → {0} → {0} S.	{0} → {0} → {0}秒。	{0} → {0} → {0}초.
+Sonraki	Next	下一个	Далее	Siguiente	Próximo	Weiter	Suivant	次	다음
+KAPI AÇIK / KAPALI	DOOR OPEN / CLOSED	门 开 / 关	ДВЕРЬ ОТКРЫТА / ЗАКРЫТА	PUERTA ABIERTA / CERRADA	PORTA ABERTA / FECHADA	TÜR OFFEN / ZU	PORTE OUVERTE / FERMÉE	扉 開 / 閉	문 열림 / 닫힘
+bugün herkese aynı harita. {0}	same map for everyone today. {0}	今天所有人同一张地图。{0}	сегодня у всех одна карта. {0}	hoy el mismo mapa para todos. {0}	hoje o mesmo mapa para todos. {0}	heute dieselbe Karte für alle. {0}	même carte pour tous aujourd'hui. {0}	今日は全員同じマップ。{0}	오늘은 모두 같은 지도. {0}
+{s} (LV {0})	{s} (LV {0})	{s}（LV {0}）	{s} (LV {0})	{s} (LV {0})	{s} (LV {0})	{s} (LV {0})	{s} (LV {0})	{s}（LV {0}）	{s} (LV {0})
+İLERİ	FORWARD	前进	ВПЕРЁД	ADELANTE	FRENTE	VORWÄRTS	AVANT	前進	앞으로
+SOL	LEFT	左	ВЛЕВО	IZQUIERDA	ESQUERDA	LINKS	GAUCHE	左	왼쪽
+SAĞ	RIGHT	右	ВПРАВО	DERECHA	DIREITA	RECHTS	DROITE	右	오른쪽
+(koşucu)	(runner)	（跑者）	(бегун)	(corredor)	(corredor)	(Läufer)	(coureur)	（ランナー）	(러너)
+(koşucu, hain modu)	(runner, traitor mode)	（跑者，叛徒模式）	(бегун, режим предателя)	(corredor, modo traidor)	(corredor, modo traidor)	(Läufer, Verräter-Modus)	(coureur, mode traître)	（ランナー、裏切りモード）	(러너, 배신자 모드)
+(hain rehber)	(traitor guide)	（叛徒向导）	(проводник-предатель)	(guía traidor)	(guia traidor)	(Verräter-Führer)	(guide traître)	（裏切りガイド）	(배신자 가이드)
+fareyle	with the mouse	用鼠标	мышью	con el ratón	com o mouse	mit der Maus	avec la souris	マウスで	마우스로
+rekorun	your best	你的最佳	твой рекорд	tu récord	seu recorde	dein Rekord	ton record	自己ベスト	내 기록
+Koşucu {s}!	The runner {s}!	跑者{s}！	Бегун {s}!	¡El corredor {s}!	O corredor {s}!	Der Läufer {s}!	Le coureur {s} !	ランナーは{s}！	러너가 {s}!

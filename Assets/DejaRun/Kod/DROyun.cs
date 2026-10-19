@@ -12,7 +12,7 @@ using UnityEngine;
 // 2. ADIM (sonra): Hain modu, Rehber işaretleri (ping / DUR-KOŞ sinyalleri).
 
 public enum Asama { Lobi = 0, Oyun = 1, TurSonu = 2, OyunBitti = 3 }
-public enum OyunModu { IsBirligi = 0, Hain = 1 }
+public enum OyunModu { IsBirligi = 0, Hain = 1, Sunum = 2, Egitim = 3, Gunluk = 4 }
 
 public class DROyun : NetworkBehaviour
 {
@@ -41,6 +41,8 @@ public class DROyun : NetworkBehaviour
     public NetworkVariable<FixedString512Bytes> Mesaj = new NetworkVariable<FixedString512Bytes>();
     public NetworkVariable<Vector3> KosucuPoz = new NetworkVariable<Vector3>(Vector3.zero);
     public NetworkVariable<float> KosucuPil = new NetworkVariable<float>(1f);
+    // Koşucunun baktığı yön (x = sağa sola, y = yukarı aşağı): Rehber onun gözünden görür
+    public NetworkVariable<Vector2> KosucuBakis = new NetworkVariable<Vector2>(new Vector2(0f, 10f));
     // Lobide seçilen karakterler (DRYerel.KarakterModeli sırası)
     public NetworkVariable<FixedString32Bytes> AdHost = new NetworkVariable<FixedString32Bytes>();
     public NetworkVariable<FixedString32Bytes> AdMisafir = new NetworkVariable<FixedString32Bytes>();
@@ -101,8 +103,11 @@ public class DROyun : NetworkBehaviour
     [Rpc(SendTo.ClientsAndHost)]
     void OyunBaslaYayinRpc() => OyunBasladiOlayi?.Invoke();
 
-    void Sonuc(int sonuc, int sebep) =>
+    void Sonuc(int sonuc, int sebep)
+    {
+        if (Tek) return; // sunum / eğitim / günlük turları profile ve rekora sayılmaz
         SonucYayinRpc(sonuc, sebep, TurZamani, Zorluk.Value, Mod == OyunModu.Hain, rehberHain);
+    }
 
     public NetworkVariable<int> KarakterHost = new NetworkVariable<int>(0);
     public NetworkVariable<int> KarakterMisafir = new NetworkVariable<int>(0);
@@ -123,6 +128,30 @@ public class DROyun : NetworkBehaviour
     bool rehberHain;
     public static bool BenimGorevimHain { get; private set; }
     public static int GorevTuru { get; private set; } = -1;
+
+    // ---- Sunum modu (geliştirici gösterimi)
+    public NetworkVariable<int> SunumBolum = new NetworkVariable<int>(1);
+    public NetworkVariable<bool> SunumOlumsuz = new NetworkVariable<bool>(false);
+    bool sunumHostRehber;
+    const ulong SUNUM_YOK = 9999; // tek kişi Rehber olunca koşucu yok
+    bool Sunum => Mod == OyunModu.Sunum;
+    // Tek kişiyle başlayabilen modlar: ölünce aynı yer baştan, can / puan yok
+    bool Tek => Mod == OyunModu.Sunum || Mod == OyunModu.Egitim || Mod == OyunModu.Gunluk;
+    public static event Action<float> GunlukBitti;   // süre
+    public static event Action GunlukDeneme;
+    // Sunum modunda ikinci oyuncu (hoca) oynamaz: serbest kamerayla izler
+    public bool BenIzleyiciyim => IsSpawned && Mod == OyunModu.Sunum && !IsServer;
+
+    // ---- Zaman çapası / hain suçlaması (herkes görür)
+    public NetworkVariable<bool> CapaVar = new NetworkVariable<bool>(false);
+    public NetworkVariable<Vector3> CapaPoz = new NetworkVariable<Vector3>(Vector3.zero);
+    public NetworkVariable<int> SuclamaDurum = new NetworkVariable<int>(0); // 0 yok, 1 haklıydı, 2 haksızdı
+    public static event Action<Vector3> Dirildi;
+    public static event Action<bool> SuclamaGeldi;
+    public static event Action<Vector2Int> DondurmaGeldi;
+    int kristalSayac, kosucuPozSeed;
+    bool sahteKullanildi, rehberIfsa;
+    double sonDondur = -100;
 
     // ---- Sunucu tarafı
     bool turBitti, oyunBitecek, sonrakiKosucuHost;
@@ -190,6 +219,13 @@ public class DROyun : NetworkBehaviour
         if (sayi < 2 && MisafirHazir.Value) MisafirHazir.Value = false;
 
         var a = SuAnkiAsama;
+        // Yeni harita kurulunca koşucunun ilk yeri = başlangıç karesi (harita şekli her tur değişir)
+        var dk = DRDunya.Ornek;
+        if (a == Asama.Oyun && dk != null && dk.Kurulu && dk.KurulanSeed == Seed.Value && kosucuPozSeed != Seed.Value)
+        {
+            kosucuPozSeed = Seed.Value;
+            KosucuPoz.Value = dk.KareMerkez(dk.Baslangic);
+        }
         DurakGuncelle(a);
         if (a == Asama.Oyun && !turBitti && !ZamanDurdu) GolgeGuncelle();
         if (a == Asama.Oyun && !turBitti && TurZamani > TurSuresi.Value)
@@ -214,7 +250,8 @@ public class DROyun : NetworkBehaviour
 
     public void SunucuOyunuBaslat()
     {
-        if (!IsServer || MisafirId() == ulong.MaxValue || !MisafirHazir.Value) return;
+        if (!IsServer) return;
+        if (!Tek && (MisafirId() == ulong.MaxValue || !MisafirHazir.Value)) return;
         PuanHost.Value = 0;
         PuanMisafir.Value = 0;
         Can.Value = Mod == OyunModu.Hain ? 1 : A.baslangicCan;
@@ -223,7 +260,15 @@ public class DROyun : NetworkBehaviour
         oyunBitecek = false;
         MisafirHazir.Value = false; // lobiye dönünce yeniden HAZIR'a basılsın
         sonrakiKosucuHost = IlkKosucuHost.Value;
-        OyunBaslaYayinRpc();
+        if (Sunum)
+        {
+            SunumBolum.Value = 1;
+            Zorluk.Value = DRSunum.Al(1).zorluk;
+            sunumHostRehber = false;
+        }
+        else if (Mod == OyunModu.Egitim) Zorluk.Value = 1;
+        else if (Mod == OyunModu.Gunluk) Zorluk.Value = DRGunluk.ZORLUK;
+        else OyunBaslaYayinRpc();
         YeniTur();
     }
 
@@ -240,15 +285,18 @@ public class DROyun : NetworkBehaviour
     void YeniTur()
     {
         ulong misafir = MisafirId();
-        if (misafir == ulong.MaxValue) { SunucuLobiyeDon(); return; }
+        if (misafir == ulong.MaxValue && !Tek) { SunucuLobiyeDon(); return; }
 
         Tur.Value++;
         bool kosucuHost = sonrakiKosucuHost;
         sonrakiKosucuHost = !sonrakiKosucuHost; // roller her tur değişir
-        KosucuId.Value = kosucuHost ? NetworkManager.ServerClientId : misafir;
+        if (Sunum) KosucuId.Value = SunumKosucu(misafir); // sunumda roller sadece F7 ile değişir
+        else if (Tek) KosucuId.Value = NetworkManager.ServerClientId; // eğitim / günlük: host koşar
+        else KosucuId.Value = kosucuHost ? NetworkManager.ServerClientId : misafir;
+        KosucuPoz.Value = new Vector3(A.kareBoyutu, 0f, A.kareBoyutu); // başlangıç karesi (1,1)
 
-        Seed.Value = UnityEngine.Random.Range(1, int.MaxValue);
-        TurSuresi.Value = A.TurSuresi(Zorluk.Value);
+        Seed.Value = Mod == OyunModu.Gunluk ? DRGunluk.Seed : UnityEngine.Random.Range(1, int.MaxValue);
+        TurSuresi.Value = Sunum || Mod == OyunModu.Egitim ? 999f : A.TurSuresi(Zorluk.Value);
         TurBaslangic.Value = Simdi + A.geriSayim;
         Mesaj.Value = default;
         turBitti = false;
@@ -260,9 +308,14 @@ public class DROyun : NetworkBehaviour
         KosucuSakli.Value = false;
         golgeYol.Clear();
         KosucuPil.Value = 1f;
+        CapaVar.Value = false;
+        SuclamaDurum.Value = 0;
+        kristalSayac = 0;
+        sahteKullanildi = rehberIfsa = false;
+        sonDondur = -100;
         AsamaNV.Value = (int)Asama.Oyun;
 
-        if (Mod == OyunModu.Hain)
+        if (Mod == OyunModu.Hain && misafir != ulong.MaxValue)
         {
             rehberHain = UnityEngine.Random.value < A.hainOlasiligi;
             ulong rehberId = kosucuHost ? misafir : NetworkManager.ServerClientId;
@@ -282,8 +335,8 @@ public class DROyun : NetworkBehaviour
 
     void PuanEkle(ulong id, int puan)
     {
-        if (id == NetworkManager.ServerClientId) PuanHost.Value += puan;
-        else PuanMisafir.Value += puan;
+        if (id == NetworkManager.ServerClientId) PuanHost.Value = Mathf.Max(0, PuanHost.Value + puan);
+        else PuanMisafir.Value = Mathf.Max(0, PuanMisafir.Value + puan);
     }
 
     string HainAciklama() => rehberHain
@@ -299,7 +352,7 @@ public class DROyun : NetworkBehaviour
             PuanEkle(kosucu, 2);
             if (!rehberHain) PuanEkle(rehber, 1);
         }
-        else if (rehberHain) PuanEkle(rehber, oldu ? 2 : 1);
+        else if (rehberHain) PuanEkle(rehber, oldu && !rehberIfsa ? 2 : 1); // suçlanıp yakalanan hain az kazanır
         Zorluk.Value++;
         if (Tur.Value >= A.hainTurSayisi) oyunBitecek = true;
         TurBitir(olay + HainAciklama() + (oyunBitecek ? "\nSon tur bitti!" : $"\nTur {Tur.Value}/{A.hainTurSayisi}. Roller değişiyor..."));
@@ -321,6 +374,8 @@ public class DROyun : NetworkBehaviour
             int h = PuanHost.Value, m = PuanMisafir.Value;
             Mesaj.Value = Yazi(h == m ? $"BERABERE!  {h} - {m}" : $"{(h > m ? "HOST" : "MİSAFİR")} KAZANDI!  {h} - {m}");
         }
+        else if (Mod == OyunModu.Egitim) Mesaj.Value = Yazi("EĞİTİM TAMAMLANDI!");
+        else if (Mod == OyunModu.Gunluk) Mesaj.Value = Yazi("GÜNLÜK MEYDAN OKUMA TAMAM! Yarın yeni harita.");
         else Mesaj.Value = Yazi($"{Zorluk.Value - 1} seviye geçtiniz!");
     }
 
@@ -337,6 +392,12 @@ public class DROyun : NetworkBehaviour
 
     void SureDoldu()
     {
+        if (Tek)
+        {
+            if (Mod == OyunModu.Gunluk) GunlukDenemeRpc();
+            TurBitir("Süre doldu!\nAynı harita, tekrar dene!");
+            return;
+        }
         Sonuc(2, -1);
         if (Mod == OyunModu.Hain) HainSonucu("Süre doldu!", false, false);
         else CanKaybet("Süre doldu!");
@@ -347,10 +408,11 @@ public class DROyun : NetworkBehaviour
         SuAnkiAsama == Asama.Oyun && !turBitti && p.Receive.SenderClientId == KosucuId.Value && TurZamani >= -0.5f;
 
     [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable)]
-    public void KosucuPozRpc(Vector3 poz, float pil, bool sakli, RpcParams p = default)
+    public void KosucuPozRpc(Vector3 poz, float pil, bool sakli, Vector2 bakis, RpcParams p = default)
     {
         if (p.Receive.SenderClientId != KosucuId.Value) return;
         KosucuPoz.Value = poz;
+        KosucuBakis.Value = bakis;
         if (KosucuSakli.Value != sakli) KosucuSakli.Value = sakli;
         if (Mathf.Abs(KosucuPil.Value - pil) > 0.01f) KosucuPil.Value = pil;
     }
@@ -378,6 +440,28 @@ public class DROyun : NetworkBehaviour
     public void CikisRpc(RpcParams p = default)
     {
         if (!Gecerli(p) || CikisKilitli) return;
+        if (Mod == OyunModu.Egitim)
+        {
+            oyunBitecek = true;
+            TurBitir("EĞİTİM TAMAMLANDI!\nArtık bir arkadaşınla gerçek oyuna hazırsın.");
+            return;
+        }
+        if (Mod == OyunModu.Gunluk)
+        {
+            oyunBitecek = true;
+            float sure = TurZamani;
+            GunlukYayinRpc(sure);
+            TurBitir($"GÜNLÜK MEYDAN OKUMA TAMAM!\nSüren: {sure:0.0} sn");
+            return;
+        }
+        if (Sunum)
+        {
+            int sonraki = SunumBolum.Value % DRSunum.Sayi + 1;
+            TurBitir($"BÖLÜM TAMAMLANDI!\nSıradaki: {DRSunum.Al(sonraki).ad}");
+            SunumBolum.Value = sonraki;
+            Zorluk.Value = DRSunum.Al(sonraki).zorluk;
+            return;
+        }
         Sonuc(0, -1);
         if (Mod == OyunModu.IsBirligi) CikisYayinRpc(Zorluk.Value, TurZamani, Tur.Value);
         if (Mod == OyunModu.Hain) { HainSonucu("ÇIKIŞA ULAŞILDI!", true, false); return; }
@@ -392,13 +476,131 @@ public class DROyun : NetworkBehaviour
         KosucuOldu(sebep);
     }
 
+    [Rpc(SendTo.ClientsAndHost)]
+    void GunlukYayinRpc(float sure) => GunlukBitti?.Invoke(sure);
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void GunlukDenemeRpc() => GunlukDeneme?.Invoke();
+
     void KosucuOldu(int sebep)
     {
+        if ((Mod == OyunModu.Egitim || Mod == OyunModu.Gunluk) && !CapaVar.Value)
+        {
+            if (Mod == OyunModu.Gunluk) GunlukDenemeRpc();
+            TurBitir("Koşucu " + Sebepler[Mathf.Clamp(sebep, 0, Sebepler.Length - 1)] + "!\n" +
+                     (Mod == OyunModu.Gunluk ? "Aynı harita, tekrar dene!" : "Sorun değil, tekrar dene!"));
+            return;
+        }
+        if (Sunum)
+        {
+            // Ölümsüzse ya da ortada koşucu yoksa tur bitmez
+            if (SunumOlumsuz.Value || KosucuId.Value == SUNUM_YOK)
+            {
+                if (sebep == 6 && DRDunya.Ornek != null) GolgePoz.Value = DRDunya.Ornek.KareMerkez(DRDunya.Ornek.GolgeBaslangic);
+                return;
+            }
+            if (!CapaVar.Value)
+            {
+                TurBitir("Koşucu " + Sebepler[Mathf.Clamp(sebep, 0, Sebepler.Length - 1)] + "!\nBölüm baştan başlıyor...");
+                return;
+            }
+        }
+        // Zaman çapası: ölmek yerine çapada diril, zaman ileri atlar
+        if (CapaVar.Value)
+        {
+            CapaVar.Value = false;
+            TurBaslangic.Value -= A.capaCezasi;
+            DirilRpc(CapaPoz.Value);
+            return;
+        }
         Sonuc(1, sebep);
         string olay = "Koşucu " + Sebepler[Mathf.Clamp(sebep, 0, Sebepler.Length - 1)] + "!";
         if (Mod == OyunModu.Hain) HainSonucu(olay, false, true);
         else CanKaybet(olay);
     }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void DirilRpc(Vector3 poz) => Dirildi?.Invoke(poz);
+
+    // ---------------------------------------------------------------- SUNUM KOMUTLARI
+    ulong SunumKosucu(ulong misafir)
+    {
+        // İkinci oyuncu izleyicidir; koşucu ya host ya da kimse (host Rehber gözüyle bakarken)
+        return sunumHostRehber ? SUNUM_YOK : NetworkManager.ServerClientId;
+    }
+
+    // 0 sonraki bölüm, 1 önceki, 2 baştan, 3 ölümsüz aç/kapa, 4 rol değiştir
+    [Rpc(SendTo.Server)]
+    public void SunumKomutRpc(int komut)
+    {
+        if (!Sunum || (SuAnkiAsama != Asama.Oyun && SuAnkiAsama != Asama.TurSonu)) return;
+        int b = SunumBolum.Value;
+        switch (komut)
+        {
+            case 0: b = b % DRSunum.Sayi + 1; break;
+            case 1: b = (b + DRSunum.Sayi - 2) % DRSunum.Sayi + 1; break;
+            case 2: break;
+            case 3: SunumOlumsuz.Value = !SunumOlumsuz.Value; return;
+            case 4:
+                sunumHostRehber = !sunumHostRehber;
+                KosucuId.Value = SunumKosucu(MisafirId());
+                CapaVar.Value = false;
+                return;
+            default: return;
+        }
+        SunumBolum.Value = b;
+        Zorluk.Value = DRSunum.Al(b).zorluk;
+        YeniTur();
+    }
+
+    // Koşucu zaman çapası bıraktı (turda bir kez)
+    [Rpc(SendTo.Server)]
+    public void CapaRpc(Vector3 poz, RpcParams p = default)
+    {
+        if (!Gecerli(p) || CapaVar.Value) return;
+        CapaPoz.Value = poz;
+        CapaVar.Value = true;
+    }
+
+    // Koşucu ışık kristali bıraktı
+    [Rpc(SendTo.Server)]
+    public void KristalRpc(Vector3 poz, RpcParams p = default)
+    {
+        if (!Gecerli(p) || kristalSayac >= A.kristalSayisi) return;
+        kristalSayac++;
+        KristalYayinRpc(poz);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void KristalYayinRpc(Vector3 poz)
+    {
+        DRDunya.Ornek?.KristalEkle(poz);
+        DRSes.Cal(DRSesTuru.Topla, 0.6f, 1.6f);
+    }
+
+    // Hain modu: koşucu Rehber'i suçlar (turda bir kez)
+    [Rpc(SendTo.Server)]
+    public void SuclaRpc(RpcParams p = default)
+    {
+        if (!Gecerli(p) || Mod != OyunModu.Hain || SuclamaDurum.Value != 0) return;
+        ulong kosucu = KosucuId.Value, rehber = RehberId();
+        if (rehberHain)
+        {
+            SuclamaDurum.Value = 1;
+            rehberIfsa = true;
+            PuanEkle(kosucu, A.suclamaOdul);
+        }
+        else
+        {
+            SuclamaDurum.Value = 2;
+            PuanEkle(kosucu, -A.suclamaCeza);
+            PuanEkle(rehber, 1);
+        }
+        SuclamaYayinRpc(rehberHain);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void SuclamaYayinRpc(bool hakli) => SuclamaGeldi?.Invoke(hakli);
 
     // ================================================================ DURAKLATMA
     [Rpc(SendTo.Server)]
@@ -520,11 +722,41 @@ public class DROyun : NetworkBehaviour
     {
         if (!RehberGecerli(p) || Simdi - sonIsaret < A.isaretAraligi) return;
         sonIsaret = Simdi;
-        IsaretYayinRpc(nokta);
+        IsaretYayinRpc(nokta, 0);
     }
 
     [Rpc(SendTo.ClientsAndHost)]
-    void IsaretYayinRpc(Vector3 nokta) => PingOlayi(nokta, 0);
+    void IsaretYayinRpc(Vector3 nokta, int tur) => PingOlayi(nokta, tur);
+
+    // Hain Rehber'in sahte işareti: turda bir kez, gerçeğinden zor ayırt edilir (tur = 1)
+    [Rpc(SendTo.Server)]
+    public void SahteIsaretRpc(Vector3 nokta, RpcParams p = default)
+    {
+        if (!RehberGecerli(p) || !rehberHain || sahteKullanildi) return;
+        sahteKullanildi = true;
+        IsaretYayinRpc(nokta, 1);
+    }
+
+    // Rehber bir tuzağı dondurur: Rehber'in GÖRDÜĞÜ zamandan itibaren (yani birkaç saniye sonra) çalışmaz
+    [Rpc(SendTo.Server)]
+    public void DondurRpc(int x, int y, RpcParams p = default)
+    {
+        var d = DRDunya.Ornek;
+        if (!RehberGecerli(p) || d == null || Simdi - sonDondur < A.dondurBekleme) return;
+        var k = new Vector2Int(x, y);
+        if (!d.TehlikeMi(k)) return;
+        sonDondur = Simdi;
+        float bas = TurZamani + Onsezi - 0.15f;
+        DondurYayinRpc(x, y, bas, bas + A.dondurSuresi);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    void DondurYayinRpc(int x, int y, float bas, float son)
+    {
+        var k = new Vector2Int(x, y);
+        DRDunya.Ornek?.Dondur(k, bas, son);
+        DondurmaGeldi?.Invoke(k);
+    }
 
     // Rehber haritaya yol çizdi: koşucu yerde parlayan izleri görür
     public static event Action<int[]> YolGeldi;
