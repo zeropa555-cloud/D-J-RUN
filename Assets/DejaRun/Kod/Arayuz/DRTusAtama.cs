@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRTusAtama.cs
+// Mekanik: Ayarlar > TUŞLAR: bir eyleme tıkla, yeni tuşa bas; ESC = vazgeç.
+// Neden:   Farklı klavye düzenleri ve erişilebilirlik için tuşları değiştirilebilir yapmak.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

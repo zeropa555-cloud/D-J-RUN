@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRKozmetikSecim.cs
+// Mekanik: Görünüm seçimi: fener ışığı ve işaret/yol rengi; renkler level ile açılır.
+// Neden:   Kozmetik açılımlarını oyuncuya seçtirmek için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

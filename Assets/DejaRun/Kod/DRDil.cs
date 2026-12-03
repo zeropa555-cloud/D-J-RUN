@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRDil.cs
+// Mekanik: Dil desteği: kaynak Türkçe, Resources/DRDil.txt tablosundan 9 dile çeviri; metinler
+//          parça parça çevrilir, zengin metin etiketleri korunur.
+// Neden:   Oyunu itch.io'da farklı dillerde oynanabilir yapmak; her yazıya ayrı anahtar vermeden
+//          çevirmek için.
+// ============================================================================
+
 using System;
 using System.Collections.Generic;
 using System.Text;

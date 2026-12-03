@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRZamanCizgisi.cs
+// Mekanik: Menüdeki zaman çizgisi: nokta ŞİMDİ'den +3 SN'ye akar, renk kehribardan camgöbeğine
+//          döner.
+// Neden:   Oyunun iki rolünü (şimdi ve +3 sn) tek bir görselle anlatmak için.
+// ============================================================================
+
 using UnityEngine;
 using UnityEngine.UI;
 

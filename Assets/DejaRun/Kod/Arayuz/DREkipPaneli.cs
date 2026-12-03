@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DREkipPaneli.cs
+// Mekanik: EKİP (jenerik) ekranı; isimler ayarlar dosyasından gelir.
+// Neden:   Takım üyelerini oyunda göstermek için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 

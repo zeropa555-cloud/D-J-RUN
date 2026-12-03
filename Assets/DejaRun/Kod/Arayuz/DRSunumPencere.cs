@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRSunumPencere.cs
+// Mekanik: Sağ üstteki küçük pencere: Rehber'de harita ya da Koşucu'nun gözü; Tab basılıyken büyür.
+// Neden:   Rehber'in hem haritayı hem Koşucu'nun gördüğünü takip edebilmesi için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 

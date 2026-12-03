@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRYankiEfekt.cs
+// Mekanik: Başlığın arkasındaki 'yankı' (déjà vu) efekti: yavaşça kayar, arada sıçrar.
+// Neden:   Oyunun adını ve zaman temasını menüde görselleştirmek için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Başlığın arkasındaki "yankı" (déjà vu): yavaşça kayar, arada bir sıçrar

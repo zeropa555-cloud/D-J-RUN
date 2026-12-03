@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRButonEfekt.cs
+// Mekanik: Çizgi buton efekti: üstüne gelince ışıklı şerit genişler, yazı kayar; seçili buton
+//          vurgulu kalır; geri butonları 'geri' sesi çalar.
+// Neden:   Menünün 'zaman çizgisi' tasarım diliyle tutarlı, canlı butonlar için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

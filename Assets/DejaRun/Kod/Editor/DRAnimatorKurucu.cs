@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRAnimatorKurucu.cs
+// Mekanik: Koşucu için Animator Controller'ı otomatik kurar: Bekle ↔ Koş (Hız parametresi), Ölüm ve
+//          Zafer tetikleyicileri.
+// Neden:   Animasyon klipleri değiştikçe controller'ı elle yeniden kurmamak için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;

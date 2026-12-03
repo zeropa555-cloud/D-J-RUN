@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRArayuzSesi.cs
+// Mekanik: Buton olmayan tıklanabilir parçalara (ayar kartları vb.) arayüz sesi.
+// Neden:   Tüm tıklanabilir öğelerin aynı sesi vermesi için.
+// ============================================================================
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

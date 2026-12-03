@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRDondur.cs
+// Mekanik: Simgeyi yavaşça döndürür, istenirse nabız gibi büyütüp küçültür.
+// Neden:   Yükleme ve vurgu simgeleri için basit bir animasyon.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Simgeyi yavaşça döndürür, istenirse nabız gibi büyütüp küçültür

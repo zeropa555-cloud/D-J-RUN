@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRYerelZaman.cs
+// Mekanik: Rollere göre zaman yetenekleri: Koşucu F = zaman çapası, R = ışık kristali; Rehber
+//          enerjiyle işaret/yol/sinyal, sağ tık = tuzak dondur; hain modunda sahte işaret ve
+//          suçlama.
+// Neden:   İki rolün birbirine muhtaç olması ve iletişimin oyunun kendisi olması için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

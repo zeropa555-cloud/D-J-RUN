@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRArayuz.cs
+// Mekanik: Arayüz yöneticisi: menü, lobi, oyun içi yazılar (HUD), Rehber sinyalleri ve tur sonu
+//          ekranı.
+// Neden:   Arayüz editörde kuruluyor, bu script sadece yönetiyor; paneller elle taşınsa da
+//          bağlantılar bozulmuyor.
+// ============================================================================
+
 using System;
 using TMPro;
 using Unity.Netcode;

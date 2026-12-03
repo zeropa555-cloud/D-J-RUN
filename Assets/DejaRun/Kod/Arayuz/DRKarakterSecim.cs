@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRKarakterSecim.cs
+// Mekanik: Karakter seçim ekranı: ortada dönen 3D karakter, ◀ ▶ ile gezilir.
+// Neden:   Oyuncunun kendi karakterini seçip oyuna bağlanması için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;

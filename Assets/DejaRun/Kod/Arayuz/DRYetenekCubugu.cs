@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRYetenekCubugu.cs
+// Mekanik: HUD yetenek çubuğu: her yetenek için tuş resmi, ad, kalan hak / maliyet / bekleme.
+// Neden:   Oyuncu hangi yeteneği ne zaman kullanabileceğini bir bakışta görsün diye.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

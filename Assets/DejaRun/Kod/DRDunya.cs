@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRDunya.cs
+// Mekanik: Labirent ve objeler: harita bir seed sayısından üretilir; tuzaklar zamana bağlı formülle
+//          çalışır (3 sn sonrasını göstermek = formüle şimdi + 3 vermek).
+// Neden:   Oyunun asıl fikri 'biri şimdiyi, diğeri geleceği görür'; tuzakları formülle yazmak bunu
+//          ağdan ekstra veri göndermeden mümkün kılıyor.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

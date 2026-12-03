@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRCeviri.cs
+// Mekanik: Bir TMP metnini seçili dile çevirir; kod metni değiştirirse yeni hâlini kaynak alıp
+//          tekrar çevirir.
+// Neden:   Sahnedeki tüm yazılara otomatik eklenir; çeviri için her yazıya kod yazmamak için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 

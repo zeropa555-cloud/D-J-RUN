@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DREgitim.cs
+// Mekanik: Eğitim kartı: adım adım görevler; biten adım yeşil olur, ölünce bile biten adımlar
+//          kalır.
+// Neden:   Asimetrik ve zamanla oynanan bir oyunu yeni oyuncuya parça parça öğretmek için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

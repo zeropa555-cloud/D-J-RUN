@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRYolIzi.cs
+// Mekanik: Rehber'in çizdiği yol: yerde sırayla yanan camgöbeği oklar, birkaç saniye sonra söner.
+// Neden:   Sesli konuşmadan da 'buradan git' diyebilmek için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

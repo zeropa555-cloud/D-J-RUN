@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRTercihler.cs
+// Mekanik: Oyuncunun bilgisayarındaki tercihler ve rekorlar: ses, hassasiyet, eğitim ipuçları, renk
+//          körü modu.
+// Neden:   Proje ayarlarına dokunmadan oyuncuya kişisel çarpanlar vermek; renk körü modu tuzakları
+//          renk yerine şekille de ayırt ettirir.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Oyuncunun kendi bilgisayarındaki tercihleri ve rekorları (PlayerPrefs'te saklanır)

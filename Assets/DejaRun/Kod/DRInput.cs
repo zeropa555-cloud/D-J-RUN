@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRInput.cs
+// Mekanik: Klavye/fare okuma ve tuş atama; yeni Input System ile çalışır, eskisine geçilirse de
+//          bozulmaz.
+// Neden:   Tüm girdiyi tek yerden okumak ve oyuncunun tuşları değiştirebilmesi için.
+// ============================================================================
+
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;

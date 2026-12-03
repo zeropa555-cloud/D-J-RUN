@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRProfilPaneli.cs
+// Mekanik: Profil paneli: oyuncu adı, fotoğraf, istatistikler, başarım rozetleri.
+// Neden:   İlerlemeyi oyuncuya göstermek için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

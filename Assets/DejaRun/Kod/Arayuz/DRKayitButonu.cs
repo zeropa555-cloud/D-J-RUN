@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRKayitButonu.cs
+// Mekanik: Tur sonu 'GIF KAYDET' butonu: son 8 saniyeyi kaydeder, durumu yazar.
+// Neden:   Kayıt özelliğini oyuncuya görünür yapmak için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

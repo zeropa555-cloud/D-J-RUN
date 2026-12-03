@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRKodGuncelleyici.cs
+// Mekanik: Editör aracı: yapıştırılan ya da _Yeni klasörüne bırakılan .cs dosyalarını aynı isimli
+//          eskisinin yerine koyar, eskisini yedekler.
+// Neden:   Takımda kod dosyalarını hızlı ve güvenli değiştirmek için (DECKORATE'teki aracın
+//          aynısı).
+// ============================================================================
+
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;

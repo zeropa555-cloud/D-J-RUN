@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRKayit.cs
+// Mekanik: Turu GIF olarak kaydetme: son ~8 saniye hep tutulur, F9 ya da tur sonunda GIF yazılır;
+//          kodlayıcı (palet + LZW) tamamen burada.
+// Neden:   Oyuncuların anlarını paylaşabilmesi (oyunun tanıtımı) için; dış paket kullanmadan.
+// ============================================================================
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

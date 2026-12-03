@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRSunum.cs
+// Mekanik: Sunum modu: tek kişiyle bile başlar, her bölüm bir mekaniği tek başına gösterir (F1-F7
+//          geliştirici tuşları).
+// Neden:   Hocaya ve jüriye iki oyuncu gerekmeden tüm mekanikleri sırayla gösterebilmek için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - SUNUM MODU (geliştirici / hocaya gösterim)

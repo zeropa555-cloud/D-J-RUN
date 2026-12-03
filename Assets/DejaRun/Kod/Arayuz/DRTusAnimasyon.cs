@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRTusAnimasyon.cs
+// Mekanik: Nasıl Oynanır ekranında tuş simgeleri sırayla 'basılır'.
+// Neden:   Kontrolleri metin okumadan anlatmak için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

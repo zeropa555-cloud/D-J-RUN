@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRNabiz.cs
+// Mekanik: Yazının saydamlığını nabız gibi açıp kapatır ('BAĞLANILIYOR' gibi).
+// Neden:   Bekleme durumlarını hareketle belli etmek için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 

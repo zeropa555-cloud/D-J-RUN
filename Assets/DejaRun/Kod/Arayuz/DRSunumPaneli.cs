@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRSunumPaneli.cs
+// Mekanik: Sunum modu paneli: bölüm adı, açıklama ve geliştirici tuşları.
+// Neden:   Sunumda hangi mekaniğin gösterildiğini ekranda yazmak için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

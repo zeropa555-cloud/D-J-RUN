@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · LinkedInEkranGoruntusu.cs
+// Mekanik: Editör aracı: Play modunda Game görünümünün ekran görüntüsünü alır (Ctrl+Shift+K).
+// Neden:   Paylaşım ve portfolyo için temiz oyun görüntüleri almak; dosyalar Assets dışına
+//          kaydedilir.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System;
 using System.IO;

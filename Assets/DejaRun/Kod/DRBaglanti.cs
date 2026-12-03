@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRBaglanti.cs
+// Mekanik: Bağlantı: online'da Unity Relay oturumu (kodla katıl), LAN'da Host / IP ile katıl; en
+//          fazla 2 oyuncu.
+// Neden:   Farklı internetlerden port açmadan oynanabilsin diye; DECKORATE'teki bağlantı koduyla
+//          aynı mantık.
+// ============================================================================
+
 using System;
 using System.Linq;
 using System.Net;

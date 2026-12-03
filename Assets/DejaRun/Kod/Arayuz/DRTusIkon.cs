@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRTusIkon.cs
+// Mekanik: Klavye/fare tuş görselleri (Kenney Input Prompts, CC0); tuş atamasına göre doğru resim
+//          gösterilir.
+// Neden:   İpuçlarında tuşu yazı yerine tanıdık bir simgeyle göstermek için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

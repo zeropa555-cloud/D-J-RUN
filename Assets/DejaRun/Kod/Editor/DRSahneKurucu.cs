@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRSahneKurucu.cs
+// Mekanik: Editör aracı (DÉJÀ RUN > Sahneyi + Menüyü Kur): oyun sahnesini, ağ objelerini, post-
+//          process'i ve bütün menüyü kodla kurar.
+// Neden:   Takımda herkesin aynı sahneyle çalışması ve sahne bozulunca tek tıkla geri kurulabilmesi
+//          için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.IO;
 using System.Linq;

@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRAgYonetici.cs
+// Mekanik: NetworkManager yardımcısı: sunucu başlayınca oyunun beyni DROyun prefabını oluşturup iki
+//          bilgisayara gönderir.
+// Neden:   Sahnede hazır duran ağ objeleri karşı tarafta eşleşmeyebiliyordu; prefab olarak
+//          oluşturmak bu hatayı çözdü.
+// ============================================================================
+
 using Unity.Netcode;
 using UnityEngine;
 

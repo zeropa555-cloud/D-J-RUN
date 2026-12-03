@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DROyun.cs
+// Mekanik: Oyunun beyni (sunucu yönetir): lobi, tur döngüsü, roller (her tur Koşucu/Rehber
+//          değişir), İş Birliği modunda can ve seviye, hain modu, sonuç.
+// Neden:   Oyuncu prefabı yerine tek bir ağ objesi: harita seed'den iki bilgisayarda aynı kurulduğu
+//          için ağdan sadece koşucunun yeri ve oyun durumu gidiyor.
+// ============================================================================
+
 using System;
 using Unity.Collections;
 using Unity.Netcode;

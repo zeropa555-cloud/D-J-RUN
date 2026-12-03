@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRVitrin.cs
+// Mekanik: Karakter vitrini: dünyanın altında kendi kamerasıyla küçük bir sahne; seçim ekranına
+//          RenderTexture olarak çizilir, fareyle döndürülür.
+// Neden:   UI içinde gerçek 3D karakter göstermenin hafif bir yolu.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Karakter vitrini: dünyanın çok altında küçük bir sahne, kendi kamerasıyla

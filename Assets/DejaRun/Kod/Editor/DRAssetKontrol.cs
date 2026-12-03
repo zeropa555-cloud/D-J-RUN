@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRAssetKontrol.cs
+// Mekanik: Asset Kontrol penceresi: indirilen modellerin boyutunu, pembe malzemeleri, rig'i kontrol
+//          eder; tek tıkla oyundaki bir yuvaya atar, URP'ye çevirir.
+// Neden:   Takımdaki herkesin getirdiği asset'leri oyuna hızlı ve hatasız sokmak için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;

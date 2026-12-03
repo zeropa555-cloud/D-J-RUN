@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRIsaret.cs
+// Mekanik: Rehber'in haritaya koyduğu işaret: gökyüzüne uzanan ışık sütunu ve yerde genişleyen
+//          halka; hain modunda sahte işaret 'takılır'.
+// Neden:   Karanlıktaki Koşucu'nun Rehber'in yönlendirmesini uzaktan görebilmesi için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Rehber'in haritaya koyduğu işaret: gökyüzüne uzanan ışık sütunu,

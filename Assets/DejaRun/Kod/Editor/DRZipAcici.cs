@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRZipAcici.cs
+// Mekanik: Editör aracı: _Gelen klasörüne konan zip'leri Assets/DejaRun/Disaridan içine açar,
+//          işlenmişleri ayırır.
+// Neden:   İndirilen asset paketlerini tek tıkla doğru klasöre almak için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.IO;
 using System.IO.Compression;

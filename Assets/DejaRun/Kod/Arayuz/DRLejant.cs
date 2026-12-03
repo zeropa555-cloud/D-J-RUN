@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRLejant.cs
+// Mekanik: Harita renk açıklaması: o haritada olan her rengin ne olduğu.
+// Neden:   Rehber'in haritayı hızlı okuyup Koşucu'ya doğru tarif edebilmesi için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

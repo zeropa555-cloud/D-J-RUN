@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRDunyaZaman.cs
+// Mekanik: Haritanın zaman mekanikleri: kayan duvarlar, yankı kapısı (koşucunun birkaç sn önceki
+//          hâli plakaya basar), kör nokta, karanlık bölge, zaman kırılması.
+// Neden:   Temel 'Rehber 3 sn ileriyi görür' fikrinin üstüne iki oyuncunun birlikte çözmesi gereken
+//          bulmacalar kurmak için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

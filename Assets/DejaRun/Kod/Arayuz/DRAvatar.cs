@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRAvatar.cs
+// Mekanik: Yuvarlak profil fotoğrafı; foto yoksa simge, istenirse lobideki arkadaşın fotoğrafı.
+// Neden:   Lobide iki oyuncuyu görsel olarak ayırmak için.
+// ============================================================================
+
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRRehberPencere.cs
+// Mekanik: Menüdeki oynanış sahnesinde Rehber'in gözünden küçük pencere çerçevesi.
+// Neden:   Menüde oyunun iki bakışlı fikrini ilk bakışta göstermek için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Menüdeki oynanış sahnesinde Rehber'in gözünden küçük pencere.

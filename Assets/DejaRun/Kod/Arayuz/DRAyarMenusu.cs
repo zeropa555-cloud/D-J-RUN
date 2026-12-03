@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRAyarMenusu.cs
+// Mekanik: Ayarlar paneli: ses, müzik, fare hassasiyeti, tam ekran, eğitim ipuçları, rekorlar.
+// Neden:   Oyuncunun deneyimi kendine göre ayarlayabilmesi için.
+// ============================================================================
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

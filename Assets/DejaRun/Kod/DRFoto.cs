@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRFoto.cs
+// Mekanik: Profil fotoğrafı: bilgisayardan resim seçilir, kare kesilip kaydedilir, lobide arkadaşa
+//          küçük JPG olarak gönderilir.
+// Neden:   Online lobide karşıdakini tanıyabilmek için.
+// ============================================================================
+
 using System;
 using System.IO;
 using System.Runtime.InteropServices;

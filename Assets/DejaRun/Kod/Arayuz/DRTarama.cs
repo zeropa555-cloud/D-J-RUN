@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRTarama.cs
+// Mekanik: Ekranda yukarıdan aşağı geçen ince tarama çizgisi.
+// Neden:   Radar / zaman hissi veren görsel dil için.
+// ============================================================================
+
 using UnityEngine;
 using UnityEngine.UI;
 

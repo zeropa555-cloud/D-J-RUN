@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRSes.cs
+// Mekanik: Oyun sesleri: ayak, kalp atışı, tuzak, sinyal; ses yuvası boşsa sesler kodla üretilir;
+//          3D sesler yaklaşınca duyulur.
+// Neden:   Karanlıkta oynayan Koşucu için ses bir bilgi kaynağı; ayrıca lisans derdi olmadan ses
+//          üretmek için.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRProfil.cs
+// Mekanik: Oyuncu profili: istatistikler, başarımlar, XP, level ve rütbe (PlayerPrefs'te).
+// Neden:   Tekrar oynamaya sebep vermek ve kozmetik açılımlarını bağlamak için.
+// ============================================================================
+
 using System;
 using UnityEngine;
 

@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRAyarlar.cs
+// Mekanik: Tüm oyun ayarları tek dosyada (ScriptableObject): boyutlar, hızlar, kamera, ışıklar, her
+//          objenin modeli ve ölçeği.
+// Neden:   Takımda kod bilmeyen arkadaşların da oyunu kod değiştirmeden ayarlayabilmesi için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Bütün ayarlar tek yerde

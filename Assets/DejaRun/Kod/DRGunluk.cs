@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRGunluk.cs
+// Mekanik: Günlük meydan okuma: her gün herkese tarihten üretilen aynı harita; rekor ve seri
+//          tutulur.
+// Neden:   Oyuncuların aynı haritada yarışabilmesi ve her gün geri dönmesi için.
+// ============================================================================
+
 using System;
 using UnityEngine;
 

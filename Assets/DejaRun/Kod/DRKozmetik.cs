@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRKozmetik.cs
+// Mekanik: Level ile açılan kozmetikler: Koşucu'nun fener ışığı ve Rehber'in işaret/yol rengi;
+//          lobide arkadaşa da gönderilir.
+// Neden:   İlerlemenin görünür bir ödülü olsun ve Koşucu, Rehber'in rengini tanısın diye.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Level ile açılan kozmetikler: koşucunun fener ışığı ve rehberin işaret / yol rengi.

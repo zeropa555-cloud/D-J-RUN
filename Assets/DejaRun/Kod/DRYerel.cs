@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRYerel.cs
+// Mekanik: Bu bilgisayarda olanlar: Koşucuysan karanlık, fener ve arkadan kamera, tuzakları ŞİMDİ
+//          görürsün; Rehbersen aydınlık, yukarıdan kamera, harita +3 SN ileride.
+// Neden:   Asimetrik oyunun iki farklı bakışını aynı sahnede, sadece kamera ve ışıkla ayırmak için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Bu bilgisayarda olanlar: kamera, ışıklar, koşucu karakteri, hareket.

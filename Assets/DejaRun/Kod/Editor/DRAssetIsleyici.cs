@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRAssetIsleyici.cs
+// Mekanik: İçe aktarma kuralları: Disaridan klasörüne gelen karakterlere Humanoid rig,
+//          animasyonlara döngü, dokulara normal map gibi ayarları otomatik verir.
+// Neden:   İnternetten gelen her model için aynı ayarları elle tekrar yapmamak için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.Collections.Generic;
 using System.IO;

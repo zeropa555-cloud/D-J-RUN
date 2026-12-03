@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRBasarimBildirim.cs
+// Mekanik: 'BAŞARIM AÇILDI' / 'LEVEL ATLADIN' bildirimi: sağ üstten kayarak gelir.
+// Neden:   Ödül anını oyunu kesmeden hissettirmek için.
+// ============================================================================
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;

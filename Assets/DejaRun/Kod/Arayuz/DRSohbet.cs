@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRSohbet.cs
+// Mekanik: Lobide hazır mesajlarla hızlı sohbet; iki tarafta da görünür.
+// Neden:   Sesli konuşma olmadan da lobide iletişim kurabilmek için.
+// ============================================================================
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;

@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRModelYuvasi.cs
+// Mekanik: Model yuvası: her obje bir yuvadan oluşur; yuvaya model konursa o kullanılır, boşsa
+//          basit şekil çıkar. 'Otomatik' ölçek modeli hedef boyuta sığdırır.
+// Neden:   İnternetten gelen modellerin boyutları hep farklıydı; elle tek tek ölçeklemek yerine
+//          otomatik oturtmak için.
+// ============================================================================
+
 using System;
 using UnityEngine;
 

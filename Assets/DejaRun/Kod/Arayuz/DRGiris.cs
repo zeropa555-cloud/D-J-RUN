@@ -1,3 +1,9 @@
+// ============================================================================
+// DÉJÀ RUN · DRGiris.cs
+// Mekanik: Panel açılınca içindeki parçalar sırayla kayarak ve belirerek gelir.
+// Neden:   Menü geçişlerini yumuşatmak için; her açılışta yeniden oynar.
+// ============================================================================
+
 using System.Collections.Generic;
 using UnityEngine;
 

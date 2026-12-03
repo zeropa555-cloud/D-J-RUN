@@ -1,3 +1,10 @@
+// ============================================================================
+// DÉJÀ RUN · DRMuzik.cs
+// Mekanik: Müzik: menü, Koşucu (karanlık uğultu) ve Rehber (sakin arpej) parçaları; yumuşak geçiş,
+//          seviyeye göre hızlanır.
+// Neden:   İki rolün farklı duygusunu müzikle de ayırmak için.
+// ============================================================================
+
 using UnityEngine;
 
 // DÉJÀ RUN - Müzik ve ortam sesi

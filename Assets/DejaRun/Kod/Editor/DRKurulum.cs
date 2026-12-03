@@ -1,3 +1,11 @@
+// ============================================================================
+// DÉJÀ RUN · DRKurulum.cs
+// Mekanik: Kurulum sihirbazı: paketler, TextMesh Pro, klasörler, Türkçe font, ayarlar ve sahneyi
+//          sırayla kurar; proje ilk açıldığında kendiliğinden açılır.
+// Neden:   Projeyi yeni bilgisayarda klonlayan takım arkadaşının dakikalar içinde çalıştırabilmesi
+//          için.
+// ============================================================================
+
 #if UNITY_EDITOR
 using System.IO;
 using System.Linq;
